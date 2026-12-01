@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { ContactForm } from './contact-form';
 import { CONTENT } from './content';
+import { CONTACT_FORM } from './form-config';
 import { CONTACT_LABELS_DE } from './labels.de';
 import { CONTACT_LABELS, type ContactLabels } from './labels';
 import type { ContactFacts, LinkComponent, LinkItem } from './site-types';
@@ -25,7 +26,15 @@ export type ContactViewProps = {
   labels?: Partial<ContactLabels>;
   /** Renders the privacy, email and phone links; pass next/link's Link in a Next app. Default: a plain `a`. */
   LinkComponent?: LinkComponent;
+  /**
+   * The phone field after the email. Leave it out: it follows `form-config.ts`, the file the server action checks the
+   * phone by. Pass it only to preview the field with the switch off (the server then ignores the number).
+   */
+  phone?: 'optional' | 'required';
 };
+
+/** The phone field `form-config.ts` asks for, or none. */
+const configuredPhone = CONTACT_FORM.phone === 'off' ? undefined : CONTACT_FORM.phone;
 
 function PlainLink(props: ComponentProps<LinkComponent>) {
   return <a {...props} />;
@@ -49,7 +58,14 @@ const CARD_LABEL = 'm-0 text-sm font-medium text-[var(--oc-ink-muted,oklch(43.9%
  * The contact page body: the title (`h1`), an intro, the form and the contact details with a map. Server
  * component; only the form is a client island.
  */
-export function ContactView({ content, startedAt, map, labels, LinkComponent: L = PlainLink }: ContactViewProps) {
+export function ContactView({
+  content,
+  startedAt,
+  map,
+  labels,
+  LinkComponent: L = PlainLink,
+  phone: phoneField = configuredPhone,
+}: ContactViewProps) {
   const l = { ...CONTACT_LABELS, ...labels };
   const detailsId = useId();
   const { title, intro, contact, privacy } = content;
@@ -77,7 +93,7 @@ export function ContactView({ content, startedAt, map, labels, LinkComponent: L 
           <h1 className="m-0 text-4xl font-semibold tracking-tight sm:text-5xl font-[family-name:var(--oc-font-heading)]">{title}</h1>
           {intro ? <p className="m-0 mt-5 max-w-2xl text-lg text-[var(--oc-ink-body,oklch(37.1%_0_none))]">{intro}</p> : null}
           <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[3fr_2fr]">
-            <ContactForm startedAt={startedAt} labels={l} notice={notice} />
+            <ContactForm startedAt={startedAt} labels={l} notice={notice} phone={phoneField} />
             <section aria-labelledby={detailsId} className="min-w-0">
               <h2 id={detailsId} className="m-0 text-xl font-semibold font-[family-name:var(--oc-font-heading)]">
                 {l.contact}

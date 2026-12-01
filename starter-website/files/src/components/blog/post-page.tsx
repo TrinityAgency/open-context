@@ -1,5 +1,6 @@
-// Derived from blog-post-page 2.0.0 (same markup, its tokens as design-tokens' utilities): parts through @/, text from
+// Derived from blog-post-page 2.1.0 (same markup, its tokens as design-tokens' utilities): parts through @/, text from
 // src/content/blog.ts, plus the newsletter signup in the aside under the table of contents.
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { subscribeAction } from '@/app/newsletter-action';
@@ -16,15 +17,20 @@ import { ShareButtons } from '@/components/blog-share-buttons/share-buttons';
 import { Breadcrumbs } from '@/components/component-breadcrumbs/breadcrumbs';
 import { BREADCRUMBS_LABELS } from '@/components/component-breadcrumbs/labels';
 import { BREADCRUMBS_LABELS_DE } from '@/components/component-breadcrumbs/labels.de';
-import { BLOG_TEXT, blog as defaultBlog, paths } from '@/content/blog';
+import { BLOG, BLOG_TEXT, blog as defaultBlog, blogMetadata, paths } from '@/content/blog';
 import type { Locale } from '@/content/locale';
 import { SITE, siteUrl } from '@/content/site';
 import type { Blog } from '@/utils/blog-content/blog';
 import { relatedPosts } from '@/utils/blog-content/collection';
 import { mdxComponents } from '@/utils/blog-content/mdx-components';
 import { JsonLd, absoluteUrl, articleJsonLd } from '@/utils/site-seo';
+import { AuthorBox } from './author-box';
+import { postNeighbours } from './post-neighbours';
 import { ReadingProgress } from './reading-progress';
 import { TableOfContents } from './table-of-contents';
+
+// BLOG's switches, read through a type a blog.ts written for 2.1.0 (without them) also fits: both are then off.
+const SWITCHES: { dir: string; pager?: boolean; authorBox?: boolean } = BLOG;
 
 const LABELS = {
   en: { card: BLOG_CARD_LABELS, share: SHARE_LABELS, trail: BREADCRUMBS_LABELS, newsletter: NEWSLETTER_LABELS },
@@ -37,20 +43,57 @@ const AUTHOR_LINK =
 const ASIDE = 'min-w-0 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:self-start';
 const ASIDE_WIDE_ONLY = 'hidden min-w-0 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:block lg:self-start';
 const MDX = mdxComponents({ LinkComponent: Link });
+const PAGER_LINK =
+  'box-border flex min-w-0 flex-col gap-1 rounded-oc-lg border border-solid border-oc-line p-4 text-oc-ink no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oc-focus';
 
 export type PostPageProps = {
   locale: Locale;
   slug: string;
   /** Where the posts come from. Default: the site's blog (src/content/blog.ts). */
   blog?: Blog;
+  /** Links to the newer and the older post after the related posts. Default: BLOG.pager (off). */
+  pager?: boolean;
+  /** "Written by" with each author's portrait, bio and website, after the share links. Default: BLOG.authorBox (off). */
+  authorBox?: boolean;
 };
 
 /**
+ * The route's metadata for one post: title, description, the canonical URL (the post's own, or its `source.url`
+ * when the front matter sets `source.canonical: true`), Open Graph `article` with dates and authors, the Twitter card
+ * and the feed links (blogMetadata). Nothing for a missing, draft or scheduled slug. src/app/blog/[slug]/page.tsx's
+ * generateMetadata calls it.
+ */
+export async function postMetadata({ slug, blog = defaultBlog }: Pick<PostPageProps, 'slug' | 'blog'>): Promise<Metadata> {
+  const loaded = await blog.getPost(slug);
+  if (!loaded) return {};
+  const { post } = loaded;
+  const authors = await blog.getAuthors();
+  return blogMetadata({
+    path: post.source?.canonical ? post.source.url : paths.post(post.slug),
+    title: post.title,
+    description: post.description,
+    image: post.image,
+    type: 'article',
+    publishedTime: post.publishedAt,
+    modifiedTime: post.updatedAt,
+    authors: post.authorIds.flatMap((id) => authors.filter((author) => author.id === id).map((author) => author.name)),
+  });
+}
+
+/**
  * One post: breadcrumbs, the header, the body beside its table of contents and the newsletter signup, share links,
- * related posts and the Article data, under a reading progress bar. A missing, draft or scheduled slug calls
+ * related posts and the Article data, under a reading progress bar; with `authorBox` the authors after the share
+ * links, with `pager` the newer and the older post at the end. A post's `lang` marks its own text (title,
+ * description, picture, contents, body), never the page's labels. A missing, draft or scheduled slug calls
  * notFound(). Server component; src/app/blog/[slug]/page.tsx renders it with LOCALE.
  */
-export async function PostPage({ locale, slug, blog = defaultBlog }: PostPageProps) {
+export async function PostPage({
+  locale,
+  slug,
+  blog = defaultBlog,
+  pager = SWITCHES.pager ?? false,
+  authorBox = SWITCHES.authorBox ?? false,
+}: PostPageProps) {
   const loaded = await blog.getPost(slug);
   if (!loaded) notFound();
   const { post, Content, headings } = loaded;
@@ -62,6 +105,7 @@ export async function PostPage({ locale, slug, blog = defaultBlog }: PostPagePro
   const byline = post.authorIds.flatMap((id) => authors.filter((author) => author.id === id));
   const related = relatedPosts(post, posts);
   const toc = headings.length >= 2;
+  const { newer, older } = postNeighbours(posts, post.slug);
   const trail = [
     { href: '/', label: t.post.home },
     { href: paths.index(), label: t.post.blog },
@@ -92,8 +136,8 @@ export async function PostPage({ locale, slug, blog = defaultBlog }: PostPagePro
           {category ? (
             <p className="m-0 text-xs font-semibold uppercase tracking-wide text-oc-ink-muted">{category.name}</p>
           ) : null}
-          <h1 className="m-0 mt-2 text-4xl font-bold leading-tight font-oc-heading">{post.title}</h1>
-          <p className="m-0 mt-4 text-lg leading-relaxed text-oc-ink-body">{post.description}</p>
+          <h1 lang={post.lang} className="m-0 mt-2 text-4xl font-bold leading-tight font-oc-heading">{post.title}</h1>
+          <p lang={post.lang} className="m-0 mt-4 text-lg leading-relaxed text-oc-ink-body">{post.description}</p>
           <p className="m-0 mt-5 text-sm leading-relaxed text-oc-ink-muted">
             {t.post.published} <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt, locale)}</time>
             {post.updatedAt ? (
@@ -111,11 +155,19 @@ export async function PostPage({ locale, slug, blog = defaultBlog }: PostPagePro
               </>
             ) : null}
           </p>
+          {post.source ? (
+            <p className="m-0 mt-2 text-sm leading-relaxed text-oc-ink-muted">
+              <a href={post.source.url} rel="noopener noreferrer" className={AUTHOR_LINK}>
+                {t.post.firstPublished(post.source.name)}
+              </a>
+            </p>
+          ) : null}
         </header>
 
         {post.image ? (
           // A plain img: the post's own picture from public/, sized by its front matter.
           <img
+            lang={post.lang}
             src={post.image.src}
             alt={post.image.alt}
             width={post.image.width}
@@ -126,7 +178,7 @@ export async function PostPage({ locale, slug, blog = defaultBlog }: PostPagePro
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_15rem]">
           <aside className={toc ? ASIDE : ASIDE_WIDE_ONLY}>
-            {toc ? <TableOfContents headings={headings} label={t.post.contents} /> : null}
+            {toc ? <TableOfContents headings={headings} label={t.post.contents} lang={post.lang} /> : null}
             <NewsletterCta
               content={t.newsletter}
               action={subscribeAction}
@@ -136,7 +188,7 @@ export async function PostPage({ locale, slug, blog = defaultBlog }: PostPagePro
               className={toc ? 'mt-8 hidden lg:block' : 'hidden lg:block'}
             />
           </aside>
-          <article id="post-body" className="min-w-0 max-w-3xl lg:col-start-1 lg:row-start-1">
+          <article id="post-body" lang={post.lang} className="min-w-0 max-w-3xl lg:col-start-1 lg:row-start-1">
             <Content components={MDX} />
           </article>
         </div>
@@ -147,6 +199,10 @@ export async function PostPage({ locale, slug, blog = defaultBlog }: PostPagePro
           labels={l.share}
           className="mt-12 max-w-3xl border-t border-oc-line pt-8"
         />
+
+        {authorBox ? (
+          <AuthorBox authors={byline} labels={t.post} paths={paths} LinkComponent={Link} className="mt-12" />
+        ) : null}
 
         {related.length ? (
           <section aria-labelledby="post-page-related" className="mt-16">
@@ -171,6 +227,32 @@ export async function PostPage({ locale, slug, blog = defaultBlog }: PostPagePro
               ))}
             </ul>
           </section>
+        ) : null}
+
+        {pager && (newer || older) ? (
+          // Older first, newer after it: a timeline read from the start. Each link names its label and the title.
+          <nav aria-label={t.post.pager} className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {older ? (
+              <Link href={paths.post(older.slug)} className={PAGER_LINK}>
+                <span className="text-xs font-semibold uppercase tracking-wide text-oc-ink-muted">
+                  {t.post.older}
+                </span>{' '}
+                <span lang={older.lang} className="text-base font-semibold leading-snug font-oc-heading">
+                  {older.title}
+                </span>
+              </Link>
+            ) : null}
+            {newer ? (
+              <Link href={paths.post(newer.slug)} className={`${PAGER_LINK} sm:col-start-2 sm:text-end`}>
+                <span className="text-xs font-semibold uppercase tracking-wide text-oc-ink-muted">
+                  {t.post.newer}
+                </span>{' '}
+                <span lang={newer.lang} className="text-base font-semibold leading-snug font-oc-heading">
+                  {newer.title}
+                </span>
+              </Link>
+            ) : null}
+          </nav>
         ) : null}
 
         <JsonLd data={articleJsonLd(post, { url: paths.post(post.slug), site, authors })} />

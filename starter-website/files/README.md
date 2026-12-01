@@ -55,10 +55,10 @@ Each folder below is a published template, copied in byte for byte at the versio
 | Folder | Template | Version |
 |---|---|---|
 | `src/design-system/design-tokens` | `design-tokens` | 2.1.0 |
-| `src/components/site-header` | `site-header` | 2.0.0 |
+| `src/components/site-header` | `site-header` | 2.0.1 |
 | `src/components/site-footer` | `site-footer` | 2.0.0 |
 | `src/modules/site-cookie-consent` | `site-cookie-consent` | 2.1.0 |
-| `src/utils/site-seo` | `site-seo` | 1.0.0 |
+| `src/utils/site-seo` | `site-seo` | 1.1.0 |
 | `src/components/component-pagination` | `component-pagination` | 2.0.0 |
 | `src/components/component-breadcrumbs` | `component-breadcrumbs` | 2.0.0 |
 | `src/components/section-hero` | `section-hero` | 3.0.0 |
@@ -69,12 +69,12 @@ Each folder below is a published template, copied in byte for byte at the versio
 | `src/components/section-pricing` | `section-pricing` | 3.0.0 |
 | `src/components/section-faq` | `section-faq` | 3.0.1 |
 | `src/components/section-cta` | `section-cta` | 3.0.0 |
-| `src/utils/blog-content` | `blog-content` | 2.0.0 |
+| `src/utils/blog-content` | `blog-content` | 2.1.0 |
 | `src/utils/blog-rss-sitemap` | `blog-rss-sitemap` | 1.0.0 |
-| `src/components/blog-card` | `blog-card` | 2.0.0 |
+| `src/components/blog-card` | `blog-card` | 2.1.0 |
 | `src/components/blog-newsletter-cta` | `blog-newsletter-cta` | 2.0.0 |
 | `src/components/blog-share-buttons` | `blog-share-buttons` | 3.0.0 |
-| `src/app/_page-contact` | `page-contact` | 2.0.0 |
+| `src/app/_page-contact` | `page-contact` | 2.1.0 |
 | `src/app/_page-changelog` | `page-changelog` | 2.0.0 |
 | `src/app/_page-legal-imprint` | `page-legal-imprint` | 2.0.0 |
 | `src/app/_page-legal-privacy` | `page-legal-privacy` | 2.0.0 |

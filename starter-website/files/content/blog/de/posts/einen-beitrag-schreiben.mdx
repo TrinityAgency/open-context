@@ -35,6 +35,11 @@ image:                                  # optional: das Bild oben
   width: 1200
   height: 630
 draft: true                             # optional: true hält den Beitrag von der Website fern
+lang: en                                # optional: seine Sprache, wenn sie nicht die der Website ist
+source:                                 # optional: wo er zuerst erschien, verlinkt unter den Daten
+  name: Beispieljournal
+  url: https://example.com/erste-schritte  # eine https-Adresse
+  canonical: false                      # true: diese Adresse ist seine kanonische URL
 ```
 
 Ein Beitrag erscheint, sobald `publishedAt` vorbei ist, beim nächsten Build. Ein Datum allein gilt ab Mitternacht

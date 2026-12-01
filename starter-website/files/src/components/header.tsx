@@ -16,8 +16,9 @@ const LABELS = { en: SITE_HEADER_LABELS, de: SITE_HEADER_LABELS_DE }[LOCALE];
 /**
  * The site header with the current path, Next's Link and Image and the labels of LOCALE (the client wrapper from
  * src/components/site-header/README.md). A server layout cannot hand functions to a client component, so this
- * wrapper brings them itself and the layout passes only data.
+ * wrapper brings them itself and the layout passes only data. Outside Next's router (a test that renders the frame)
+ * `usePathname()` gives null, and then no item is current.
  */
 export function Header(props: Omit<SiteHeaderProps, 'currentPath' | 'labels' | 'LinkComponent' | 'ImageComponent'>) {
-  return <SiteHeader {...props} currentPath={usePathname()} labels={LABELS} LinkComponent={Link} ImageComponent={NextImage} />;
+  return <SiteHeader {...props} currentPath={usePathname() ?? ''} labels={LABELS} LinkComponent={Link} ImageComponent={NextImage} />;
 }
