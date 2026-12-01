@@ -10,9 +10,11 @@ import { SITE, siteUrl } from './site';
 
 /**
  * `dir`: the posts folder of the site's language, relative to the project root. `base`: the blog's URL; it must match
- * the route folder src/app/blog. `perPage`: posts per index and category page.
+ * the route folder src/app/blog. `perPage`: posts per index and category page. `pager`: links to the newer and the
+ * older post at the end of a post. `authorBox`: "Written by" with each author's portrait, bio and website after the
+ * share links.
  */
-export const BLOG = { dir: `content/blog/${LOCALE}`, base: '/blog', perPage: 9 };
+export const BLOG = { dir: `content/blog/${LOCALE}`, base: '/blog', perPage: 9, pager: false, authorBox: false };
 
 /** The posts, authors and categories in BLOG.dir, read at build time. Every blog route reads this one. */
 export const blog = createBlog({ dir: BLOG.dir });
@@ -69,6 +71,18 @@ export type BlogText = {
     /** The breadcrumb trail's first two links. */
     home: string;
     blog: string;
+    /** The author box's heading (BLOG.authorBox). */
+    writtenBy: string;
+    /** An author's website link in the author box (Author.url). */
+    authorWebsite: string;
+    /** The newer and older posts' navigation name (BLOG.pager). */
+    pager: string;
+    /** Above the title of the post published after this one. */
+    newer: string;
+    /** Above the title of the post published before this one. */
+    older: string;
+    /** The link to where the post first appeared (front matter `source`). */
+    firstPublished: (name: string) => string;
   };
   author: {
     /** The description of an author without a bio. */
@@ -115,6 +129,12 @@ export const BLOG_TEXT: Record<Locale, BlogText> = {
       updated: 'Updated',
       home: 'Home',
       blog: 'Blog',
+      writtenBy: 'Written by',
+      authorWebsite: 'Website',
+      pager: 'Post navigation',
+      newer: 'Newer post',
+      older: 'Older post',
+      firstPublished: (name) => `First published in ${name}`,
     },
     author: {
       description: 'The people who write this blog.',
@@ -160,6 +180,12 @@ export const BLOG_TEXT: Record<Locale, BlogText> = {
       updated: 'Aktualisiert',
       home: 'Startseite',
       blog: 'Blog',
+      writtenBy: 'Verfasst von',
+      authorWebsite: 'Website',
+      pager: 'Beitragsnavigation',
+      newer: 'Neuerer Beitrag',
+      older: 'Älterer Beitrag',
+      firstPublished: (name) => `Zuerst erschienen in ${name}`,
     },
     author: {
       description: 'Die Menschen, die diesen Blog schreiben.',

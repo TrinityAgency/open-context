@@ -1,31 +1,108 @@
 {
   "name": "starter-blog",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "title": "Blog Starter",
   "description": "Blog with MDX posts, authors, categories, RSS and Atom feeds, newsletter signup, cookie consent, SEO, legal and error pages, assembled from the website kit, all on the design tokens a claude.ai design system sets",
   "type": "starter",
   "category": "STARTER",
-  "tags": ["starter", "blog", "mdx", "rss", "website", "design-tokens"],
-  "stack": ["react", "next", "tailwind", "mdx", "zod"],
+  "tags": [
+    "starter",
+    "blog",
+    "mdx",
+    "rss",
+    "website",
+    "design-tokens"
+  ],
+  "stack": [
+    "react",
+    "next",
+    "tailwind",
+    "mdx",
+    "zod"
+  ],
   "family": "site",
   "tokens": 1,
   "parts": [
-    { "slug": "design-tokens", "version": "2.1.0", "into": "src/design-system/design-tokens" },
-    { "slug": "site-header", "version": "2.0.0", "into": "src/components/site-header" },
-    { "slug": "site-footer", "version": "2.0.0", "into": "src/components/site-footer" },
-    { "slug": "site-cookie-consent", "version": "2.1.0", "into": "src/modules/site-cookie-consent" },
-    { "slug": "site-seo", "version": "1.0.0", "into": "src/utils/site-seo" },
-    { "slug": "component-pagination", "version": "2.0.0", "into": "src/components/component-pagination" },
-    { "slug": "component-breadcrumbs", "version": "2.0.0", "into": "src/components/component-breadcrumbs" },
-    { "slug": "blog-content", "version": "2.0.0", "into": "src/utils/blog-content" },
-    { "slug": "blog-rss-sitemap", "version": "1.0.0", "into": "src/utils/blog-rss-sitemap" },
-    { "slug": "blog-card", "version": "2.0.0", "into": "src/components/blog-card" },
-    { "slug": "blog-newsletter-cta", "version": "2.0.0", "into": "src/components/blog-newsletter-cta" },
-    { "slug": "blog-share-buttons", "version": "3.0.0", "into": "src/components/blog-share-buttons" },
-    { "slug": "page-legal-imprint", "version": "2.0.0", "into": "src/app/_page-legal-imprint" },
-    { "slug": "page-legal-privacy", "version": "2.0.0", "into": "src/app/_page-legal-privacy" },
-    { "slug": "page-legal-terms", "version": "2.0.0", "into": "src/app/_page-legal-terms" },
-    { "slug": "page-404-error", "version": "2.0.0", "into": "src/app/_page-404-error" }
+    {
+      "slug": "design-tokens",
+      "version": "2.1.0",
+      "into": "src/design-system/design-tokens"
+    },
+    {
+      "slug": "site-header",
+      "version": "2.0.1",
+      "into": "src/components/site-header"
+    },
+    {
+      "slug": "site-footer",
+      "version": "2.0.0",
+      "into": "src/components/site-footer"
+    },
+    {
+      "slug": "site-cookie-consent",
+      "version": "2.1.0",
+      "into": "src/modules/site-cookie-consent"
+    },
+    {
+      "slug": "site-seo",
+      "version": "1.1.0",
+      "into": "src/utils/site-seo"
+    },
+    {
+      "slug": "component-pagination",
+      "version": "2.0.0",
+      "into": "src/components/component-pagination"
+    },
+    {
+      "slug": "component-breadcrumbs",
+      "version": "2.0.0",
+      "into": "src/components/component-breadcrumbs"
+    },
+    {
+      "slug": "blog-content",
+      "version": "2.1.0",
+      "into": "src/utils/blog-content"
+    },
+    {
+      "slug": "blog-rss-sitemap",
+      "version": "1.0.0",
+      "into": "src/utils/blog-rss-sitemap"
+    },
+    {
+      "slug": "blog-card",
+      "version": "2.1.0",
+      "into": "src/components/blog-card"
+    },
+    {
+      "slug": "blog-newsletter-cta",
+      "version": "2.0.0",
+      "into": "src/components/blog-newsletter-cta"
+    },
+    {
+      "slug": "blog-share-buttons",
+      "version": "3.0.0",
+      "into": "src/components/blog-share-buttons"
+    },
+    {
+      "slug": "page-legal-imprint",
+      "version": "2.0.0",
+      "into": "src/app/_page-legal-imprint"
+    },
+    {
+      "slug": "page-legal-privacy",
+      "version": "2.0.0",
+      "into": "src/app/_page-legal-privacy"
+    },
+    {
+      "slug": "page-legal-terms",
+      "version": "2.0.0",
+      "into": "src/app/_page-legal-terms"
+    },
+    {
+      "slug": "page-404-error",
+      "version": "2.0.0",
+      "into": "src/app/_page-404-error"
+    }
   ],
   "outputDir": ".",
   "files": [
@@ -67,6 +144,9 @@
     "src/components/blog/reading-progress.tsx",
     "src/components/blog/author-page.tsx",
     "src/components/blog/category-page.tsx",
+    "src/components/blog/post-page.test.tsx",
+    "src/components/blog/author-box.tsx",
+    "src/components/blog/post-neighbours.ts",
     "src/content/blog.ts",
     "src/content/blog.test.ts",
     "src/content/claims.test.ts",

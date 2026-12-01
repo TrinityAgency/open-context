@@ -180,3 +180,5 @@ import { SITE_HEADER_LABELS_DE } from '@/components/site-header/labels.de';
   element, so it looks the same with or without Tailwind's preflight.
 - 2.0.0: the design tokens and `layout` are new; without a design system and without `layout` it draws what 1.0.0
   drew. A link in the drawer now takes ink under the pointer, as the row's links do.
+- 2.0.1: a sub-menu label with a word wider than its panel (a long compound, from `md` up) breaks inside the panel
+  instead of widening it past the page; every other label draws as in 2.0.0.

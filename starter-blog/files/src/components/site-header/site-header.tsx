@@ -54,7 +54,8 @@ const CURRENT = 'aria-[current=page]:text-[var(--oc-ink,oklch(20.5%_0_none))]';
 // A word wider than its row breaks instead of pushing the page sideways.
 const NAV_LINK = `block ${RADIUS} px-3 py-2 text-sm font-medium text-[var(--oc-ink-body,oklch(37.1%_0_none))] no-underline underline-offset-8 wrap-break-word ${HOVER} ${CURRENT} aria-[current=page]:underline ${FOCUS}`;
 const SUMMARY = `flex cursor-pointer list-none items-center gap-1 ${RADIUS} px-3 py-2 text-sm font-medium text-[var(--oc-ink-body,oklch(37.1%_0_none))] underline-offset-8 wrap-anywhere ${HOVER} data-[current]:text-[var(--oc-ink,oklch(20.5%_0_none))] data-[current]:underline ${FOCUS} [&::-webkit-details-marker]:hidden`;
-const SUB_LINK = `block ${RADIUS} px-3 py-2 text-sm text-[var(--oc-ink-body,oklch(37.1%_0_none))] no-underline wrap-break-word ${HOVER} aria-[current=page]:font-semibold ${CURRENT} ${FOCUS}`;
+// wrap-anywhere, not break-word: the panel has no width of its own, so a word wider than it would widen it past the page.
+const SUB_LINK = `block ${RADIUS} px-3 py-2 text-sm text-[var(--oc-ink-body,oklch(37.1%_0_none))] no-underline wrap-anywhere ${HOVER} aria-[current=page]:font-semibold ${CURRENT} ${FOCUS}`;
 const DRAWER_LINK = `block ${RADIUS} px-3 py-2 text-base text-[var(--oc-ink-soft,oklch(26.9%_0_none))] no-underline wrap-break-word ${HOVER} aria-[current=page]:font-semibold ${CURRENT} aria-[current=page]:underline underline-offset-4 ${FOCUS}`;
 const BUTTON = `m-0 box-border inline-flex h-10 cursor-pointer appearance-none items-center justify-center gap-2 ${RADIUS} border border-solid border-[var(--oc-line-strong,oklch(87%_0_none))] ${SURFACE} px-3 py-0 font-[family-name:var(--oc-font-body)] text-sm font-medium ${INK} hover:bg-[var(--oc-surface-sunk,oklch(97%_0_none))] ${FOCUS}`;
 // A long call to action wraps (in the drawer) instead of leaving it; one line keeps the 40 px box.
