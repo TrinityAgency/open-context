@@ -1,0 +1,72 @@
+{
+  "name": "page-services",
+  "version": "1.0.0",
+  "title": "Services Page",
+  "description": "Services: an overview of cards and a page per service, with breadcrumbs, details as disclosures, offers, a call to action and the previous and next service, from one list, in the project's design system",
+  "type": "page",
+  "category": "WEB_DESIGN",
+  "tags": [
+    "services",
+    "page",
+    "breadcrumbs",
+    "accordion",
+    "design-tokens"
+  ],
+  "stack": [
+    "react",
+    "next",
+    "tailwind"
+  ],
+  "family": "site",
+  "vocabVersion": 1,
+  "tokens": 1,
+  "parts": [
+    {
+      "slug": "component-breadcrumbs",
+      "version": "2.0.0",
+      "into": "_parts/breadcrumbs"
+    },
+    {
+      "slug": "component-accordion",
+      "version": "2.0.0",
+      "into": "_parts/accordion"
+    },
+    {
+      "slug": "section-cta",
+      "version": "3.0.0",
+      "into": "_sections/cta"
+    }
+  ],
+  "outputDir": "app/page-services",
+  "files": [
+    "README.md",
+    "page.tsx",
+    "[service]/page.tsx",
+    "services.ts",
+    "services-page.tsx",
+    "service-page.tsx",
+    "content.ts",
+    "labels.ts",
+    "labels.de.ts",
+    "site-types.ts",
+    "_parts/accordion/README.md",
+    "_parts/accordion/accordion.tsx",
+    "_parts/breadcrumbs/README.md",
+    "_parts/breadcrumbs/breadcrumb-json-ld.ts",
+    "_parts/breadcrumbs/breadcrumbs.tsx",
+    "_parts/breadcrumbs/collapse-trail.ts",
+    "_parts/breadcrumbs/labels.de.ts",
+    "_parts/breadcrumbs/labels.ts",
+    "_parts/breadcrumbs/site-types.ts",
+    "_sections/cta/README.md",
+    "_sections/cta/cta-section.tsx",
+    "_sections/cta/site-types.ts"
+  ],
+  "proof": "installs alone on Next 16; parts byte-identical; overview cards and a page per service; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; mutants caught",
+  "peerDependencies": {
+    "react": ">=19",
+    "next": ">=16",
+    "tailwindcss": ">=4"
+  },
+  "postMessage": "Installed at app/page-services/ (served at /page-services and /page-services/<id>; rename the folder for another path and set SERVICES_BASE). Edit content.ts; see README.md."
+}
