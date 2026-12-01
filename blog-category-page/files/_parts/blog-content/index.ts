@@ -16,4 +16,4 @@ export {
 export { compilePost, headingId, type Heading, type MdxComponents, type MdxContent, type MdxOptions } from './mdx';
 export { mdxComponents } from './mdx-components';
 export { countWords, readingMinutes } from './reading-time';
-export type { Author, Category, ImageRef, LinkComponent, Post } from './site-types';
+export type { Author, Category, ImageRef, LinkComponent, Post, PostOrigin, PostSource } from './site-types';

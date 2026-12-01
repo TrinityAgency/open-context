@@ -48,8 +48,8 @@ export default async function Category({ params }: { params: Promise<{ category:
 | `category-page.tsx` | `CategoryPage`: the cards and the page links, with Next's `Link` |
 | `content.ts` | `LOCALE`, `META` and `BLOG` |
 | `labels.ts`, `labels.de.ts` | the page's own labels |
-| `_parts/blog-content` | a copy of `blog-content` 2.0.0, byte for byte: reads and checks the posts and categories |
-| `_parts/blog-card` | a copy of `blog-card` 2.0.0: one card |
+| `_parts/blog-content` | a copy of `blog-content` 2.1.0, byte for byte: reads and checks the posts and categories |
+| `_parts/blog-card` | a copy of `blog-card` 2.1.0: one card |
 | `_parts/component-pagination` | a copy of `component-pagination` 2.0.0: the page links |
 
 Each `_parts` folder has its own README. The folders start with an underscore, so Next never serves them as routes.
@@ -117,3 +117,6 @@ None.
   `app/blog/category/[category]`. If you installed 1.0.0, delete `app/blog/category/page.tsx` yourself (or keep it as
   a list of categories): the new version does not replace it.
 - **From 2.x:** the props, routes and `content.ts` are the same; the page and its parts draw in your design tokens.
+- **From 3.0:** the props, routes and `content.ts` are the same, and so is the look. A post written in another
+  language than the site (front matter `lang`, see `_parts/blog-content/README.md`) gets a card whose title,
+  description and picture carry that language. A re-install replaces the part copies in `_parts/` in place.

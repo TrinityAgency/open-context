@@ -9,7 +9,7 @@ export function isVisible(post: Post, now: Date, includeDrafts: boolean): boolea
 }
 
 /** A new array, newest first; posts published at the same instant in slug order. */
-export function sortPosts(posts: Post[]): Post[] {
+export function sortPosts<P extends Post>(posts: P[]): P[] {
   return [...posts].sort((a, b) => instantOf(b.publishedAt) - instantOf(a.publishedAt) || byCodePoint(a.slug, b.slug));
 }
 
@@ -38,7 +38,7 @@ export function pageParams(total: number, perPage: number): { page: string }[] {
  * Up to `limit` posts like `post`: 2 points for the same category, 1 per shared tag. The post itself and posts
  * scoring 0 are left out; ties keep the sortPosts order.
  */
-export function relatedPosts(post: Post, posts: Post[], limit = 3): Post[] {
+export function relatedPosts<P extends Post>(post: Post, posts: P[], limit = 3): P[] {
   const score = (other: Post) =>
     (other.category === post.category ? 2 : 0) + other.tags.filter((tag) => post.tags.includes(tag)).length;
   return sortPosts(posts)
