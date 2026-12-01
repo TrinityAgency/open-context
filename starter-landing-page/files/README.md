@@ -31,10 +31,10 @@ Each folder below is a published template, copied in byte for byte at the versio
 | Folder | Template | Version |
 |---|---|---|
 | `src/design-system/design-tokens` | `design-tokens` | 2.1.0 |
-| `src/components/site-header` | `site-header` | 2.0.0 |
+| `src/components/site-header` | `site-header` | 2.0.1 |
 | `src/components/site-footer` | `site-footer` | 2.0.0 |
 | `src/modules/site-cookie-consent` | `site-cookie-consent` | 2.1.0 |
-| `src/utils/site-seo` | `site-seo` | 1.0.0 |
+| `src/utils/site-seo` | `site-seo` | 1.1.0 |
 | `src/components/section-hero` | `section-hero` | 3.0.0 |
 | `src/components/section-logo-cloud` | `section-logo-cloud` | 3.0.0 |
 | `src/components/section-features` | `section-features` | 3.0.0 |

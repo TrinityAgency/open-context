@@ -51,10 +51,10 @@ is lost the next time the template is installed, and it is no longer the proven 
 | Folder | Template | Version |
 |---|---|---|
 | `src/design-system/design-tokens` | `design-tokens` | 2.1.0 |
-| `src/components/site-header` | `site-header` | 2.0.0 |
+| `src/components/site-header` | `site-header` | 2.0.1 |
 | `src/components/site-footer` | `site-footer` | 2.0.0 |
 | `src/modules/site-cookie-consent` | `site-cookie-consent` | 2.1.0 |
-| `src/utils/site-seo` | `site-seo` | 1.0.0 |
+| `src/utils/site-seo` | `site-seo` | 1.1.0 |
 | `src/components/section-<name>` (hero, logo-cloud, features, stats, testimonials, pricing, cta) | `section-<name>` | 3.0.0 |
 | `src/components/section-faq` | `section-faq` | 3.0.1 |
 | `src/app/_page-legal-imprint` | `page-legal-imprint` | 2.0.0 |
@@ -93,6 +93,19 @@ each proven on its own; the folders under "Parts" are some of them. Find more wi
   this site's language. Then add it as "Adding a page" says. One exception: `page-coming-soon` says `noindex`, so it is
   never added to `PAGES` and never linked from `NAV` or the footer (to make it the whole site until launch, render it
   from `src/app/page.tsx`; its `README.md` says how).
+- **The services pages** (`page-services`: an overview with a card per service, and a page per service) install the
+  same way: `npx @trinity369/use page-services --dir src/app/services`. In its `content.ts` set the `LOCALE` line as
+  above, `SERVICES_BASE` to the folder's path (`'/services'`), `SITE_URL` to the address in `SITE.url` (written out:
+  `site.ts` imports this file for `NAV`, so it cannot import `siteUrl()` back), `META`'s titles without the company's
+  name (the layout adds it) and `CONTENT` to the services, in both languages. Then, from `@/app/services/content` and
+  `@/app/services/services`: an entry `servicesNav(CONTENT.en.services, SERVICES_BASE, 'Services', { overview: 'All
+  services' })` in `NAV.en` and its German twin in `NAV.de` (the header draws the services as a sub-menu);
+  `...servicePaths(CONTENT[LOCALE].services, SERVICES_BASE)` in `PAGES` in `src/app/sitemap.ts`; and the overview's
+  route (`import Services from './services/page'`) in the route modules list of `src/app/pages.test.tsx`.
+
+Since CLI 1.3.0 an install without `--dir` also finds this site's `src/` folder and puts a page or component under it,
+and `npx @trinity369/use info <slug>` lists a part's layouts (pass one as `layout="<id>"`). The commands here keep
+`--dir`: it says exactly where a template lands.
 
 An installed template is a copy of a published one. Change it through its props (its `layout` among them) and its
 `content.ts`; an edit inside its files is lost the next time it is installed. Every part reads the design tokens, so
