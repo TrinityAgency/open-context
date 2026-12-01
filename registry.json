@@ -982,10 +982,10 @@
         "tailwind"
       ],
       "fileCount": 6,
-      "version": "2.0.0",
+      "version": "2.1.0",
       "family": "site",
       "vocabVersion": 1,
-      "proof": "installs alone on Next 16; layouts stacked, split; default look equals 1.0.0; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean; no leak; dates tested; mutants caught",
+      "proof": "installs alone on Next 16; layouts stacked, split; default look equals 2.0.0; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean; no leak; dates tested; mutants caught",
       "tokens": 1,
       "layouts": [
         {
@@ -1080,10 +1080,10 @@
         "zod"
       ],
       "fileCount": 10,
-      "version": "2.0.0",
+      "version": "2.1.0",
       "family": "site",
       "vocabVersion": 1,
-      "proof": "installs alone on Next 16; post elements equal 1.0.0's; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean; no leak; front matter, refusals, paging tested; mutants caught",
+      "proof": "installs alone on Next 16; post elements equal 2.0.0's; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean; no leak; front matter, refusals, paging tested; mutants caught",
       "tokens": 1
     },
     "blog-index-page": {
@@ -4249,11 +4249,11 @@
         "tailwind",
         "zod"
       ],
-      "fileCount": 11,
-      "version": "2.0.0",
+      "fileCount": 12,
+      "version": "2.1.0",
       "family": "site",
       "vocabVersion": 1,
-      "proof": "installs alone on Next 16; default look equals 1.0.0; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; form flow with and without JavaScript; mutants caught",
+      "proof": "installs alone on Next 16; default look equals 2.0.0; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; form flow with and without JavaScript; mutants caught",
       "tokens": 1
     },
     "page-event-landing": {
@@ -5651,7 +5651,7 @@
         "tailwind"
       ],
       "fileCount": 7,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "family": "site",
       "vocabVersion": 1,
       "proof": "installs alone on Next 16; two layouts (split, stacked); a gated map whose host is not asked before consent; links out without JS; 3 sample brands, light and dark, 390/768/1280 px, 2 hosts; axe clean",
@@ -6394,10 +6394,10 @@
         "tailwind"
       ],
       "fileCount": 7,
-      "version": "2.0.0",
+      "version": "2.0.1",
       "family": "site",
       "vocabVersion": 1,
-      "proof": "installs alone on Next 16; layouts bar, centered, minimal; default look equals 1.0.0; drawer and sub-menu measured open; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean",
+      "proof": "installs alone on Next 16; layouts bar, centered, minimal; default look equals 2.0.0; drawer and sub-menu measured open; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean",
       "tokens": 1,
       "layouts": [
         {
@@ -6455,7 +6455,7 @@
         "react"
       ],
       "fileCount": 6,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "family": "site",
       "vocabVersion": 1,
       "proof": "installs alone on Next 16 (build, typecheck, lint); JSON-LD validated against its shapes and escaped; canonical and Open Graph rendered in the built page; mutants caught"
