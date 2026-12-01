@@ -100,7 +100,7 @@ stylesheet, e.g. `:root { --oc-ink: #1d2433; --oc-line: #dde3ec; }`.
 
 | Prop | |
 |---|---|
-| `post` | the kit's `Post` (`site-types.ts`) |
+| `post` | the kit's `Post & PostOrigin` (`site-types.ts`), as `blog-content` gives it; a post with `lang` (written in another language than the page) sets that `lang` on its own text, the title, the description and the image (wrapped in a box-less `div` for it), so screen readers read it in its own language; the category, the date, the minutes and "By" stay in the page's |
 | `href` | where the title links |
 | `authors` | `Author[]`; the card names those in `post.authorIds`, in that order, skipping unknown ids |
 | `category` | the post's `Category`, shown above the title |
@@ -145,5 +145,8 @@ None.
 
 - Every colour is a design token (Brand), with every margin and box set on the element, so it looks the same with or
   without Tailwind's preflight.
+- **From 2.0:** no change is needed: a post's `lang` (blog-content 2.1's front matter) now marks the post's title,
+  description and image on the card; a post without one draws exactly as before. `post` is typed `Post & PostOrigin`, which a plain `Post`
+  still fits.
 - **From 1.x:** no change is needed: without `layout` the card is `stacked`, as 1.x drew it. A title in your design's
   heading font, and a long word that breaks inside the card, are the only differences.

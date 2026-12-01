@@ -1,6 +1,6 @@
 {
   "name": "blog-card",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "title": "Blog Card",
   "description": "Post preview card in two layouts (stacked, split): image, category, title link, excerpt, date, reading time and authors, as a server component in the project's design system",
   "type": "component",
@@ -16,7 +16,7 @@
   ],
   "outputDir": "components/blog-card",
   "files": ["blog-card.tsx", "format-date.ts", "labels.ts", "labels.de.ts", "site-types.ts", "README.md"],
-  "proof": "installs alone on Next 16; layouts stacked, split; default look equals 1.0.0; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean; no leak; dates tested; mutants caught",
+  "proof": "installs alone on Next 16; layouts stacked, split; default look equals 2.0.0; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean; no leak; dates tested; mutants caught",
   "peerDependencies": { "react": ">=19", "tailwindcss": ">=4" },
   "postMessage": "See components/blog-card/README.md for the layouts, the design tokens it reads, props, the German label set and the Next link/image wiring."
 }
