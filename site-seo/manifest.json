@@ -1,6 +1,6 @@
 {
   "name": "site-seo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Site SEO",
   "description": "JSON-LD builders plus canonical and Open Graph helpers",
   "type": "utility",
