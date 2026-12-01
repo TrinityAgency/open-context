@@ -927,6 +927,39 @@
       "fileCount": 2,
       "version": "1.0.0"
     },
+    "blog-admin": {
+      "name": "Blog Admin",
+      "description": "A blog dashboard of the site's own at /admin/blog: sign-in by email and password, posts, authors, categories and images written as the blog's own files, through a folder store or a GitHub store",
+      "type": "page",
+      "category": "BLOG",
+      "tags": [
+        "blog",
+        "admin",
+        "dashboard",
+        "mdx",
+        "editor",
+        "design-tokens"
+      ],
+      "stack": [
+        "react",
+        "next",
+        "tailwind",
+        "zod"
+      ],
+      "fileCount": 54,
+      "version": "1.0.0",
+      "family": "site",
+      "vocabVersion": 1,
+      "parts": [
+        {
+          "slug": "blog-content",
+          "version": "2.1.0",
+          "into": "_parts/blog-content"
+        }
+      ],
+      "proof": "installs alone on Next 16 at app/admin/blog; every action refused without a session; saves read back; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; mutants caught",
+      "tokens": 1
+    },
     "blog-author-page": {
       "name": "Author Page",
       "description": "Author page: name, portrait, bio, website link and that author's posts, in the project's design system",
@@ -947,21 +980,21 @@
         "zod"
       ],
       "fileCount": 22,
-      "version": "2.0.0",
+      "version": "2.1.0",
       "family": "site",
       "parts": [
         {
           "slug": "blog-content",
-          "version": "2.0.0",
+          "version": "2.1.0",
           "into": "_parts/blog-content"
         },
         {
           "slug": "blog-card",
-          "version": "2.0.0",
+          "version": "2.1.0",
           "into": "_parts/blog-card"
         }
       ],
-      "proof": "installs alone on Next 16 at app/blog/author/[author]; default look equals 1.0.0; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; parts byte-identical; mutants caught",
+      "proof": "installs alone on Next 16 at app/blog/author/[author]; default look equals 2.0.0; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; parts byte-identical; mutants caught",
       "tokens": 1
     },
     "blog-card": {
@@ -1022,17 +1055,17 @@
         "zod"
       ],
       "fileCount": 29,
-      "version": "3.0.0",
+      "version": "3.1.0",
       "family": "site",
       "parts": [
         {
           "slug": "blog-content",
-          "version": "2.0.0",
+          "version": "2.1.0",
           "into": "_parts/blog-content"
         },
         {
           "slug": "blog-card",
-          "version": "2.0.0",
+          "version": "2.1.0",
           "into": "_parts/blog-card"
         },
         {
@@ -1041,7 +1074,7 @@
           "into": "_parts/component-pagination"
         }
       ],
-      "proof": "installs alone on Next 16 at app/blog/category/[category]; default look equals 2.0.0; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; parts identical; mutants caught",
+      "proof": "installs alone on Next 16 at app/blog/category/[category]; default look equals 3.0.0; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; parts identical; mutants caught",
       "tokens": 1
     },
     "blog-comments-giscus": {
@@ -1106,17 +1139,17 @@
         "zod"
       ],
       "fileCount": 29,
-      "version": "2.0.0",
+      "version": "2.1.0",
       "family": "site",
       "parts": [
         {
           "slug": "blog-content",
-          "version": "2.0.0",
+          "version": "2.1.0",
           "into": "_parts/blog-content"
         },
         {
           "slug": "blog-card",
-          "version": "2.0.0",
+          "version": "2.1.0",
           "into": "_parts/blog-card"
         },
         {
@@ -1125,7 +1158,7 @@
           "into": "_parts/component-pagination"
         }
       ],
-      "proof": "installs alone on Next 16 at app/blog; default look equals 1.0.0; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean; no leak; parts byte-identical; mutants caught",
+      "proof": "installs alone on Next 16 at app/blog; default look equals 2.0.0; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean; no leak; parts byte-identical; mutants caught",
       "tokens": 1
     },
     "blog-newsletter-cta": {
@@ -1192,18 +1225,18 @@
         "mdx",
         "zod"
       ],
-      "fileCount": 43,
-      "version": "2.0.0",
+      "fileCount": 45,
+      "version": "2.1.0",
       "family": "site",
       "parts": [
         {
           "slug": "blog-content",
-          "version": "2.0.0",
+          "version": "2.1.0",
           "into": "_parts/blog-content"
         },
         {
           "slug": "blog-card",
-          "version": "2.0.0",
+          "version": "2.1.0",
           "into": "_parts/blog-card"
         },
         {
@@ -1218,11 +1251,11 @@
         },
         {
           "slug": "site-seo",
-          "version": "1.0.0",
+          "version": "1.1.0",
           "into": "_parts/site-seo"
         }
       ],
-      "proof": "installs alone on Next 16 at app/blog/[slug]; default look equals 1.0.0; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean; no leak; parts byte-identical; mutants caught",
+      "proof": "installs alone on Next 16 at app/blog/[slug]; default look equals 2.0.0; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean; no leak; parts byte-identical; mutants caught",
       "tokens": 1
     },
     "blog-reading-mode": {
@@ -4686,6 +4719,47 @@
       ],
       "fileCount": 5,
       "version": "1.0.0"
+    },
+    "page-services": {
+      "name": "Services Page",
+      "description": "Services: an overview of cards and a page per service, with breadcrumbs, details as disclosures, offers, a call to action and the previous and next service, from one list, in the project's design system",
+      "type": "page",
+      "category": "WEB_DESIGN",
+      "tags": [
+        "services",
+        "page",
+        "breadcrumbs",
+        "accordion",
+        "design-tokens"
+      ],
+      "stack": [
+        "react",
+        "next",
+        "tailwind"
+      ],
+      "fileCount": 22,
+      "version": "1.0.0",
+      "family": "site",
+      "vocabVersion": 1,
+      "parts": [
+        {
+          "slug": "component-breadcrumbs",
+          "version": "2.0.0",
+          "into": "_parts/breadcrumbs"
+        },
+        {
+          "slug": "component-accordion",
+          "version": "2.0.0",
+          "into": "_parts/accordion"
+        },
+        {
+          "slug": "section-cta",
+          "version": "3.0.0",
+          "into": "_sections/cta"
+        }
+      ],
+      "proof": "installs alone on Next 16; parts byte-identical; overview cards and a page per service; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; mutants caught",
+      "tokens": 1
     },
     "page-status": {
       "name": "Status Page",
