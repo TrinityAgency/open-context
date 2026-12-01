@@ -1,6 +1,6 @@
 {
   "name": "section-location",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Location Section",
   "description": "Where to find a business: address, phone, email and opening hours beside or below a map that loads only behind your consent gate, and links out to the map without one; two layouts (split, stacked), colours, fonts and radius from the project's design system",
   "type": "component",

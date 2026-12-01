@@ -1,11 +1,18 @@
-import { useId, type ReactNode } from 'react';
+import { useId, type ComponentProps, type ReactNode } from 'react';
 import { LOCATION_LABELS, type LocationLabels } from './labels';
 import { MapFrame } from './map-frame';
-import type { ContactFacts, GateComponent, HoursRow, MapRef } from './site-types';
+import type { ContactFacts, GateComponent, HoursRow, LinkComponent, LinkItem, MapRef } from './site-types';
 import { telHref } from './tel-href';
+
+function PlainLink(props: ComponentProps<LinkComponent>) {
+  return <a {...props} />;
+}
 
 /** The location's layouts, named as in the kit's layout vocabulary. */
 export type LocationLayout = 'split' | 'stacked';
+
+/** One group of directions, e.g. "Public transport" or "Parking": its lines are text or links. */
+export type LocationDirections = { title: string; lines: (string | LinkItem)[] };
 
 export type LocationContent = {
   title: string;
@@ -14,6 +21,8 @@ export type LocationContent = {
   hours?: HoursRow[];
   /** A line under the hours, e.g. holidays. */
   hoursNote?: string;
+  /** How to get there, drawn in the details column after the hours: each group a heading and a list of lines. */
+  directions?: LocationDirections[];
   /** The map: `href` its page on the provider's site; `embedSrc` the address of its embed, shown only behind `Gate`. */
   map?: MapRef;
 };
@@ -35,6 +44,8 @@ export type LocationSectionProps = {
   category?: string;
   /** The fixed strings; pass `LOCATION_LABELS_DE` from `./labels.de` for German. */
   labels?: Partial<LocationLabels>;
+  /** Renders the directions' link lines; pass next/link's Link in a Next app. Default: a plain `a`. */
+  LinkComponent?: LinkComponent;
   id?: string;
   className?: string;
 };
@@ -77,7 +88,8 @@ function Pin() {
 
 /**
  * Where to find a business: the section's title and intro, the postal address, phone (a `tel:` link), email (a
- * `mailto:` link) and opening hours (a `dl`), and a map in one of two layouts (`layout`). Server component. The map
+ * `mailto:` link), opening hours (a `dl`) and directions (a titled list per group, its links through
+ * `LinkComponent`), and a map in one of two layouts (`layout`). Server component. The map
  * is embedded only through the `Gate` you pass (your consent gate): the frame is created in the client file
  * `map-frame.tsx` and rendered as the gate's child, with a placeholder as its fallback that offers the consent
  * settings (`data-consent-open`) and a plain link to the map. Without a `Gate` it never embeds and links out instead.
@@ -89,12 +101,13 @@ export function LocationSection({
   Gate,
   category = 'media',
   labels,
+  LinkComponent: Link = PlainLink,
   id,
   className,
 }: LocationSectionProps) {
   const headingId = useId();
   const l = { ...LOCATION_LABELS, ...labels };
-  const { title, intro, contact, hours, hoursNote, map } = content;
+  const { title, intro, contact, hours, hoursNote, directions, map } = content;
   const { address, phone, email } = contact;
   // split needs a map beside the details: without one the details stand alone, in one column
   const drawn: LocationLayout = map ? layout : 'stacked';
@@ -130,6 +143,40 @@ export function LocationSection({
       </div>
     );
   }
+
+  const hoursNode =
+    hours?.length || hoursNote ? (
+      // a container: each day sits beside its hours once this column (not the window) is 24rem wide, and the
+      // list never spreads wider than 28rem, so a day stays near its hours in a wide column too
+      <div className="@container min-w-0">
+        <h3 className={LABEL}>{l.hours}</h3>
+        {hours?.length ? (
+          <dl className="m-0 mt-2 grid max-w-md grid-cols-1 gap-2">
+            {hours.map((row, i) => (
+              <div key={i} className="grid min-w-0 grid-cols-1 gap-x-6 @sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                <dt className="m-0 min-w-0 font-medium">{row.days}</dt>
+                <dd className={`m-0 min-w-0 ${INK_BODY}`}>{row.hours}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {hoursNote ? <p className={`m-0 mt-2 text-sm ${INK_MUTED}`}>{hoursNote}</p> : null}
+      </div>
+    ) : null;
+
+  // each group of directions like a fact above it: its title as the label, then its lines (text, or a link)
+  const directionsNode = directions?.map((group, i) => (
+    <div key={i} data-directions className="min-w-0">
+      <h3 className={LABEL}>{group.title}</h3>
+      <ul className="m-0 mt-1 grid list-none gap-1 p-0">
+        {group.lines.map((line, j) => (
+          <li key={j} className="m-0 min-w-0">
+            {typeof line === 'string' ? line : <Link href={line.href} className={LINK}>{line.label}</Link>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ));
 
   const details = (
     <div data-details className="grid min-w-0 content-start gap-6">
@@ -169,24 +216,8 @@ export function LocationSection({
           </p>
         </div>
       ) : null}
-      {hours?.length || hoursNote ? (
-        // a container: each day sits beside its hours once this column (not the window) is 24rem wide, and the
-        // list never spreads wider than 28rem, so a day stays near its hours in a wide column too
-        <div className="@container min-w-0">
-          <h3 className={LABEL}>{l.hours}</h3>
-          {hours?.length ? (
-            <dl className="m-0 mt-2 grid max-w-md grid-cols-1 gap-2">
-              {hours.map((row, i) => (
-                <div key={i} className="grid min-w-0 grid-cols-1 gap-x-6 @sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                  <dt className="m-0 min-w-0 font-medium">{row.days}</dt>
-                  <dd className={`m-0 min-w-0 ${INK_BODY}`}>{row.hours}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-          {hoursNote ? <p className={`m-0 mt-2 text-sm ${INK_MUTED}`}>{hoursNote}</p> : null}
-        </div>
-      ) : null}
+      {hoursNode}
+      {directionsNode}
     </div>
   );
 

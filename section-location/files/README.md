@@ -1,7 +1,7 @@
 # Location Section
 
-Where to find a business: the postal address, phone and email as links, the opening hours, and a map, in two
-layouts. The map loads from its provider only behind your consent gate, once the visitor allows external media;
+Where to find a business: the postal address, phone and email as links, the opening hours, directions if you give
+them (public transport, parking), and a map, in two layouts. The map loads from its provider only behind your consent gate, once the visitor allows external media;
 until then, and on a site without a gate, the section links to the map instead. Its colours, fonts and corner radius
 come from your design system's tokens when you load them, and it keeps a neutral look when you do not. A server
 component; the map's frame is the one client file.
@@ -39,8 +39,32 @@ const content = {
 <LocationSection content={content} layout="stacked" />
 ```
 
+### Directions
+
+`directions` is a list of groups, each a title and its lines; a line is text or a link (`{ href, label }`). They sit
+in the details column after the opening hours, in both layouts and with or without a map. Without `directions` the
+section draws exactly what 1.0 drew.
+
+```tsx
+import Link from 'next/link';
+
+const withDirections = {
+  ...content,
+  directions: [
+    {
+      title: 'Public transport',
+      lines: ['Bus 12 to Sample Street, then two minutes on foot.', { href: '/directions', label: 'Plan your journey' }],
+    },
+    { title: 'Parking', lines: ['Three spaces in the yard behind the building.', 'A public car park on Station Road.'] },
+  ],
+};
+
+<LocationSection content={withDirections} Gate={ConsentGate} LinkComponent={Link} />
+```
+
 `@/` is your project's own import alias (the project root, or `src/`); adjust the paths to where the files landed.
-Pass `Gate` from a server page: it is an import and a prop, no client component of your own. `ConsentGate` must sit
+Pass `next/link`'s `Link` as `LinkComponent` so a directions link to your own pages is a client-side navigation (a
+plain `a` without it). Pass `Gate` from a server page: it is an import and a prop, no client component of your own. `ConsentGate` must sit
 inside your `ConsentProvider` (the `site-cookie-consent` template's layout does that), and the provider's categories
 must include the one the map needs (`category`, default `'media'`).
 
@@ -76,7 +100,7 @@ each falls back to the neutral value in brackets, so the section keeps its neutr
 
 | Token | Used for | Without a design system |
 |---|---|---|
-| `--oc-ink` | the title, the address, the hours' days and every link | `oklch(20.5% 0 none)` |
+| `--oc-ink` | the title, the address, the hours' days, the directions' lines and every link | `oklch(20.5% 0 none)` |
 | `--oc-ink-body` | the intro, the hours and the map's notice | `oklch(37.1% 0 none)` |
 | `--oc-ink-muted` | the small headings, the hours note, a link under the pointer and the map pin | `oklch(43.9% 0 none)` |
 | `--oc-surface-sunk` | the map's box until the map shows | `oklch(97% 0 none)` |
@@ -98,11 +122,12 @@ with its own values re-brands everything inside it.
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `content` | `LocationContent` | | `{ title, intro?, contact, hours?, hoursNote?, map? }` |
+| `content` | `LocationContent` | | `{ title, intro?, contact, hours?, hoursNote?, directions?, map? }`; `directions` is `LocationDirections[]`, each `{ title, lines: (string \| LinkItem)[] }` |
 | `layout` | `'split' \| 'stacked'` | `split` | see Layouts |
 | `Gate` | `GateComponent` | none | your consent gate, e.g. `ConsentGate`; without it the map is a link |
 | `category` | `string` | `'media'` | the consent category the map needs |
 | `labels` | `Partial<LocationLabels>` | English | see Labels |
+| `LinkComponent` | `LinkComponent` | a plain `a` | renders the directions' links; pass `next/link`'s `Link` |
 | `id` | `string` | | on the `section`, e.g. an anchor target |
 | `className` | `string` | | on the `section` |
 
@@ -134,8 +159,8 @@ import { LOCATION_LABELS_DE } from '@/components/section-location/labels.de';
 
 ## Keyboard and screen readers
 
-- The section is a region named by its `h2`; address, phone, email and opening hours each have an `h3`, so a screen
-  reader can jump between them. The hours are a description list: each day and its hours are read together.
+- The section is a region named by its `h2`; address, phone, email, opening hours and each group of directions have
+  an `h3`, so a screen reader can jump between them; a group's lines are a list. The hours are a description list: each day and its hours are read together.
 - Every link and the button draw a visible focus ring. The placeholder's button opens the consent settings, where the
   visitor allows the map; the link opens the map on the provider's own page.
 - The map's frame is named by `map.title`. The pin in the placeholder is decoration, hidden from screen readers.
@@ -152,3 +177,5 @@ rendered on the server.
 - Colours, fonts and radii only through the tokens above, and every margin and box set on the element, so it looks
   the same with or without Tailwind's preflight, and in a project with shadcn/ui's own variables.
 - Long words break inside their column, so nothing leaves a phone screen.
+- **From 1.0:** `content.directions` and `LinkComponent` are new and optional; without them the section draws exactly
+  what 1.0 drew.
