@@ -1,6 +1,6 @@
 # Open Context
 
-362 standalone templates for Next.js, React and agent tooling, each installed with one command.
+364 standalone templates for Next.js, React and agent tooling, each installed with one command.
 
 Browse, search and preview them at **[open-context.com](https://open-context.com)**; every command and option is explained at [open-context.com/cli](https://open-context.com/cli).
 
@@ -24,7 +24,7 @@ npx @trinity369/use <template>
 | `--dir <path>` | install into another folder |
 | `--no-overwrite` | keep files that already exist |
 
-## Templates (362)
+## Templates (364)
 
 ### AGENTIC (40)
 
@@ -135,10 +135,11 @@ npx @trinity369/use <template>
 | `bento-saas` | component | SaaS landing page bento grid with hero, features, integrations, testimonial, and stats cards |
 | `bento-stats` | component | Dashboard-style metrics in bento grid layout with trend indicators and badges |
 
-### BLOG (13)
+### BLOG (14)
 
 | Template | Type | Description |
 |---|---|---|
+| `blog-admin` | page | A blog dashboard of the site's own at /admin/blog: sign-in by email and password, posts, authors, categories and images written as the blog's own files, through a folder store or a GitHub store |
 | `blog-author-page` | page | Author page: name, portrait, bio, website link and that author's posts, in the project's design system |
 | `blog-card` | component | Post preview card in two layouts (stacked, split): image, category, title link, excerpt, date, reading time and authors, as a server component in the project's design system |
 | `blog-category-page` | page | Blog category page: that category's posts with its description and static pagination, in the project's design system |
@@ -469,7 +470,7 @@ npx @trinity369/use <template>
 | `support-nps-survey` | component | Net Promoter Score survey with follow-up |
 | `support-status-page` | page | Service status page with incident history |
 
-### WEB_DESIGN (29)
+### WEB_DESIGN (30)
 
 | Template | Type | Description |
 |---|---|---|
@@ -496,6 +497,7 @@ npx @trinity369/use <template>
 | `page-restaurant-menu` | page | Digital restaurant menu with category navigation, dietary badges, and elegant dark theme |
 | `page-saas-comparison` | page | SaaS tool comparison page with scoring matrix, card view, and interactive filters |
 | `page-security-trust` | page | Security practices and compliance badges page with trust stats, data handling policies, and responsible disclosure info |
+| `page-services` | page | Services: an overview of cards and a page per service, with breadcrumbs, details as disclosures, offers, a call to action and the previous and next service, from one list, in the project's design system |
 | `page-status` | page | Service status page with uptime chart, service cards, recent incidents, and subscribe-to-updates section |
 | `page-waitlist` | page | Pre-launch waitlist page with email signup, animated position counter, social sharing, and referral system |
 | `site-cookie-consent` | module | Consent banner in two layouts (card, bar), preferences dialog and a gate that holds back anything non-essential until a choice is made, in the project's design system |
