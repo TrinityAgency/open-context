@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { PostPage } from '@/components/blog/post-page';
-import { blog, blogMetadata, paths } from '@/content/blog';
+import { PostPage, postMetadata } from '@/components/blog/post-page';
+import { blog } from '@/content/blog';
 import { LOCALE } from '@/content/locale';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -12,22 +12,10 @@ export async function generateStaticParams() {
   return (await blog.getPosts()).map((post) => ({ slug: post.slug }));
 }
 
+// The canonical URL is the post's own, or its source's when the front matter sets `source.canonical: true`.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const loaded = await blog.getPost(slug);
-  if (!loaded) return {};
-  const { post } = loaded;
-  const authors = await blog.getAuthors();
-  return blogMetadata({
-    path: paths.post(post.slug),
-    title: post.title,
-    description: post.description,
-    image: post.image,
-    type: 'article',
-    publishedTime: post.publishedAt,
-    modifiedTime: post.updatedAt,
-    authors: post.authorIds.flatMap((id) => authors.filter((author) => author.id === id).map((author) => author.name)),
-  });
+  return postMetadata({ slug });
 }
 
 // One post. Its view: src/components/blog/post-page.tsx.

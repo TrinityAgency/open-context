@@ -77,8 +77,19 @@ const imageRef = z
 const siteOrSecureUrl = z
   .string()
   .refine((url) => /^\/(?![/\\])/.test(url) || /^https:\/\/[^/]/.test(url), 'must be a path on this site or an https address');
+// An https address that parses as one (a space in the host, say, does not), so a link or a canonical URL built from
+// it cannot fail later without naming the file.
+const secureUrl = z
+  .string()
+  .refine((url) => /^https:\/\/[^/]/.test(url) && URL.canParse(url), 'must be an https address');
 
-/** The front matter of a post: the `Post` keys an author writes. Unknown keys are refused. */
+/** A language tag in BCP 47's shape: a lowercase language, then subtags (`de`, `en-GB`, `zh-Hant-TW`). */
+const LANG = /^[a-z]{2,3}(?:-[A-Za-z0-9]{1,8})*$/;
+
+/**
+ * The front matter of a post: the `Post` keys an author writes, plus `lang` and `source` (`PostOrigin`), which a post
+ * carries only when it sets them. Unknown keys are refused.
+ */
 export const postFrontMatter = z
   .object({
     title: z.string().trim().min(1).max(200),
@@ -90,6 +101,11 @@ export const postFrontMatter = z
     tags: z.array(z.string().trim().min(1).max(40)).refine(unique, 'names a tag twice').default([]),
     image: imageRef.optional(),
     draft: z.boolean().default(false),
+    lang: z.string().regex(LANG, 'must be a language tag such as de, en-GB or zh-Hant-TW').optional(),
+    source: z
+      .object({ name: z.string().trim().min(1).max(120), url: secureUrl, canonical: z.boolean().default(false) })
+      .strict()
+      .optional(),
   })
   .strict()
   .refine((fm) => fm.updatedAt === undefined || instantOf(fm.updatedAt) >= instantOf(fm.publishedAt), {

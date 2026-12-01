@@ -44,6 +44,32 @@ import { JsonLd, faqPageJsonLd, organizationJsonLd, websiteJsonLd } from '@/src/
 | `articleJsonLd(post, { url, site, authors })` | headline, description, datePublished, dateModified (`updatedAt`, else `publishedAt`), url and mainEntityOfPage, image, each author as a `Person` in `post.authorIds` order, the site as publisher with its logo as `ImageObject`; an id missing from `authors` throws `unknown author id: <id>` |
 | `breadcrumbListJsonLd(items, siteUrl)` | positions from 1, absolute item URLs |
 | `faqPageJsonLd(items)` | each `{ question, answer }` as a `Question` with an accepted `Answer` |
+| `localBusinessJsonLd(site, { type?, contact, geo?, openingHours?, sameAs?, priceRange? })` | a `LocalBusiness`, or the subtype `type` names (`MedicalBusiness`, `ProfessionalService`, `LegalService`, …): name, url, description, the logo as `logo` and `image`, telephone, email, `PostalAddress` (`contact.address` is required), `GeoCoordinates`, each hours row as an `OpeningHoursSpecification`, sameAs, priceRange |
+
+A business that people visit (a practice, a shop, an office) describes itself with `localBusinessJsonLd` instead of
+`organizationJsonLd`. Opening hours are rows of days and times, `HH:MM` in 24 hours; a row may close after midnight
+(`opens: '22:00', closes: '02:00'`). A type that is not a schema.org type name, a time that is not `HH:MM`, a row
+without days, or a latitude or longitude out of range throws `localBusinessJsonLd: …` at build time.
+
+```tsx
+import { JsonLd, localBusinessJsonLd } from '@/src/utils/site-seo';
+
+<JsonLd
+  data={localBusinessJsonLd(SITE, {
+    type: 'MedicalBusiness',
+    contact: {
+      phone: '+1 555 0100',
+      email: 'hello@example.com',
+      address: { street: '1 Sample Street', postalCode: '12345', city: 'Sampletown', country: 'US' },
+    },
+    geo: { latitude: 40.0012, longitude: -75.1234 },
+    openingHours: [
+      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:00', closes: '18:00' },
+      { days: ['Friday'], opens: '08:00', closes: '13:00' },
+    ],
+  })}
+/>
+```
 
 Every object carries `@context: 'https://schema.org'`. Show the same content on the page that the data describes
 (the FAQ's questions and answers, the article's title and authors): search engines compare them.
@@ -68,7 +94,8 @@ its own origin. Both throw a `TypeError` unless the site URL is absolute http(s)
 ## Props
 
 `JsonLd`: `data` (`object | object[]`). For the functions, see above; the types (`SiteIdentity`, `ContactFacts`,
-`PostalAddress`, `Post`, `Author`, `FaqItem`, `LinkItem`, `ImageRef`) are in `site-types.ts`.
+`PostalAddress`, `Post`, `Author`, `FaqItem`, `LinkItem`, `ImageRef`) are in `site-types.ts`, and
+`LocalBusinessOptions`, `OpeningHours` and `Weekday` in `json-ld.ts` (all exported from the folder's `index.ts`).
 
 ## Labels
 
@@ -86,3 +113,4 @@ None. `metadata.ts` imports only Next's `Metadata` type.
 
 - Uses the kit's `SiteIdentity`, `Post` and `Author` shapes, so data from the other website-kit templates fits as is.
 - Next's `metadataBase` is not needed: every URL is made absolute from `site.url`.
+- **From 1.0:** one new builder, `localBusinessJsonLd`; the other builders and helpers return what they returned.

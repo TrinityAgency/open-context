@@ -6,6 +6,8 @@ export type TableOfContentsProps = {
   headings: Heading[];
   /** The visible title, which also names the navigation. */
   label: string;
+  /** The post's language (front matter `lang`), set on the list of its headings, not on the title. */
+  lang?: string;
 };
 
 type Entry = { heading: Heading; children: Heading[] };
@@ -28,7 +30,7 @@ function nest(headings: Heading[]): Entry[] {
  * The post's headings as in-page links. Renders nothing for fewer than two headings. Server component. Each list is
  * one minmax(0, 1fr) column and the text breaks a word wider than it, so a long heading stays inside the aside.
  */
-export function TableOfContents({ headings, label }: TableOfContentsProps) {
+export function TableOfContents({ headings, label, lang }: TableOfContentsProps) {
   const titleId = useId();
   if (headings.length < 2) return null;
   return (
@@ -36,7 +38,7 @@ export function TableOfContents({ headings, label }: TableOfContentsProps) {
       <p id={titleId} className="m-0 text-sm font-semibold text-oc-ink">
         {label}
       </p>
-      <ol className="m-0 mt-3 grid list-none grid-cols-1 gap-2 p-0 text-sm leading-snug">
+      <ol lang={lang} className="m-0 mt-3 grid list-none grid-cols-1 gap-2 p-0 text-sm leading-snug">
         {nest(headings).map(({ heading, children }) => (
           <li key={heading.id} className="m-0 p-0">
             <a href={`#${heading.id}`} className={LINK}>

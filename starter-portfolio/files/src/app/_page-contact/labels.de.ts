@@ -11,6 +11,8 @@ export const CONTACT_LABELS_DE: ContactLabels = {
   required: 'Bitte füllen Sie dieses Feld aus.',
   invalid: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
   tooLong: 'Das ist zu lang.',
+  phoneInvalid: 'Bitte geben Sie eine Telefonnummer mit mindestens 6 Ziffern ein.',
+  optional: 'optional',
   honeypot: 'Dieses Feld leer lassen',
   notice: 'Wir verwenden Ihre Angaben nur, um Ihre Nachricht zu beantworten. Mehr dazu:',
   contact: 'Kontaktdaten',

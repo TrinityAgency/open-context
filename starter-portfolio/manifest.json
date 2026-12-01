@@ -1,39 +1,148 @@
 {
   "name": "starter-portfolio",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "title": "Portfolio Starter",
   "description": "Portfolio site assembled from the website kit: projects from MDX files with disciplines, services, about, contact form, MDX blog with feeds, cookie consent, SEO, legal and error pages, all on the design tokens a claude.ai design system sets",
   "type": "starter",
   "category": "STARTER",
-  "tags": ["starter", "portfolio", "projects", "website", "blog", "design-tokens"],
-  "stack": ["react", "next", "tailwind", "zod", "mdx"],
+  "tags": [
+    "starter",
+    "portfolio",
+    "projects",
+    "website",
+    "blog",
+    "design-tokens"
+  ],
+  "stack": [
+    "react",
+    "next",
+    "tailwind",
+    "zod",
+    "mdx"
+  ],
   "family": "site",
   "tokens": 1,
   "parts": [
-    { "slug": "design-tokens", "version": "2.1.0", "into": "src/design-system/design-tokens" },
-    { "slug": "site-header", "version": "2.0.0", "into": "src/components/site-header" },
-    { "slug": "site-footer", "version": "2.0.0", "into": "src/components/site-footer" },
-    { "slug": "site-cookie-consent", "version": "2.1.0", "into": "src/modules/site-cookie-consent" },
-    { "slug": "site-seo", "version": "1.0.0", "into": "src/utils/site-seo" },
-    { "slug": "component-pagination", "version": "2.0.0", "into": "src/components/component-pagination" },
-    { "slug": "component-breadcrumbs", "version": "2.0.0", "into": "src/components/component-breadcrumbs" },
-    { "slug": "section-hero", "version": "3.0.0", "into": "src/components/section-hero" },
-    { "slug": "section-logo-cloud", "version": "3.0.0", "into": "src/components/section-logo-cloud" },
-    { "slug": "section-features", "version": "3.0.0", "into": "src/components/section-features" },
-    { "slug": "section-stats", "version": "3.0.0", "into": "src/components/section-stats" },
-    { "slug": "section-testimonials", "version": "3.0.0", "into": "src/components/section-testimonials" },
-    { "slug": "section-faq", "version": "3.0.1", "into": "src/components/section-faq" },
-    { "slug": "section-cta", "version": "3.0.0", "into": "src/components/section-cta" },
-    { "slug": "blog-content", "version": "2.0.0", "into": "src/utils/blog-content" },
-    { "slug": "blog-rss-sitemap", "version": "1.0.0", "into": "src/utils/blog-rss-sitemap" },
-    { "slug": "blog-card", "version": "2.0.0", "into": "src/components/blog-card" },
-    { "slug": "blog-newsletter-cta", "version": "2.0.0", "into": "src/components/blog-newsletter-cta" },
-    { "slug": "blog-share-buttons", "version": "3.0.0", "into": "src/components/blog-share-buttons" },
-    { "slug": "page-contact", "version": "2.0.0", "into": "src/app/_page-contact" },
-    { "slug": "page-legal-imprint", "version": "2.0.0", "into": "src/app/_page-legal-imprint" },
-    { "slug": "page-legal-privacy", "version": "2.0.0", "into": "src/app/_page-legal-privacy" },
-    { "slug": "page-legal-terms", "version": "2.0.0", "into": "src/app/_page-legal-terms" },
-    { "slug": "page-404-error", "version": "2.0.0", "into": "src/app/_page-404-error" }
+    {
+      "slug": "design-tokens",
+      "version": "2.1.0",
+      "into": "src/design-system/design-tokens"
+    },
+    {
+      "slug": "site-header",
+      "version": "2.0.1",
+      "into": "src/components/site-header"
+    },
+    {
+      "slug": "site-footer",
+      "version": "2.0.0",
+      "into": "src/components/site-footer"
+    },
+    {
+      "slug": "site-cookie-consent",
+      "version": "2.1.0",
+      "into": "src/modules/site-cookie-consent"
+    },
+    {
+      "slug": "site-seo",
+      "version": "1.1.0",
+      "into": "src/utils/site-seo"
+    },
+    {
+      "slug": "component-pagination",
+      "version": "2.0.0",
+      "into": "src/components/component-pagination"
+    },
+    {
+      "slug": "component-breadcrumbs",
+      "version": "2.0.0",
+      "into": "src/components/component-breadcrumbs"
+    },
+    {
+      "slug": "section-hero",
+      "version": "3.0.0",
+      "into": "src/components/section-hero"
+    },
+    {
+      "slug": "section-logo-cloud",
+      "version": "3.0.0",
+      "into": "src/components/section-logo-cloud"
+    },
+    {
+      "slug": "section-features",
+      "version": "3.0.0",
+      "into": "src/components/section-features"
+    },
+    {
+      "slug": "section-stats",
+      "version": "3.0.0",
+      "into": "src/components/section-stats"
+    },
+    {
+      "slug": "section-testimonials",
+      "version": "3.0.0",
+      "into": "src/components/section-testimonials"
+    },
+    {
+      "slug": "section-faq",
+      "version": "3.0.1",
+      "into": "src/components/section-faq"
+    },
+    {
+      "slug": "section-cta",
+      "version": "3.0.0",
+      "into": "src/components/section-cta"
+    },
+    {
+      "slug": "blog-content",
+      "version": "2.1.0",
+      "into": "src/utils/blog-content"
+    },
+    {
+      "slug": "blog-rss-sitemap",
+      "version": "1.0.0",
+      "into": "src/utils/blog-rss-sitemap"
+    },
+    {
+      "slug": "blog-card",
+      "version": "2.1.0",
+      "into": "src/components/blog-card"
+    },
+    {
+      "slug": "blog-newsletter-cta",
+      "version": "2.0.0",
+      "into": "src/components/blog-newsletter-cta"
+    },
+    {
+      "slug": "blog-share-buttons",
+      "version": "3.0.0",
+      "into": "src/components/blog-share-buttons"
+    },
+    {
+      "slug": "page-contact",
+      "version": "2.1.0",
+      "into": "src/app/_page-contact"
+    },
+    {
+      "slug": "page-legal-imprint",
+      "version": "2.0.0",
+      "into": "src/app/_page-legal-imprint"
+    },
+    {
+      "slug": "page-legal-privacy",
+      "version": "2.0.0",
+      "into": "src/app/_page-legal-privacy"
+    },
+    {
+      "slug": "page-legal-terms",
+      "version": "2.0.0",
+      "into": "src/app/_page-legal-terms"
+    },
+    {
+      "slug": "page-404-error",
+      "version": "2.0.0",
+      "into": "src/app/_page-404-error"
+    }
   ],
   "outputDir": ".",
   "files": [
@@ -89,6 +198,9 @@
     "src/components/blog/reading-progress.tsx",
     "src/components/blog/author-page.tsx",
     "src/components/blog/category-page.tsx",
+    "src/components/blog/author-box.tsx",
+    "src/components/blog/post-neighbours.ts",
+    "src/components/blog/post-page.test.tsx",
     "src/content/blog.ts",
     "src/content/blog.test.ts",
     "src/content/claims.test.ts",
@@ -157,6 +269,7 @@
     "src/app/_page-contact/contact-view.tsx",
     "src/app/_page-contact/content.ts",
     "src/app/_page-contact/deliver.ts",
+    "src/app/_page-contact/form-config.ts",
     "src/app/_page-contact/labels.de.ts",
     "src/app/_page-contact/labels.ts",
     "src/app/_page-contact/page.tsx",

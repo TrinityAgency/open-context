@@ -25,5 +25,7 @@ export type Post = {
   draft: boolean;
   readingMinutes: number;
 };
+export type PostSource = { name: string; url: string; canonical?: boolean };
+export type PostOrigin = { lang?: string; source?: PostSource };
 export type Author = { id: string; name: string; bio?: string; url?: string; image?: ImageRef };
 export type Category = { id: string; name: string; description?: string };

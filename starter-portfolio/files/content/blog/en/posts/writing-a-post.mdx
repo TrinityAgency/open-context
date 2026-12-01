@@ -35,6 +35,11 @@ image:                                  # optional: the picture at the top
   width: 1200
   height: 630
 draft: true                             # optional: true keeps the post off the site
+lang: en-GB                             # optional: its language, when it is not the site's
+source:                                 # optional: where it first appeared, linked under its dates
+  name: Sample Journal
+  url: https://example.com/first-steps  # an https address
+  canonical: false                      # true: that address is its canonical URL
 ```
 
 A post appears once `publishedAt` has passed, at the next build. A date alone counts from midnight UTC that day.

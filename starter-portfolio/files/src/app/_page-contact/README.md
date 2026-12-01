@@ -15,6 +15,16 @@ result.
    link and the map link (`CONTENT`). The sample content is invented (Samplework Inc.).
 3. Pick the language: `LOCALE` in `content.ts` is `'en'` (the default) or `'de'` (the German content and labels).
    Set `lang` on `<html>` in your root layout to match.
+4. If you want a phone number with the message, switch it on in `form-config.ts`: `phone: 'optional'` (a field that
+   may stay empty) or `'required'`; `'off'` (the default) draws no field. The form (`ContactView`, whoever renders
+   it) and the server action both read this file, so the server checks exactly what the form shows. `deliver` then
+   gets `message.phone` (trimmed) when the visitor filled it in: pass it on, as the example below does. Keep
+   `form-config.ts` and `deliver.ts` when you install a newer version: they are yours.
+
+```ts
+// form-config.ts
+export const CONTACT_FORM: { phone: PhoneMode } = { phone: 'optional' };
+```
 
 ```ts
 // deliver.ts, e.g. with your mail client
@@ -22,7 +32,9 @@ import type { ContactMessage } from './contact-message';
 import { sendMail } from '@/lib/mail'; // your own
 
 export async function deliver(message: ContactMessage): Promise<void> {
-  await sendMail({ to: 'hello@example.com', replyTo: message.email, subject: `Contact: ${message.name}`, text: message.message });
+  // message.phone is set only when form-config.ts has the phone field on and the visitor filled it in
+  const text = message.phone ? `${message.message}\n\nPhone: ${message.phone}` : message.message;
+  await sendMail({ to: 'hello@example.com', replyTo: message.email, subject: `Contact: ${message.name}`, text });
 }
 ```
 
@@ -42,6 +54,10 @@ logs the error once on the server.
 - **Validation** (zod, `contactSchema`), on trimmed values: a name of 1–100 characters, an email address of at most
   254 characters, a message of 1–5000 characters. A line break inside the name or the email is refused, so nothing
   downstream can read it as a mail header.
+- **The phone**, when `form-config.ts` switches it on, loosely: at most 32 characters, one line, an optional leading
+  `+`, then digits, spaces and `( ) - /`, with at least 6 digits (`+1 555 0100`, `+49 30 0000000`). An empty
+  optional phone is left out of the message; an empty required one is refused. With the switch off, a posted phone is
+  ignored.
 - An invalid submit comes back with one message per field, tied to it with `aria-describedby`, and the values as
   typed. A failed delivery comes back with the values as typed too, so the visitor keeps the message. Both resend
   the first render time, so fixing a field and sending at once is not taken for a bot, with or without JavaScript.
@@ -91,6 +107,7 @@ export default function Contact() {
 | `actions.ts` | `sendContact`, the server action |
 | `contact-message.ts` | `handleContact`, `contactSchema`, `MIN_FILL_MS` and the types |
 | `deliver.ts` | `deliver()`: replace it |
+| `form-config.ts` | `CONTACT_FORM`: the phone field `off`, `optional` or `required` (yours, like `deliver.ts`) |
 | `labels.ts`, `labels.de.ts` | the form's and the details' fixed strings, English and German |
 | `site-types.ts` | the kit's shared types this page uses (`ContactFacts`, `PostalAddress`, …) |
 | `content.ts` | `LOCALE`, `META` and `CONTENT` (English and German) |
@@ -132,6 +149,7 @@ aliases of your design's own tokens, light and dark, and checks every pair the p
 | `map` | `ReactNode` | the map link | replaces the link, e.g. an embed behind consent |
 | `labels` | `Partial<ContactLabels>` | English | see below |
 | `LinkComponent` | `LinkComponent` | plain `a` | renders the privacy, email and phone links |
+| `phone` | `'optional' \| 'required'` | `form-config.ts`'s | the phone field after the email; leave it out, so the form follows the file the server checks by (pass it only to preview the field with the switch off: the server then ignores the number) |
 
 A phone number becomes a `tel:` link with only its digits and `+`; after a country code, a `(0)` is dropped
 (`+49 (0)30 0000000` dials `tel:+49300000000`).
@@ -139,8 +157,8 @@ A phone number becomes a `tel:` link with only its digits and `+`; after a count
 ## Labels
 
 `CONTACT_LABELS` (English, the default) and `CONTACT_LABELS_DE`: the field labels (`name`, `email`, `message`), the
-button (`submit`, `sending`), the status (`sent`, `failed`), the errors (`required`, `invalid`, `tooLong`), the
-honeypot's label (`honeypot`), the privacy `notice`, and the details' heading and labels (`contact`, `phone`,
+button (`submit`, `sending`), the status (`sent`, `failed`), the errors (`required`, `invalid` for an email
+address, `tooLong`, `phoneInvalid`), the phone field's `optional` mark, the honeypot's label (`honeypot`), the privacy `notice`, and the details' heading and labels (`contact`, `phone`,
 `address`). `ContactPage` picks the set for its locale; `ContactView` takes any of them as `labels`.
 
 ## Keyboard and screen readers
@@ -161,6 +179,9 @@ same form posts to the server action.
 
 - Every colour is a design token (Brand), with every margin and box set on the element, so the page looks the
   same with or without Tailwind's preflight. A word wider than the screen breaks instead of running off it.
+- **From 2.0:** nothing changes until you switch the phone on: `form-config.ts` is new (`phone: 'off'`), and with it
+  off the page draws exactly what 2.0 drew. Labels you pass in full (a `ContactLabels` of your own) need the two new
+  keys, `phoneInvalid` and `optional`; a `Partial` set takes the English ones.
 - **From 1.x:** the props, the route, the server action and `content.ts` are the same; the page draws in your
   design tokens, and a long label of the send button wraps inside it.
 - The privacy notice is a line with a link, not a checkbox: answering a message needs no consent. Point

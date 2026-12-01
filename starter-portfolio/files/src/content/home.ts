@@ -30,14 +30,17 @@ const PICTURE = svg('0 0 640 480', `<rect width="640" height="480" ${g(0.1)}/><r
 const portrait = (opacity: number) =>
   svg('0 0 80 80', `<rect width="80" height="80" ${g(opacity)}/><circle cx="40" cy="32" r="14" fill="white"/><path d="M14 80c4-18 48-18 52 0z" fill="white"/>`);
 
-// Invented logos (shapes only); a logo's name is its accessible name when its alt is empty.
+// Invented logos (shapes only); a logo's name is its accessible name when its alt is empty. They are drawn in a mid
+// tone, so they read on a light and on a dark ground: each shape white, then black at an opacity over it (an opaque
+// grey from 36 % to 60 % black).
+const mark = (opacity: number, shape: string) => `<g fill="white">${shape}</g><g ${g(opacity)}>${shape}</g>`;
 const LOGOS: LogoCloudContent['logos'] = [
-  ['Northfield Sample', `<circle cx="16" cy="16" r="12" ${g(0.68)}/><rect x="36" y="10" width="76" height="12" rx="6" ${g(0.36)}/>`],
-  ['Example Builders', `<rect x="4" y="4" width="24" height="24" rx="4" ${g(0.75)}/><rect x="36" y="12" width="64" height="8" ${g(0.55)}/>`],
-  ['Placeholder & Co.', `<path d="M4 28L16 4l12 24z" ${g(0.68)}/><rect x="36" y="9" width="80" height="14" rx="2" ${g(0.36)}/>`],
-  ['Demo Studio', `<rect x="4" y="8" width="112" height="16" rx="8" ${g(0.55)}/>`],
-  ['Sample Labs', `<circle cx="12" cy="16" r="8" ${g(0.75)}/><circle cx="32" cy="16" r="8" ${g(0.55)}/><rect x="48" y="12" width="64" height="8" ${g(0.36)}/>`],
-  ['Fictional Freight', `<rect x="4" y="4" width="40" height="24" ${g(0.68)}/><rect x="52" y="4" width="64" height="24" ${g(0.17)}/>`],
+  ['Northfield Sample', mark(0.6, '<circle cx="16" cy="16" r="12"/>') + mark(0.42, '<rect x="36" y="10" width="76" height="12" rx="6"/>')],
+  ['Example Builders', mark(0.6, '<rect x="4" y="4" width="24" height="24" rx="4"/>') + mark(0.5, '<rect x="36" y="12" width="64" height="8"/>')],
+  ['Placeholder & Co.', mark(0.6, '<path d="M4 28L16 4l12 24z"/>') + mark(0.42, '<rect x="36" y="9" width="80" height="14" rx="2"/>')],
+  ['Demo Studio', mark(0.5, '<rect x="4" y="8" width="112" height="16" rx="8"/>')],
+  ['Sample Labs', mark(0.6, '<circle cx="12" cy="16" r="8"/>') + mark(0.5, '<circle cx="32" cy="16" r="8"/>') + mark(0.42, '<rect x="48" y="12" width="64" height="8"/>')],
+  ['Fictional Freight', mark(0.6, '<rect x="4" y="4" width="40" height="24"/>') + mark(0.36, '<rect x="52" y="4" width="64" height="24"/>')],
 ].map(([name = '', shape = '']) => ({ name, image: { src: svg('0 0 120 32', shape), alt: '', width: 120, height: 32 } }));
 
 const MAIL = `mailto:${CONTACT.email}`;

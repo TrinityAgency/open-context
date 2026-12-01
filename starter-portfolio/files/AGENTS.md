@@ -13,7 +13,8 @@ text, and before writing a project. Run `pnpm test && pnpm lint` after every cha
   `ABOUT_PAGE`, `CONTACT_PAGE`), each with its `meta` (title and description).
 - **`src/content/contact.ts`**: what the contact page shows: `CONTACT_PAGE`'s text with `CONTACT` and the privacy
   link from `LEGAL`.
-- **`src/content/blog.ts`**: the blog. `BLOG` (the posts folder, the blog's URL, posts per page), `blog` (the loader
+- **`src/content/blog.ts`**: the blog. `BLOG` (the posts folder, the blog's URL, posts per page and two switches for
+  the post pages, `pager` and `authorBox`; see "The blog views"), `blog` (the loader
   every page reads), `paths` (the blog's URLs), `blogMetadata` (a page's metadata with the feed links) and, per
   language, `BLOG_TEXT`: the index, post, author and category texts and the newsletter's heading.
 - **`src/content/work.ts`**: the work. `WORK` (the projects folder and the work's URL), `work` (the loader every work
@@ -41,7 +42,7 @@ The contact page is a part with logic of its own; its route renders the part's v
 
 | Route | Renders | Part |
 |---|---|---|
-| `src/app/contact/page.tsx` | `ContactView` with `contactContent(LOCALE)` | `src/app/_page-contact` (`page-contact` 2.0.0) |
+| `src/app/contact/page.tsx` | `ContactView` with `contactContent(LOCALE)` | `src/app/_page-contact` (`page-contact` 2.1.0) |
 
 The work's pages are this site's own code too: see "The work views".
 
@@ -54,6 +55,10 @@ spam (a hidden field, and a form sent within three seconds of opening the page) 
 - **Replace `deliver()`** in `src/app/_page-contact/deliver.ts` with your email service, database or help desk. As
   shipped it logs in development and refuses in production, so the form answers "could not be sent" and keeps what
   was typed, instead of dropping messages silently.
+- **A phone field** is off as shipped. `src/app/_page-contact/form-config.ts` switches it on (`phone: 'optional'`, a
+  field that may stay empty, or `'required'`); the form and the server action both read that file, so the server
+  checks exactly what the form shows. `deliver()` then gets `message.phone` when the visitor filled it in: pass it on
+  (the part's `README.md` shows how).
 - **The part's `content.ts` is not read.** The page's text is `CONTACT_PAGE` in `src/content/pages.ts`, the facts
   are `CONTACT` in `site.ts`; `src/content/contact.ts` puts them together.
 - **The map is a link** (OpenStreetMap, built from `CONTACT.address`), so nothing loads from another host. To embed
@@ -144,6 +149,8 @@ start a post.
   | `tags` | optional list; related posts share tags or the category |
   | `image` | optional: `{ src, alt, width, height }`, the picture at the top and in shares |
   | `draft` | optional: `true` keeps the post off every page, feed and the sitemap |
+  | `lang` | optional: the post's language when it is not the site's, a tag such as `de` or `en-GB`. The post's title, description, picture, contents and text carry it, so screen readers and hyphenation read them right; the page's own words stay in the site's language |
+  | `source` | optional: where the post first appeared, `{ name, url, canonical }` (`url` an `https://` address). The post links it under its dates ("First published in …"); `canonical: true` makes that address the post's canonical URL, for search engines (default `false`) |
 
   `readingMinutes` is computed from the text.
 - **Drafts and scheduling:** a post is on the site when `draft` is not `true` and `publishedAt` has passed. The site is
@@ -208,12 +215,17 @@ take their text from `src/content/blog.ts`:
 | View | Route files | Derived from |
 |---|---|---|
 | `src/components/blog/blog-index.tsx` | `src/app/blog/page.tsx`, `src/app/blog/page/[page]/page.tsx` | `blog-index-page` 2.0.0 |
-| `src/components/blog/post-page.tsx`, `table-of-contents.tsx`, `reading-progress.tsx` | `src/app/blog/[slug]/page.tsx` | `blog-post-page` 2.0.0 (plus the newsletter beside the post) |
+| `src/components/blog/post-page.tsx`, `table-of-contents.tsx`, `reading-progress.tsx`, `author-box.tsx`, `post-neighbours.ts` | `src/app/blog/[slug]/page.tsx` | `blog-post-page` 2.1.0 (plus the newsletter beside the post) |
 | `src/components/blog/author-page.tsx` | `src/app/blog/author/[author]/page.tsx` | `blog-author-page` 2.0.0 |
 | `src/components/blog/category-page.tsx` | `src/app/blog/category/[category]/page.tsx`, `…/page/[page]/page.tsx` | `blog-category-page` 3.0.0 |
 
 Change them here as you like: they are not parts. Every blog route is built ahead (`generateStaticParams`,
 `dynamicParams = false`), so an unknown slug, id or page number answers 404.
+
+Two switches in `BLOG`, both off as shipped: `pager: true` links the older and the newer post at the end of every
+post; `authorBox: true` shows "Written by" after the share links, with each author's portrait, bio and website (the
+`image`, `bio` and `url` in `authors.yaml`). A post's metadata (`postMetadata` in `post-page.tsx`) takes the canonical
+URL from its `source` when the post asks for it.
 
 A route that reads posts **at request time** instead (for example with `export const revalidate = 3600`) also needs
 the post files in the standalone server: add `outputFileTracingIncludes: { '/blog/**': ['./content/blog/**'] }` to
@@ -272,10 +284,10 @@ is lost the next time the template is installed, and it is no longer the proven 
 | Folder | Template | Version |
 |---|---|---|
 | `src/design-system/design-tokens` | `design-tokens` | 2.1.0 |
-| `src/components/site-header` | `site-header` | 2.0.0 |
+| `src/components/site-header` | `site-header` | 2.0.1 |
 | `src/components/site-footer` | `site-footer` | 2.0.0 |
 | `src/modules/site-cookie-consent` | `site-cookie-consent` | 2.1.0 |
-| `src/utils/site-seo` | `site-seo` | 1.0.0 |
+| `src/utils/site-seo` | `site-seo` | 1.1.0 |
 | `src/components/component-pagination` | `component-pagination` | 2.0.0 |
 | `src/components/component-breadcrumbs` | `component-breadcrumbs` | 2.0.0 |
 | `src/components/section-hero` | `section-hero` | 3.0.0 |
@@ -285,12 +297,12 @@ is lost the next time the template is installed, and it is no longer the proven 
 | `src/components/section-testimonials` | `section-testimonials` | 3.0.0 |
 | `src/components/section-faq` | `section-faq` | 3.0.1 |
 | `src/components/section-cta` | `section-cta` | 3.0.0 |
-| `src/utils/blog-content` | `blog-content` | 2.0.0 |
+| `src/utils/blog-content` | `blog-content` | 2.1.0 |
 | `src/utils/blog-rss-sitemap` | `blog-rss-sitemap` | 1.0.0 |
-| `src/components/blog-card` | `blog-card` | 2.0.0 |
+| `src/components/blog-card` | `blog-card` | 2.1.0 |
 | `src/components/blog-newsletter-cta` | `blog-newsletter-cta` | 2.0.0 |
 | `src/components/blog-share-buttons` | `blog-share-buttons` | 3.0.0 |
-| `src/app/_page-contact` | `page-contact` | 2.0.0 |
+| `src/app/_page-contact` | `page-contact` | 2.1.0 |
 | `src/app/_page-legal-imprint` | `page-legal-imprint` | 2.0.0 |
 | `src/app/_page-legal-privacy` | `page-legal-privacy` | 2.0.0 |
 | `src/app/_page-legal-terms` | `page-legal-terms` | 2.0.0 |
@@ -301,7 +313,8 @@ is lost the next time the template is installed, and it is no longer the proven 
 - the legal pages' and the not-found page's text: `src/app/_page-legal-imprint/content.ts`,
   `src/app/_page-legal-privacy/content.ts`, `src/app/_page-legal-terms/content.ts`,
   `src/app/_page-404-error/content.ts`;
-- where contact messages go: `src/app/_page-contact/deliver.ts`.
+- where contact messages go and whether the form asks for a phone number: `src/app/_page-contact/deliver.ts` and
+  `src/app/_page-contact/form-config.ts`.
 
 To change a part's behaviour, change it through its props (its `layout` among them: a part's `README.md` lists its
 layouts, where it has any), labels and content from your own code first. If that is not enough, the change belongs in
@@ -334,6 +347,57 @@ each proven on its own; the folders under "Parts" are some of them. Find more wi
   this site's `LOCALE` (`<FaqPage locale={LOCALE} />`; the part's `README.md` names it). One exception:
   `page-coming-soon` says `noindex`, so it is never added to `PAGES` and never linked from `NAV` or the footer (to make
   it the whole site until launch, render it from `src/app/page.tsx`; its `README.md` says how).
+- **The services pages** (`page-services`: an overview with a card per service, and a page per service) are a route
+  folder, not a private one, since every service is a page of its own. This site's `/services` is one page of its own
+  ("The pages"): to have a page per service instead, remove it first as "Removing a page" says, then
+  `npx @trinity369/use page-services --dir src/app/services`. Its `content.ts` is yours to write in: `SERVICES_BASE` is
+  the folder's path (`'/services'`), `LOCALE` the site's (`import { LOCALE } from '@/content/locale';` and
+  `export { LOCALE };` in place of its own line), `SITE_URL` the address in `SITE.url` (written out: `site.ts` imports
+  this file for `NAV`, so it cannot import `siteUrl()` back), `META` the overview's title without the company's name
+  (the layout adds it) and `CONTENT` the services, in both languages. Then, from `@/app/services/content` and
+  `@/app/services/services`: an entry
+  `servicesNav(CONTENT.en.services, SERVICES_BASE, 'Services', { overview: 'All services' })` in `NAV.en` and its German
+  twin in `NAV.de` (the header draws the services as a sub-menu);
+  `...servicePaths(CONTENT[LOCALE].services, SERVICES_BASE)` in `PAGES` in `src/app/sitemap.ts`; and the overview's
+  route (`import Services from './services/page'`) in the route modules list of `src/app/pages.test.tsx`. Where the
+  dashboard's route group already exists (below), the folder is `src/app/(site)/services`: install with
+  `--dir 'src/app/(site)/services'` and import from `@/app/(site)/services/…` and `./(site)/services/page`. The overview
+  takes the layout's metadata, the feed links among it; a service page sets its own canonical URL, so its head does not
+  name the feeds.
+- **The blog dashboard** (`blog-admin`): editors sign in at `/admin/blog` and write the posts, authors, categories and
+  pictures through forms. `npx @trinity369/use blog-admin --dir src/app/admin/blog`, then:
+  1. **Take it out of the site's frame.** The dashboard draws its own header and `main`, so the site's header, footer
+     and cookie banner must not wrap it. Create `src/app/(site)/layout.tsx` (a folder in brackets is no part of an
+     address) rendering what `src/app/layout.tsx` draws inside `<body>` around `children`: `ConsentProvider`, `Header`,
+     the `div` and `SiteFooter`. `src/app/layout.tsx` keeps `metadata`, `<html>`, `<body>` and the JSON-LD and renders
+     `children` alone. Move `page.tsx`, `error.tsx` and the route folders (`work`, `services`, `about`, `contact`,
+     `blog`, `imprint`, `privacy`, `terms`, your own and a page installed into its route) into `src/app/(site)/`; the
+     dashboard (`admin`), the feeds, `sitemap.ts`, `robots.ts`, `newsletter-action.ts`, `not-found.tsx` and the `_`
+     folders stay where they are. Imports follow the moved files: in a moved file, `./_page-…` and `../_page-…` become
+     `@/app/_page-…`; elsewhere (`src/app/pages.test.tsx`, `sitemap.ts`, `src/content/site.ts`), a moved file's or
+     folder's `./<name>…` and `@/app/<name>…` become `./(site)/<name>…` and `@/app/(site)/<name>…`; `pnpm typecheck`
+     names any that is left. `src/app/not-found.tsx` draws its view inside the site's frame (`import SiteLayout from
+     './(site)/layout';`, `<SiteLayout><NotFoundPage locale={LOCALE} /></SiteLayout>`), so a wrong address keeps the
+     header and footer. From then on a new page's route folder goes in `src/app/(site)/` (a template's too:
+     `--dir 'src/app/(site)/<folder>'`), and what this file says of the header, footer and banner in
+     `src/app/layout.tsx` holds for `src/app/(site)/layout.tsx`.
+  2. **Its `content.ts`:** `LOCALE` the site's (`import { LOCALE } from '@/content/locale';` and `export { LOCALE };`
+     in place of its own line), `ADMIN.blogDir` the blog of the site's language (`` `content/blog/${LOCALE}` ``: one
+     dashboard edits one blog), `ADMIN.siteName` the site's name (`SITE.name` from `@/content/site`). The pictures
+     already live where it looks for them (`public/blog`, served at `/blog`).
+  3. **The server's environment**, never the repository: `BLOG_ADMIN_USERS`, `BLOG_ADMIN_SECRET`, `BLOG_ADMIN_STORE`
+     and the store's own variables (its `README.md`, "Configuration");
+     `node src/app/admin/blog/_admin/hash-password.mjs` makes an editor's password hash. With the folder store under
+     `pnpm start`, set `BLOG_ADMIN_FOLDER_ROOT` to the checkout's absolute path: the server runs in
+     `.next/standalone`, which the next build replaces.
+  4. **`next.config.ts`:** `experimental: { serverActions: { bodySizeLimit: '6mb' } }`, so pictures over 1 MB upload.
+
+  It is linked from nowhere: never in `NAV`, `PAGES`, the sitemap or the footer (its pages say `noindex`). A save goes
+  live with the site's next build (its `README.md`, "What goes live when").
+
+Since CLI 1.3.0 an install without `--dir` also finds this site's `src/` folder and puts a page or component under it,
+and `npx @trinity369/use info <slug>` lists a part's layouts (pass one as `layout="<id>"`). The commands here keep
+`--dir`: it says exactly where a template lands.
 
 An installed template is a copy of a published one. Change it through its props (its `layout` among them) and its
 `content.ts`; an edit inside its files is lost the next time it is installed. Every part reads the design tokens, so
@@ -441,6 +505,7 @@ domain (`SITE.url`, or `SITE_URL` as the build reads it):
 | `src/app/pages.test.tsx` | every page view (home, services, about, contact, the work, a discipline, a project) renders `main#main` with one `h1` in both languages; the home page shows the newest projects; the contact page shows the email and phone from `site.ts`; every in-page link has its target and every link to another page points at a listed route; every linked route but the feeds is in the sitemap; the footer links both feeds; the route modules render `main#main` with one `h1` |
 | `src/content/work.test.ts` | both languages' projects name known disciplines and people and have a cover file; `moreWork` puts the same discipline first, newest first; every project link is under `/work/`; the feeds hold posts only; the sitemap lists every project and post once and no draft; a `client:`, `year:` or `url:` setting stops the build; its last block checks the sample projects (delete it with them) |
 | `src/content/blog.test.ts` | both languages' posts load and render (headings, image, code block); drafts stay out of the posts and the sitemap; both feeds parse and list exactly the visible posts; `subscribe()` refuses in production until replaced. Its counts and the render checks describe the sample posts: change them when you replace those |
+| `src/components/blog/post-page.test.tsx` | a post in another language marks only its own text with its `lang`; a post's `source` is linked under its dates; the pager and the author box stay off as shipped and draw when switched on; the canonical URL follows `source` only when the post asks for it, and every post's head names the feeds |
 | `src/content/claims.test.ts` | no source file, post or project states a `FORBIDDEN` phrase, however it is wrapped; no legal placeholder is left once the site has its own domain |
 | `src/content/legal-guard.test.ts` | the build-time guard: legal placeholders render on the sample domain only |
 | `src/design-system/tokens-only.test.ts` | the classes in every file under `src/` but the generated design files, the tests and the copy (`src/content/`, a part's `content.ts` and `labels`): no palette, white or black colour class, no radius from Tailwind's scale, no `font-sans` or `font-serif`, no radius, font or variable in brackets but a token (a step of `--oc-radius`, a weight or a contract font, an `--oc-*` variable); design-sync's guards report nothing |
