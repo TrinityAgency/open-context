@@ -14,7 +14,7 @@ import {
 } from './front-matter';
 import { compileMdx, runMdx, type CompiledMdx, type Heading, type MdxContent, type MdxOptions } from './mdx';
 import { countWords, readingMinutes } from './reading-time';
-import type { Author, Category, Post } from './site-types';
+import type { Author, Category, Post, PostOrigin } from './site-types';
 
 export type BlogOptions = {
   /** The content folder, relative to the project root (`process.cwd()`) or absolute, e.g. `content/blog`. */
@@ -28,11 +28,12 @@ export type BlogOptions = {
   /** Extra remark and rehype plugins for every post body. */
   mdx?: MdxOptions;
 };
-export type LoadedPost = { post: Post; Content: MdxContent; headings: Heading[] };
+/** A post carries `lang` and `source` (`PostOrigin`) only when its front matter sets them. */
+export type LoadedPost = { post: Post & PostOrigin; Content: MdxContent; headings: Heading[] };
 export type PostFilter = { category?: string; authorId?: string; tag?: string };
 export type Blog = {
   /** The visible posts, newest first, filtered. */
-  getPosts(filter?: PostFilter): Promise<Post[]>;
+  getPosts(filter?: PostFilter): Promise<(Post & PostOrigin)[]>;
   /** One visible post with its compiled body; null for a missing, draft or scheduled slug. */
   getPost(slug: string): Promise<LoadedPost | null>;
   getAuthors(): Promise<Author[]>;
@@ -43,7 +44,7 @@ export type Blog = {
   getTags(): Promise<{ tag: string; count: number }[]>;
 };
 
-type Source = { post: Post; file: string; body: string; bodyLine: number };
+type Source = { post: Post & PostOrigin; file: string; body: string; bodyLine: number };
 type Content = { posts: Source[]; authors: Author[]; categories: Category[] };
 
 const isMissing = (error: unknown) =>
@@ -135,7 +136,12 @@ export function createBlog(options: BlogOptions): Blog {
         if (!categoryIds.has(front.category)) {
           throw new BlogContentError(file, undefined, `category: unknown category "${front.category}" (not in categories.yaml)`);
         }
-        const post: Post = { slug, ...front, readingMinutes: readingMinutes(countWords(body), options.wordsPerMinute) };
+        // A key the front matter leaves out stays out of the post (zod keeps no undefined key): never `lang: undefined`.
+        const post: Post & PostOrigin = {
+          slug,
+          ...front,
+          readingMinutes: readingMinutes(countWords(body), options.wordsPerMinute),
+        };
         return { post, file, body, bodyLine };
       }),
     );

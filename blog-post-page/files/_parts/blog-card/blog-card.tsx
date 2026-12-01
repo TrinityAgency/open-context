@@ -1,7 +1,7 @@
 import { useId, type ComponentProps } from 'react';
 import { formatPostDate } from './format-date';
 import { BLOG_CARD_LABELS, type BlogCardLabels } from './labels';
-import type { Author, Category, ImageComponent, LinkComponent, Post } from './site-types';
+import type { Author, Category, ImageComponent, LinkComponent, Post, PostOrigin } from './site-types';
 
 function PlainLink(props: ComponentProps<LinkComponent>) {
   return <a {...props} />;
@@ -15,7 +15,8 @@ function PlainImage({ src, alt, width, height, className }: ComponentProps<Image
 export type BlogCardLayout = 'stacked' | 'split';
 
 export type BlogCardProps = {
-  post: Post;
+  /** The post, as blog-content gives it; a post's `lang` marks its title, description and image, not the labels. */
+  post: Post & PostOrigin;
   /** Where the title links, e.g. `/blog/${post.slug}`. */
   href: string;
   /** The authors to name, matched by post.authorIds (unknown ids are skipped). */
@@ -59,7 +60,7 @@ const TITLE_LINK =
 
 /**
  * A post preview: image, category, title link, description, then date, reading time and authors. The root carries
- * `data-layout` with the layout it drew.
+ * `data-layout` with the layout it drew; a post's `lang` marks the post's own text.
  */
 export function BlogCard({
   post,
@@ -80,31 +81,37 @@ export function BlogCard({
   // split needs a cover; without one the card is stacked
   const drawn: BlogCardLayout = layout === 'split' && post.image ? 'split' : 'stacked';
   const names = post.authorIds.flatMap((id) => authors.filter((author) => author.id === id).map((author) => author.name));
+  // A post's language (`lang`) marks the post's own text: its image (the alt text), title and description. The card,
+  // the category and the meta line stay in the page's language. ImageComponent takes no lang, so the image is wrapped
+  // in a box-less element (`display: contents`) that carries it, and only then.
+  const image = post.image ? (
+    <Image
+      src={post.image.src}
+      alt={post.image.alt}
+      width={post.image.width}
+      height={post.image.height}
+      className={IMAGE[drawn]}
+    />
+  ) : null;
   return (
     <article
       aria-labelledby={titleId}
       data-layout={drawn}
       className={[CARD[drawn], className].filter(Boolean).join(' ')}
     >
-      {post.image ? (
-        <Image
-          src={post.image.src}
-          alt={post.image.alt}
-          width={post.image.width}
-          height={post.image.height}
-          className={IMAGE[drawn]}
-        />
-      ) : null}
+      {image && post.lang ? <div lang={post.lang} className="contents">{image}</div> : image}
       <div className={TEXT}>
         {category ? (
           <p className={`m-0 text-xs font-semibold uppercase tracking-wide ${MUTED}`}>{category.name}</p>
         ) : null}
-        <Heading id={titleId} className={TITLE}>
+        <Heading id={titleId} lang={post.lang} className={TITLE}>
           <Link href={href} className={TITLE_LINK}>
             {post.title}
           </Link>
         </Heading>
-        <p className="m-0 text-sm leading-relaxed text-[var(--oc-ink-body,oklch(37.1%_0_none))]">{post.description}</p>
+        <p lang={post.lang} className="m-0 text-sm leading-relaxed text-[var(--oc-ink-body,oklch(37.1%_0_none))]">
+          {post.description}
+        </p>
         <p className={`m-0 mt-auto pt-2 text-xs leading-normal ${MUTED}`}>
           <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt, locale)}</time>
           <span aria-hidden="true"> · </span>

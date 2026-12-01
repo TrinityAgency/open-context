@@ -24,6 +24,7 @@ export const OG_LOCALE: Record<'en' | 'de', string> = { en: 'en_US', de: 'de_DE'
 
 /**
  * `dir`: the posts folder, relative to the project root. `base`: the blog's URL; this folder must sit at
- * app/<base>/[slug] (app/blog/[slug] → /blog/<slug>).
+ * app/<base>/[slug] (app/blog/[slug] → /blog/<slug>). `pager`: links to the newer and the older post after the
+ * related posts. `authorBox`: "Written by" with each author's portrait, bio and website after the share links.
  */
-export const BLOG = { dir: 'content/blog', base: '/blog' };
+export const BLOG = { dir: 'content/blog', base: '/blog', pager: false, authorBox: false };

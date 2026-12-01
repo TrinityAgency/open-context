@@ -13,9 +13,27 @@ Needs `@mdx-js/mdx` (3 or later), `yaml` (2 or later) and `zod` (3 or later) in 
 1. Write posts: `content/blog/posts/<slug>.mdx`, with `content/blog/authors.yaml` and `content/blog/categories.yaml`
    beside them. The format, and what the build refuses, is in `_parts/blog-content/README.md`.
 2. Edit `content.ts`: `SITE` (your site's name, absolute URL and description, used for share links, the canonical
-   URL and the `Article` data) and `BLOG` (the posts folder and the blog's URL).
+   URL and the `Article` data) and `BLOG` (the posts folder, the blog's URL and the two switches below).
 3. Pick the language: `LOCALE` in `content.ts` is `'en'` (the default) or `'de'` (the German set). Set `lang` on
    `<html>` in your root layout to match. Routes stay English in both.
+
+**The switches** (`BLOG` in `content.ts`, both off by default; `PostPage` also takes them as props):
+
+- `pager: true` adds links to the newer and the older post after the related posts ("Older post" at the start,
+  "Newer post" at the end), by publication date among the visible posts. The newest post shows only the older one,
+  the oldest only the newer one, and a blog of one post shows none.
+- `authorBox: true` adds "Written by" after the share links: per author, in the post's `authorIds` order, the
+  portrait (`image` in `authors.yaml`), the name linking to the author's page, the bio (a blank line starts a
+  paragraph) and the website (`url`), each only when set.
+
+**Two front matter facts** (see `_parts/blog-content/README.md`):
+
+- `lang: en` marks a post written in another language than the site: its title, description, picture, the list of
+  its headings and its body carry `lang`, so screen readers and translation tools read them right. The page's own
+  words (dates, "By", the labels) stay in the site's language.
+- `source: { name, url, canonical }` names where the post first appeared: a line "First published in <name>" under
+  the dates links there. With `canonical: true` the page's canonical URL is `source.url`, so search engines credit
+  the original; without it (the default) the canonical URL stays the post's own.
 
 **The other blog pages.** The breadcrumbs link to `/` and `/blog`, the category to `/blog/category/<id>`, the
 authors to `/blog/author/<id>`. Install `blog-index-page`, `blog-category-page` and `blog-author-page` beside this
@@ -24,8 +42,9 @@ one and the four form one blog; without them those links answer 404 (and your si
 **Another URL.** Move the folder (e.g. to `app/journal/[slug]`) and set `BLOG.base` to match (`/journal`). Keep
 `BLOG.base` equal in every blog page.
 
-The page body is `PostPage({ locale, slug, blog? })` in `post-page.tsx`; `page.tsx` builds the routes, the metadata,
-and renders the body with `LOCALE`. A site that keeps its locale elsewhere renders the body itself:
+The page body is `PostPage({ locale, slug, blog?, pager?, authorBox? })` in `post-page.tsx`; `page.tsx` builds the
+routes and the metadata (`postMetadata`) and renders the body with `LOCALE`. A site that keeps its locale elsewhere
+renders the body itself:
 
 ```tsx
 import { PostPage } from '@/app/blog/[slug]/post-page';
@@ -42,17 +61,19 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
 
 | File | |
 |---|---|
-| `page.tsx` | the route: `generateStaticParams` over the visible posts, `dynamicParams = false`, `generateMetadata` (canonical URL, Open Graph `article` with dates and authors, Twitter card) and the page |
-| `post-page.tsx` | `PostPage`: the post and everything around it, with Next's `Link` |
+| `page.tsx` | the route: `generateStaticParams` over the visible posts, `dynamicParams = false`, `generateMetadata` and the page |
+| `post-page.tsx` | `PostPage`: the post and everything around it, with Next's `Link`; `postMetadata` (canonical URL, Open Graph `article` with dates and authors, Twitter card) |
 | `table-of-contents.tsx` | `TableOfContents`: the post's `h2`/`h3` headings as in-page links |
 | `reading-progress.tsx` | `ReadingProgress` (the bar) and `readingProgress` (the pure measure) |
+| `post-neighbours.ts` | `postNeighbours(posts, slug)`: the newer and the older post beside one |
+| `author-box.tsx` | `AuthorBox`: "Written by" with the authors' portraits, names, bios and websites |
 | `content.ts` | `LOCALE`, `SITE`, `OG_LOCALE` and `BLOG` |
 | `labels.ts`, `labels.de.ts` | the page's own labels |
-| `_parts/blog-content` | a copy of `blog-content` 2.0.0, byte for byte: reads, checks and compiles the posts |
-| `_parts/blog-card` | `blog-card` 2.0.0: the related posts' cards, the date format and the reading-time label |
+| `_parts/blog-content` | a copy of `blog-content` 2.1.0, byte for byte: reads, checks and compiles the posts |
+| `_parts/blog-card` | `blog-card` 2.1.0: the related posts' cards, the date format and the reading-time label |
 | `_parts/component-breadcrumbs` | `component-breadcrumbs` 2.0.0: the trail and its `BreadcrumbList` data |
 | `_parts/blog-share-buttons` | `blog-share-buttons` 3.0.0: the share links |
-| `_parts/site-seo` | `site-seo` 1.0.0: the metadata and the `Article` data |
+| `_parts/site-seo` | `site-seo` 1.1.0: the metadata and the `Article` data |
 
 Each `_parts` folder has its own README. The folders start with an underscore, so Next never serves them as routes.
 
@@ -64,14 +85,14 @@ page looks the same as before with no design system loaded.
 
 | Token | Used for | Without a design system |
 |---|---|---|
-| `--oc-ink` | the title, the author links, the contents' title and links under the pointer | `oklch(20.5% 0 none)` |
-| `--oc-ink-body` | the description, the contents' links | `oklch(37.1% 0 none)` |
-| `--oc-ink-muted` | the category, the date line | `oklch(43.9% 0 none)` |
-| `--oc-line` | the rule above the share links | `oklch(92.2% 0 none)` |
+| `--oc-ink` | the title, the author links, the source link, the contents' title and links under the pointer, the pager's titles | `oklch(20.5% 0 none)` |
+| `--oc-ink-body` | the description, the contents' links, the authors' bios | `oklch(37.1% 0 none)` |
+| `--oc-ink-muted` | the category, the date line, the source line, the pager's "Newer post" and "Older post" | `oklch(43.9% 0 none)` |
+| `--oc-line` | the rule above the share links, the pager's borders | `oklch(92.2% 0 none)` |
 | `--oc-brand-ink` | the reading progress bar | `oklch(20.5% 0 none)` |
 | `--oc-focus` | the focus ring | `oklch(20.5% 0 none)` |
-| `--oc-radius` | the post's image (2 ×) | `0.25rem` |
-| `--oc-font-heading` | the title, "Related posts" | the page's font |
+| `--oc-radius` | the post's image, the pager's links (2 ×) | `0.25rem` |
+| `--oc-font-heading` | the title, "Related posts", "Written by" and the authors' names, the pager's titles | the page's font |
 | `--oc-font-body` | the table of contents | the page's font |
 
 To set them from a claude.ai design system, use the `design-tokens` template (its `design-sync.mjs` writes them as
@@ -88,9 +109,15 @@ aliases of your design's own tokens, light and dark, and checks every pair the p
 | `locale` | `'en' \| 'de'` | | picks the labels and the date format |
 | `slug` | `string` | | a missing, draft or scheduled slug calls `notFound()` |
 | `blog` | `Blog` | the posts in `BLOG.dir` | another source, e.g. `createBlog({ dir, includeDrafts: true })` for a preview |
+| `pager` | `boolean` | `BLOG.pager` (`false`) | the newer and the older post at the end |
+| `authorBox` | `boolean` | `BLOG.authorBox` (`false`) | "Written by" after the share links |
 
-`TableOfContents({ headings, label })`: renders nothing for fewer than two headings; each `h3` sits under the `h2`
-before it. `ReadingProgress({ targetId })`: measures the element with that id (`post-body`, the article).
+`postMetadata({ locale, slug, blog? })`: the route's `Metadata`, `{}` for a slug with no page.
+`TableOfContents({ headings, label, lang? })`: renders nothing for fewer than two headings; each `h3` sits under the
+`h2` before it; `lang` goes on the list of headings. `ReadingProgress({ targetId })`: measures the element with that
+id (`post-body`, the article). `postNeighbours(posts, slug)`: `{ newer?, older? }` from `getPosts`' list (newest
+first). `AuthorBox({ authors, labels, paths, LinkComponent?, ImageComponent?, className? })`: draws nothing for no
+author; a website on this site (`/…`) goes through `LinkComponent`, another host's through a plain `a`.
 
 ## Labels
 
@@ -104,6 +131,12 @@ The page's own (`labels.ts`, German in `labels.de.ts`), picked by `locale`:
 | `updated` | Updated | Aktualisiert |
 | `home` | Home | Startseite |
 | `blog` | Blog | Blog |
+| `writtenBy` | Written by | Verfasst von |
+| `authorWebsite` | Website | Website |
+| `pager` | Post navigation | Beitragsnavigation |
+| `newer` | Newer post | Neuerer Beitrag |
+| `older` | Older post | Älterer Beitrag |
+| `firstPublished(name)` | First published in <name> | Zuerst erschienen in <name> |
 
 The reading time and "By" come from `_parts/blog-card`'s labels, the trail's and the share links' labels from their
 parts, all picked by the same `locale`.
@@ -117,6 +150,12 @@ parts, all picked by the same `locale`.
 - The body is an `article`; its headings keep the ids the table of contents links to.
 - The share links are a group named by their title; see `_parts/blog-share-buttons/README.md`.
 - The related posts are a region named by their `h2`; each card's title is an `h3`.
+- With `authorBox`, the authors are a region named by its `h2` ("Written by"); each name is an `h3` linking to the
+  author's page.
+- With `pager`, the newer and the older post are a navigation landmark ("Post navigation"); each link reads its
+  label and the post's title ("Older post <title>").
+- A post's `lang` sits on its own text only (title, description, picture, the list of its headings, body, and its
+  title and description wherever another page shows them), never on the page's labels.
 - The progress bar is decorative and hidden from screen readers.
 
 ## Client islands
@@ -137,3 +176,8 @@ unmount), and `_parts/blog-share-buttons/share-actions.tsx` (native share and co
 - **From 1.x:** the props, the route and `content.ts` are the same; the page and its parts draw in your design
   tokens. The reading progress bar takes your brand-ink colour (the brand colour that stays readable on your
   surface), and a long heading stays inside the table of contents.
+- **From 2.0:** with the switches off (the default) the page draws what 2.0.0 drew. New: the `pager` and
+  `authorBox` switches, a post's `lang` and `source`, and `postMetadata` in `post-page.tsx` (`page.tsx` calls it).
+  A re-install replaces the part copies in `_parts/` in place, and no file is left behind. Your own `content.ts`
+  from 2.0.0 keeps working (both switches are then off); add `pager: true` or `authorBox: true` to `BLOG` to turn
+  one on. `PostPageLabels` gains six keys (a set of your own needs them).
