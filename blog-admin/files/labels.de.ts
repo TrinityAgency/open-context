@@ -138,8 +138,8 @@ export const ADMIN_LABELS_DE: AdminLabels = {
   idTaken: 'Diese Kennung ist bereits vergeben.',
   unreadable: 'Das konnte nicht gelesen werden.',
   bodyExpression: 'Code in { } wird über die Verwaltung nicht geschrieben (ein Kommentar {/* … */} ist möglich).',
-  bodyComponent: 'Hier sind nur HTML-Elemente wie <p> oder <details> möglich, keine Komponenten und keine anderen Namen.',
-  bodyAttribute: 'Ein Attribut ist hier reiner Text: Ereignis-Handler (on…), style und Attribute als Code sind nicht erlaubt.',
+  bodyComponent: 'Hier sind nur die HTML-Elemente möglich, die ein Beitrag braucht, etwa <p>, <img> oder <details>: keine Komponenten, Formulare, Frames und kein SVG.',
+  bodyAttribute: 'Hier sind nur die üblichen Attribute möglich, kleingeschrieben und als reiner Text, und Links auf eine Seite, eine andere Website (https:), eine E-Mail (mailto:) oder ein Telefon (tel:).',
   storeFailed: 'Nichts wurde gespeichert: Der Speicherort des Blogs hat nicht geantwortet. Ihr Text steht noch hier; bitte versuchen Sie es gleich noch einmal.',
   previewFailed: 'Die Vorschau konnte nicht erstellt werden. Ihr Text ist unverändert; bitte prüfen Sie ihn und versuchen Sie es noch einmal.',
 };

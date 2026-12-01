@@ -53,7 +53,11 @@ function frameDocument(drawn: ReactNode, title: string, lang: string, holder: HT
     .join('\n')
     .replace(/<\/style/gi, '<\\/style');
   const theme = holder?.closest('[data-theme]')?.getAttribute('data-theme');
-  return `<!doctype html><html lang="${attr(lang)}"${theme ? ` data-theme="${attr(theme)}"` : ''}><head><meta charset="utf-8"><style>${css}</style></head><body class="${FRAME_BODY}">${body}</body></html>`;
+  // A second wall beside the body rules: pictures, media and fonts from this site only, and nothing else loads. The
+  // site's origin is written out, because a frame sandboxed without allow-same-origin has an origin of its own.
+  const origin = window.location.origin;
+  const csp = `default-src 'none'; img-src ${origin} data:; media-src ${origin}; font-src ${origin} data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'`;
+  return `<!doctype html><html lang="${attr(lang)}"${theme ? ` data-theme="${attr(theme)}"` : ''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${attr(csp)}"><style>${css}</style></head><body class="${FRAME_BODY}">${body}</body></html>`;
 }
 
 type Edit = { before: string; after: string; line?: boolean };

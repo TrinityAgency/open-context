@@ -1,6 +1,6 @@
 {
   "name": "blog-admin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Blog Admin",
   "description": "A blog dashboard of the site's own at /admin/blog: sign-in by email and password, posts, authors, categories and images written as the blog's own files, through a folder store or a GitHub store",
   "type": "page",

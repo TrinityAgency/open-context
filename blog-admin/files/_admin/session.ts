@@ -3,9 +3,11 @@
 // with BLOG_ADMIN_SECRET. Nothing is stored on the server: a session ends at its expiry, when the secret changes, when
 // its email leaves BLOG_ADMIN_USERS, or when that editor's password hash changes.
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { ADMIN } from '../content';
 import { normalizeEmail } from './config';
 
-export const COOKIE = { name: 'oc_blog_admin', path: '/admin/blog', maxAge: 43200 } as const;
+// Sent only to the dashboard's own path (content.ts's ADMIN.base), so a dashboard served elsewhere keeps its sign-in.
+export const COOKIE = { name: 'oc_blog_admin', path: ADMIN.base, maxAge: 43200 } as const;
 
 /** How the cookie is set (R59): never readable by script, never sent from another site, and `Secure` when asked. */
 export function cookieOptions(secure: boolean) {

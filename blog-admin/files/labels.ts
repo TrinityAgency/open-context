@@ -297,8 +297,8 @@ export const ADMIN_LABELS: AdminLabels = {
   idTaken: 'This id is already taken.',
   unreadable: 'This could not be read.',
   bodyExpression: 'Code in { } is not written through the dashboard (a comment {/* … */} is fine).',
-  bodyComponent: 'Only HTML elements such as <p> or <details> can be written here, not components or other names.',
-  bodyAttribute: 'An attribute is plain text here: event handlers (on…), style and attributes written as code are not allowed.',
+  bodyComponent: 'Only the HTML elements a post needs, such as <p>, <img> or <details>, can be written here: no components, forms, frames or SVG.',
+  bodyAttribute: 'Only the usual attributes, in lower case and as plain text, and links to a page, another site (https:), an email (mailto:) or a phone (tel:) can be written here.',
   storeFailed: 'Nothing was saved: the place the blog is stored did not answer. Your text is still here; please try again in a moment.',
   previewFailed: 'The preview could not be drawn. Your text is unchanged; please check it and try again.',
 };

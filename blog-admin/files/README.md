@@ -13,6 +13,11 @@ It installs at `app/admin/blog/` (in a `src/` project, `src/app/admin/blog/`). T
 pages (`blog-index-page`, `blog-post-page`, …) read: `content/blog/` at the project's root, as `content.ts` sets it.
 `@/` in the examples below is the project's own alias (its root, or `src/`).
 
+**It needs a blog on `blog-content` 2.1.0 or later:** `blog-index-page`, `blog-post-page` and `blog-author-page`
+2.1.0, `blog-category-page` 3.1.0, or a starter from 2.2.0. The editor writes a post's language and the place it was
+first published (`lang` and `source`), which an earlier blog refuses as unknown keys, so its next build stops on that
+post. Update the blog pages first, or leave Language and "First published in" empty.
+
 ## Configuration
 
 Everything is set in the server's environment, never in the repository. Missing or malformed configuration stops the
@@ -55,7 +60,9 @@ from stdin and never from an argument, which would stay in the shell's history. 
 ## Where it saves: two stores
 
 - **The folder store** (`BLOG_ADMIN_STORE=folder`) writes into a checkout of the project on the server: for
-  development (`next dev`), for tests, and for a self-hosted server that rebuilds the site after a save.
+  development (`next dev`), for tests, and for a self-hosted server that rebuilds the site after a save. A server
+  that is not such a checkout (a container image, a copied standalone build) keeps the saves only until its next
+  deploy: use the GitHub store there, or a store of your own.
 - **The GitHub store** (`BLOG_ADMIN_STORE=github`) makes one commit per save on a branch, through GitHub's API with
   a fine-grained token: for a host that builds the site on every push. Its commits are named `blog: <verb> <path>`
   and never name the editor.
@@ -81,8 +88,9 @@ dashboard says the save stands and the after-save step failed.
 - **Passwords** are scrypt hashes (N 2^17, r 8, p 1: OWASP's floor). A wrong password and an unknown email get the
   same answer, and an unknown email still runs a full check, against a fixed dummy hash.
 - **The session** is a cookie `oc_blog_admin`: the email, an expiry 12 hours on and a tie to the editor's password
-  hash, signed with HMAC-SHA256. It is `HttpOnly`, `SameSite=Strict`, limited to `/admin/blog`, and `Secure` in
-  production. Removing an editor from `BLOG_ADMIN_USERS`, or giving them a new password hash, ends their sessions;
+  hash, signed with HMAC-SHA256. It is `HttpOnly`, `SameSite=Strict`, `Secure` in production, and sent only to the
+  dashboard's own path: `ADMIN.base` in `content.ts` (`/admin/blog` as installed; move the folder and set `base` to
+  match). Removing an editor from `BLOG_ADMIN_USERS`, or giving them a new password hash, ends their sessions;
   changing `BLOG_ADMIN_SECRET` ends everyone's. Once half a session has passed, the next save renews it.
 - **Repeated failures:** after 5 failed sign-ins within 15 minutes, that email is refused, with the same message,
   until the window has passed, whatever address the attempts come from; after 20 from one address, that address is
@@ -96,13 +104,23 @@ dashboard says the save stands and the after-save step failed.
   blog's content and picture folders (resolved, prefix-checked, no symbolic link followed).
 - **Pictures** are recognised by their bytes (PNG, JPEG, WebP, AVIF; SVG refused), at most 5 MB, with alt text, and
   never replaced: an upload whose name is taken gets a number (`photo-2.png`).
-- **A body written here is Markdown and HTML, never code.** MDX runs whatever a `{ }` holds, on the server (in the
-  preview, and at the site's build), so the dashboard refuses, with the line, a `{ }` that holds anything but a
-  comment, a component (`<Callout>`, `<Box.Item>`) or any name that is not a plain lowercase HTML element, and an
-  attribute that is not plain text, an event handler (`on…`), `style` or `dangerouslySetInnerHTML`. Posts that need
-  components or expressions are written in the repository, where the owner reviews them.
+- **A body written here is Markdown and the HTML a post needs, never code**, and what it may hold is a list, not a
+  list of refusals. MDX runs whatever a `{ }` holds, on the server (in the preview, and at the site's build), and React
+  writes most attributes as they are given, so the dashboard refuses, with the line:
+  - a `{ }` that holds anything but a comment;
+  - an element that is not one of the HTML elements a post needs (text, headings, lists, tables, quotes, `details`,
+    `figure`, `img`, `picture`, `video`, `audio`; `_admin/body-rules.ts` lists them) or a custom element
+    (`<sample-box>`): components (`<Callout>`), forms and their controls, frames, SVG and MathML are refused;
+  - an attribute that is not one of the usual ones (`href`, `src`, `alt`, `title`, `class`, `id`, `lang`, `colspan`,
+    `aria-…`, `data-…` and a few more), in lower case and written as text: event handlers, `style`, `HREF`, `ping`
+    or `formaction` are refused;
+  - a link (`href`, a Markdown link or a link definition) that does not go to a page of the site, a part of one
+    (`#…`), another site (`http:`, `https:`), an email address (`mailto:`) or a phone number (`tel:`).
+
+  Posts that need components or expressions are written in the repository, where the owner reviews them.
 - **The preview** is drawn by the blog's own compiler with those rules, on the server, and shown in a sandboxed frame
-  that allows nothing (no script, no same-origin access).
+  that allows nothing (no script, no same-origin access), whose page has a Content-Security-Policy of its own:
+  pictures, media and fonts from the site only, and nothing else loads.
 - **A store that does not answer** (GitHub's errors or a time-out after 30 seconds, a full disk) saves nothing; the
   dashboard says so and the form keeps every typed word. The server's log gets the store's message (a status and a
   path, never the token).
@@ -139,6 +157,15 @@ The toolbar's buttons wrap the selection in the text area; the text area works w
   session that ended leaves every typed word in place.
 - `_ui/body-editor.tsx`: the text area's toolbar and the preview (it draws the preview's page with React's renderer,
   which is why `react-dom` is a peer).
+
+## From 1.0.0
+
+1.0.1 writes the body rules as a list of what a body may hold (1.0.0 refused a list of things, and a link in another
+case, a `javascript:` address, a form or an SVG animation got past it), gives the preview's page its own
+Content-Security-Policy, and sends the session cookie to `ADMIN.base` (1.0.0 fixed it at `/admin/blog`). A post saved
+by 1.0.0 that holds an element or attribute the list leaves out still builds; the dashboard refuses it at its next
+save, naming the line. Install 1.0.1 over 1.0.0 with the CLI; `content.ts` and `_admin/after-save.ts` are yours (save
+them first, as every install overwrites the folder's files).
 
 ## Notes
 
