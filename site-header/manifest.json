@@ -1,6 +1,6 @@
 {
   "name": "site-header",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "title": "Site Header",
   "description": "Responsive site navigation in three layouts (bar, centered, minimal): mobile drawer, skip link and current-page mark, in the project's design system",
   "type": "component",
@@ -17,7 +17,7 @@
   ],
   "outputDir": "components/site-header",
   "files": ["site-header.tsx", "close-on-navigate.tsx", "is-current.ts", "labels.ts", "labels.de.ts", "site-types.ts", "README.md"],
-  "proof": "installs alone on Next 16; layouts bar, centered, minimal; default look equals 1.0.0; drawer and sub-menu measured open; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean",
+  "proof": "installs alone on Next 16; layouts bar, centered, minimal; default look equals 2.0.0; drawer and sub-menu measured open; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean",
   "peerDependencies": { "react": ">=19", "tailwindcss": ">=4" },
   "postMessage": "See components/site-header/README.md for the layouts, the design tokens it reads, props, the German label set and the Next link/image wiring."
 }
