@@ -2,7 +2,7 @@
 
 import { useActionState, useId, type ReactNode } from 'react';
 import { sendContact } from './actions';
-import type { ContactField, ContactResult } from './contact-message';
+import type { ContactError, ContactField, ContactResult } from './contact-message';
 import type { ContactLabels } from './labels';
 
 export type ContactFormProps = {
@@ -11,7 +11,14 @@ export type ContactFormProps = {
   labels: ContactLabels;
   /** The line above the button, e.g. the privacy notice with its link (rendered on the server). */
   notice?: ReactNode;
+  /** A phone field after the email, as `form-config.ts` sets it; absent, no phone field. */
+  phone?: 'optional' | 'required';
 };
+
+/** The message under a field: the shared ones, but a phone number's own for an invalid phone. */
+export function fieldError(labels: ContactLabels, field: ContactField, error: ContactError): string {
+  return field === 'phone' && error === 'invalid' ? labels.phoneInvalid : labels[error];
+}
 
 const INITIAL: ContactResult = { status: 'idle' };
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--oc-focus,oklch(20.5%_0_none))]';
@@ -20,12 +27,13 @@ const FIELD = `m-0 mt-1.5 box-border block w-full appearance-none rounded-[calc(
 const ERROR = 'm-0 mt-1.5 text-sm font-medium text-[var(--oc-ink,oklch(20.5%_0_none))]';
 
 /**
- * The contact form: name, email and message, sent through a server action. Client island. It works before
+ * The contact form: name, email, a phone when `phone` is set, and message, sent through a server action. Client
+ * island. It works before
  * hydration and without JavaScript (the form posts to the action and the page comes back with the result). After
  * an invalid submit or a failed delivery, the typed values stay in the fields and each error is tied to its field;
  * the form resends the first `startedAt`, so a quick fix is not taken for a bot.
  */
-export function ContactForm({ startedAt, labels, notice }: ContactFormProps) {
+export function ContactForm({ startedAt, labels, notice, phone }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(sendContact, INITIAL);
   const id = useId();
   const kept = state.status === 'invalid' || state.status === 'failed' ? state : null;
@@ -48,7 +56,7 @@ export function ContactForm({ startedAt, labels, notice }: ContactFormProps) {
     const error = errors[name];
     return error ? (
       <p id={`${id}-${name}-error`} className={ERROR}>
-        {labels[error]}
+        {fieldError(labels, name, error)}
       </p>
     ) : null;
   };
@@ -69,6 +77,22 @@ export function ContactForm({ startedAt, labels, notice }: ContactFormProps) {
         <input type="email" autoComplete="email" maxLength={254} {...field('email')} />
         {errorLine('email')}
       </div>
+      {phone ? (
+        <div>
+          <label htmlFor={`${id}-phone`} className={LABEL}>
+            {phone === 'optional' ? `${labels.phone} (${labels.optional})` : labels.phone}
+          </label>
+          <input
+            type="tel"
+            autoComplete="tel"
+            maxLength={32}
+            {...field('phone')}
+            required={phone === 'required'}
+            aria-required={phone === 'required' ? true : undefined}
+          />
+          {errorLine('phone')}
+        </div>
+      ) : null}
       <div>
         <label htmlFor={`${id}-message`} className={LABEL}>
           {labels.message}

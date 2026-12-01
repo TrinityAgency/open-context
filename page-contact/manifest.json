@@ -1,6 +1,6 @@
 {
   "name": "page-contact",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "title": "Contact Page",
   "description": "Contact page: a form with a server action, spam traps and validation, contact details and a map link, in the project's design system",
   "type": "page",
@@ -19,12 +19,13 @@
     "contact-view.tsx",
     "content.ts",
     "deliver.ts",
+    "form-config.ts",
     "labels.de.ts",
     "labels.ts",
     "page.tsx",
     "site-types.ts"
   ],
-  "proof": "installs alone on Next 16; default look equals 1.0.0; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; form flow with and without JavaScript; mutants caught",
+  "proof": "installs alone on Next 16; default look equals 2.0.0; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; form flow with and without JavaScript; mutants caught",
   "peerDependencies": { "react": ">=19", "next": ">=16", "tailwindcss": ">=4", "zod": ">=3" },
   "postMessage": "Installed at app/page-contact/ (served at /page-contact; rename the folder for another path). Edit content.ts, and replace deliver() in deliver.ts before production (it refuses there); see README.md."
 }
