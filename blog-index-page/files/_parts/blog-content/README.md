@@ -55,6 +55,13 @@ Text in Markdown. `## Headings` and `### headings` become the table of contents.
 | `tags` | optional list of 1–40 characters each, no repeats |
 | `image` | optional `{ src, alt, width, height }`; `src` is a path on this site or a `data:image/` URI |
 | `draft` | optional, default `false` |
+| `lang` | optional: the post's language when it is not the site's, a language tag such as `de`, `en-GB` or `zh-Hant-TW` (the language in lowercase, then its subtags). A page that draws the post can set it as the article's `lang`, so screen readers and hyphenation read it right |
+| `source` | optional `{ name, url, canonical }`: where the post first appeared. `name` 1–120 characters, `url` an https address, `canonical: true` when the post's canonical URL should be that address (default `false`) |
+
+```yaml
+lang: de
+source: { name: Sample Journal, url: https://example.com/articles/first-steps }
+```
 
 Slugs and ids are lowercase letters and digits joined by single hyphens. `page`, `author` and `category` are
 reserved (the blog's own routes use them). Any other key, such as the typo `publishAt`, is refused.
@@ -174,7 +181,9 @@ design tokens (Brand, below), the same with and without preflight. `h2` and `h3`
 lists and quotes break a word wider than the column (a long compound on a phone). Spread your own over it to change one
 element: `{ ...mdxComponents({ LinkComponent: Link }), blockquote: MyQuote }`.
 
-The types (`Post`, `Author`, `Category`, `ImageRef`, `LinkComponent`) are in `site-types.ts`.
+The types (`Post`, `PostOrigin`, `PostSource`, `Author`, `Category`, `ImageRef`, `LinkComponent`) are in
+`site-types.ts`. A post the loader gives is a `Post & PostOrigin`: it carries `lang` and `source` only when its front
+matter sets them (never as `undefined`).
 
 ## Labels
 
@@ -209,6 +218,9 @@ None. Everything runs on the server at build time (`node:fs`); never import this
 - Images in posts are plain `img` elements with `loading="lazy"`: nothing loads before it is scrolled into view, and
   with the refusals above nothing a post shows loads from another host.
 - There is no code highlighting built in; add a rehype plugin through `mdx.rehypePlugins` if you want one.
+- **From 2.0:** two optional front matter keys, `lang` and `source` (above). Posts without them read exactly as before,
+  and every other unknown key is still refused. `getPosts` and `getPost` give `Post & PostOrigin`, and `sortPosts` and
+  `relatedPosts` give back the type they were given; the shared `Post` type itself is unchanged.
 - **From 1.x:** the loader is unchanged. `mdxComponents()` draws in your design tokens (above): with none set it looks as
   1.x did, except that headings take the heading font when your design sets one and text breaks a word wider than the
   column instead of running off the page.

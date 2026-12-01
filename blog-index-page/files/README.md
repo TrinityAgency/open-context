@@ -46,8 +46,8 @@ export default function Blog() {
 | `blog-index.tsx` | `BlogIndexPage`: the filter, the cards and the page links, with Next's `Link` |
 | `content.ts` | `LOCALE`, `META`, `CONTENT` (English and German) and `BLOG` |
 | `labels.ts`, `labels.de.ts` | the page's own labels |
-| `_parts/blog-content` | a copy of `blog-content` 2.0.0, byte for byte: reads and checks the posts |
-| `_parts/blog-card` | a copy of `blog-card` 2.0.0: one card |
+| `_parts/blog-content` | a copy of `blog-content` 2.1.0, byte for byte: reads and checks the posts |
+| `_parts/blog-card` | a copy of `blog-card` 2.1.0: one card |
 | `_parts/component-pagination` | a copy of `component-pagination` 2.0.0: the page links |
 
 Each `_parts` folder has its own README. The folders start with an underscore, so Next never serves them as routes.
@@ -120,3 +120,6 @@ None.
   without Tailwind's preflight. A word wider than the screen breaks instead of running off it.
 - **From 1.x:** the props, routes and `content.ts` are the same; the page and its parts draw in your design tokens,
   and a filter chip with a long category name wraps inside itself instead of running past the screen.
+- **From 2.0:** the props, routes and `content.ts` are the same, and so is the look. A post written in another
+  language than the site (front matter `lang`, see `_parts/blog-content/README.md`) gets a card whose title,
+  description and picture carry that language. A re-install replaces the part copies in `_parts/` in place.
