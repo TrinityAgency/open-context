@@ -7244,8 +7244,8 @@
         "tailwind",
         "zod"
       ],
-      "fileCount": 228,
-      "version": "1.0.0",
+      "fileCount": 229,
+      "version": "1.0.1",
       "family": "site",
       "vocabVersion": 1,
       "parts": [
