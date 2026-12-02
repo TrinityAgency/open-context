@@ -7222,6 +7222,146 @@
       "fileCount": 25,
       "version": "1.0.0"
     },
+    "starter-hotel": {
+      "name": "Hotel Starter",
+      "description": "A hotel's website in every language it lists, built from one checked facts file: rooms and room pages, a stay search sent to its own booking engine, getting here, gallery, FAQ, house rules, contact and legal pages including accessibility, cookie consent, language alternates and lodging data for search engines, all on the design tokens a claude.ai design system sets",
+      "type": "starter",
+      "category": "STARTER",
+      "tags": [
+        "starter",
+        "hotel",
+        "rooms",
+        "languages",
+        "booking",
+        "consent",
+        "seo",
+        "design-tokens"
+      ],
+      "stack": [
+        "react",
+        "next",
+        "tailwind",
+        "zod"
+      ],
+      "fileCount": 228,
+      "version": "1.0.0",
+      "family": "site",
+      "vocabVersion": 1,
+      "parts": [
+        {
+          "slug": "design-tokens",
+          "version": "2.1.0",
+          "into": "src/design-system/design-tokens"
+        },
+        {
+          "slug": "site-header",
+          "version": "2.1.0",
+          "into": "src/components/site-header"
+        },
+        {
+          "slug": "site-footer",
+          "version": "2.0.0",
+          "into": "src/components/site-footer"
+        },
+        {
+          "slug": "site-cookie-consent",
+          "version": "2.1.0",
+          "into": "src/modules/site-cookie-consent"
+        },
+        {
+          "slug": "site-seo",
+          "version": "1.2.0",
+          "into": "src/utils/site-seo"
+        },
+        {
+          "slug": "site-call-button",
+          "version": "1.1.0",
+          "into": "src/components/site-call-button"
+        },
+        {
+          "slug": "component-breadcrumbs",
+          "version": "2.0.0",
+          "into": "src/components/component-breadcrumbs"
+        },
+        {
+          "slug": "section-hero",
+          "version": "3.0.0",
+          "into": "src/components/section-hero"
+        },
+        {
+          "slug": "section-features",
+          "version": "3.0.0",
+          "into": "src/components/section-features"
+        },
+        {
+          "slug": "section-gallery",
+          "version": "1.0.0",
+          "into": "src/components/section-gallery"
+        },
+        {
+          "slug": "section-testimonials",
+          "version": "3.0.0",
+          "into": "src/components/section-testimonials"
+        },
+        {
+          "slug": "section-location",
+          "version": "1.1.0",
+          "into": "src/components/section-location"
+        },
+        {
+          "slug": "section-faq",
+          "version": "3.0.1",
+          "into": "src/components/section-faq"
+        },
+        {
+          "slug": "section-cta",
+          "version": "3.0.0",
+          "into": "src/components/section-cta"
+        },
+        {
+          "slug": "section-stay-search",
+          "version": "1.0.0",
+          "into": "src/components/section-stay-search"
+        },
+        {
+          "slug": "page-rooms",
+          "version": "1.0.0",
+          "into": "src/app/_page-rooms"
+        },
+        {
+          "slug": "page-contact",
+          "version": "2.1.0",
+          "into": "src/app/_page-contact"
+        },
+        {
+          "slug": "page-legal-imprint",
+          "version": "2.0.0",
+          "into": "src/app/_page-legal-imprint"
+        },
+        {
+          "slug": "page-legal-privacy",
+          "version": "2.0.0",
+          "into": "src/app/_page-legal-privacy"
+        },
+        {
+          "slug": "page-legal-accessibility",
+          "version": "1.0.0",
+          "into": "src/app/_page-legal-accessibility"
+        },
+        {
+          "slug": "page-404-error",
+          "version": "2.0.0",
+          "into": "src/app/_page-404-error"
+        },
+        {
+          "slug": "hotel-context",
+          "version": "1.0.0",
+          "into": "src/modules/hotel-context"
+        }
+      ],
+      "proof": "installs into an empty folder; tests, lint and build pass; en and de in one crawl under the probe: no dead link, overflow, axe violation or other host; French added, English only, no engine: data only",
+      "tokens": 1
+    },
     "starter-inventory": {
       "name": "Inventory Starter",
       "description": "Inventory management with products and stock tracking",
