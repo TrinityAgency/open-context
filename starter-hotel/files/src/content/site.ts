@@ -228,13 +228,6 @@ export function callFor(lang: Locale, hotel: HotelContext = HOTEL): CallContent 
 }
 
 /**
- * Where an amount may stand in a text after all: the paths of the warnings `pnpm test` reports (`rooms[0].description.en`,
- * `TEXT.de.home.hero.lead`). Empty, every amount fails the test: prices come from the booking engine, live. List a path
- * only for a price you state on purpose (a fixed fee for an extra) and keep it current.
- */
-export const ALLOWED_AMOUNTS: string[] = [];
-
-/**
  * Phrases that must not appear anywhere on the site; src/content/claims.test.ts checks every source file against
  * this list. The list (with the comments inside it) is the one place the phrases may be written: the test cuts it
  * out of this file before checking the rest, so keep examples inside the brackets.

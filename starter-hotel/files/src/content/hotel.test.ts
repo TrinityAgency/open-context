@@ -5,12 +5,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { bookingHref, checkHotelContext, loadHotelContext, pick } from '@/modules/hotel-context';
 import SAMPLE from '@/modules/hotel-context/sample/hotel.context.json';
 import json from './hotel.context.json';
-import { amountFaults, borrowedLabels, CONTEXT_FILE, HOTEL, labelsFor, roomsFor } from './hotel';
+import { amountFaults, assertNoAmounts, borrowedLabels, CONTEXT_FILE, HOTEL, labelsFor, roomsFor } from './hotel';
 import { LABELS } from './labels';
 import { LEGAL_TEXT } from './legal';
 import { DEFAULT_LANGUAGE, LANGUAGES, languageOfPath, localePath, pageAlternates } from './locale';
 import { PHOTO_TABLE, photos } from './photos';
-import { ALLOWED_AMOUNTS, ctaFor, siteUrl } from './site';
+import { ALLOWED_AMOUNTS } from './allowed-amounts';
+import { ctaFor, siteUrl } from './site';
 import { TEXT } from './text';
 
 // The guards of the site's facts: the context is whole and checked, every language has its labels, text and picture
@@ -79,6 +80,21 @@ describe('the context', () => {
 describe('no price in any text (H2)', () => {
   it('no amount stands in the context or the site’s text, but where ALLOWED_AMOUNTS lists its path', () => {
     expect(amountFaults(json, TEXT, ALLOWED_AMOUNTS)).toEqual([]);
+  });
+
+  it('a price stops `pnpm dev` and `pnpm build` too, naming its path: next.config.ts checks before Next starts', async () => {
+    // A platform that builds the site itself runs no `pnpm test`, so the build must refuse a price as the tests do.
+    const priced = siteCopy();
+    priced.rooms[0].description[DEFAULT_LANGUAGE] = 'From €89 a night.';
+    vi.doMock('./hotel.context.json', () => ({ default: priced }));
+    await expect(import('../../next.config')).rejects.toThrow(`  rooms[0].description.${DEFAULT_LANGUAGE}: amount "€89"`);
+  });
+
+  it('the build lets through an amount whose path ALLOWED_AMOUNTS lists, as the tests do', () => {
+    const priced = sampleCopy();
+    priced.rooms[0].description.en = 'Our classic double, from €89 a night.';
+    expect(() => assertNoAmounts(priced, {}, [])).toThrow(`${CONTEXT_FILE}`);
+    expect(() => assertNoAmounts(priced, {}, ['rooms[0].description.en'])).not.toThrow();
   });
 
   it('a price in a room’s description fails, naming its path; listing the path in the allow list passes it', () => {

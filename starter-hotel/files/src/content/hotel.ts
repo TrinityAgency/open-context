@@ -137,11 +137,28 @@ export function textAmounts(value: unknown, path: string, lang: string, currency
 /**
  * The amounts `pnpm test` refuses: every one in the context's texts (checkHotelContext's warnings, `rooms[0].description.en`)
  * and in the site's own text per language (`TEXT.de.home.hero.lead`), but those whose path `allowed` lists
- * (ALLOWED_AMOUNTS in src/content/site.ts, an allow list: empty, every amount fails).
+ * (ALLOWED_AMOUNTS in src/content/allowed-amounts.ts, an allow list: empty, every amount fails).
  */
 export function amountFaults(context: unknown, text: Record<string, unknown>, allowed: readonly string[]): Problem[] {
   const result = checkHotelContext(context);
   const currency = result.ok ? result.context.hotel.currency : HOTEL.hotel.currency;
   const site = Object.entries(text).flatMap(([lang, value]) => textAmounts(value, `TEXT.${lang}`, lang, currency));
   return [...result.warnings, ...site].filter((problem) => !allowed.includes(problem.path));
+}
+
+/**
+ * Throws on every amount `amountFaults` finds, naming each path. next.config.ts calls it before Next starts, so an
+ * amount stops `pnpm dev` and `pnpm build` as it fails `pnpm test`: a platform that builds the site without the tests
+ * refuses a price as well (H2).
+ */
+export function assertNoAmounts(context: unknown, text: Record<string, unknown>, allowed: readonly string[]): void {
+  const faults = amountFaults(context, text, allowed);
+  if (faults.length === 0) return;
+  throw new Error(
+    [
+      `${CONTEXT_FILE} or src/content/text.ts: no price on the site (H2), the booking engine shows prices, live. ` +
+        'Take each amount out, or list its path in ALLOWED_AMOUNTS (src/content/allowed-amounts.ts) to state it on purpose:',
+      ...faults.map((problem) => `  ${problem.path}: ${problem.message}`),
+    ].join('\n'),
+  );
 }

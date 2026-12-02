@@ -26,8 +26,9 @@ pictures and the design. None of it needs a component changed.
 - **`src/content/legal.ts`**: the imprint, the privacy policy and the accessibility statement per language
   (`LEGAL_TEXT`; see "Legal text").
 - **`src/content/site.ts`**: the arrangement: the pages' paths (`ROUTES`), the navigation, the header's call to
-  action, the footer's columns, the map (`MAP`, none as shipped), and two guard lists, `ALLOWED_AMOUNTS` and
-  `FORBIDDEN`.
+  action, the footer's columns, the map (`MAP`, none as shipped), and the guard list `FORBIDDEN`.
+- **`src/content/allowed-amounts.ts`**: `ALLOWED_AMOUNTS`, the one guard list `next.config.ts` reads too (so it
+  imports nothing).
 - **`src/content/locale.ts`**: the languages (`LANGUAGES`, `DEFAULT_LANGUAGE`), read from the context, and the
   helpers that put a path below a language.
 
@@ -44,12 +45,14 @@ file, the path and the language (`rooms[2].amenities[3].de: missing de`), and `p
 the same text. Have the owner read the finished file and confirm it before the site goes live.
 
 - **No price, no rate, no availability** anywhere on the site: the booking engine shows them, live. `pnpm test` fails
-  on an amount in the context's texts or in `text.ts` (`from €89`, `ab 89 €`, `USD 120`), naming its path; times,
+  on an amount in the context's texts or in `text.ts` (`from €89`, `ab 89 €`, `USD 120`), naming its path, and `pnpm
+  dev` and `pnpm build` stop with the same paths (so a platform that builds without the tests refuses it too); times,
   distances, counts, phone numbers and addresses pass (`7:30`, `2 km`, `14 days`, `+1 555 0100`). The labels, the
   pictures' texts and the legal texts are not read for amounts: keep prices out of them as well.
-- **`ALLOWED_AMOUNTS`** in `src/content/site.ts` is the one way past that: a price the owner states on purpose (a
-  fixed fee for an extra bed, say) is allowed by listing the path the test names (`rooms[0].description.en`,
-  `TEXT.de.home.hero.lead`). It starts empty; keep it current, since a path that moves is refused again.
+- **`ALLOWED_AMOUNTS`** in `src/content/allowed-amounts.ts` is the one way past that: a price the owner states on
+  purpose (a fixed fee for an extra bed, say) is allowed by listing the path the test names
+  (`rooms[0].description.en`, `TEXT.de.home.hero.lead`). It starts empty; keep it current, since a path that moves is
+  refused again. `next.config.ts` reads this file before Next starts, so it imports nothing.
 - **The site's address** is the context's `hotel.website`; `SITE_URL` at build time overrides it. With neither, `pnpm
   test` and `pnpm build` stop: canonical URLs, language alternates, the sitemap and the legal guard need it.
 - **The kind of house** (`hotel.kind`) picks the type search engines read: a hotel or apartment hotel is a `Hotel`, a
@@ -380,14 +383,14 @@ domain (`hotel.website`, or `SITE_URL` as the build reads it):
 5. The booking engine's addresses lead where they should: try "Book", a room's "Book this room" and one stay search
    by hand.
 6. `FORBIDDEN` in `site.ts` lists what must never appear (an old phone number, a promise you cannot keep), and
-   `ALLOWED_AMOUNTS` only the prices you state on purpose.
+   `ALLOWED_AMOUNTS` (`allowed-amounts.ts`) only the prices you state on purpose.
 7. `pnpm build && pnpm start` (see "Release" in `README.md`), then read the site in every language.
 
 ## What each guard test protects
 
 | Test | Protects |
 |---|---|
-| `src/content/hotel.test.ts` | the context passes its check, and a fault deep inside (a missing language, a language the site does not list, a tag not in canonical form, a room id used twice, a syntax error) stops `pnpm test` and the build, naming the file and the path; no amount in the context or the site's text but where `ALLOWED_AMOUNTS` lists it; labels, text and legal text exist for exactly the context's languages, and no language borrows another's label set; every room has pictures and every picture key is a room, every `alt` holds exactly the languages; each room maps into each language; the alternates and the language of an address; the site's address; "Book" to the engine, or "Enquire" to the contact page without one |
+| `src/content/hotel.test.ts` | the context passes its check, and a fault deep inside (a missing language, a language the site does not list, a tag not in canonical form, a room id used twice, a syntax error) stops `pnpm test` and the build, naming the file and the path; no amount in the context or the site's text but where `ALLOWED_AMOUNTS` lists it, and the build refuses one too; labels, text and legal text exist for exactly the context's languages, and no language borrows another's label set; every room has pictures and every picture key is a room, every `alt` holds exactly the languages; each room maps into each language; the alternates and the language of an address; the site's address; "Book" to the engine, or "Enquire" to the contact page without one |
 | `src/app/pages.test.tsx` | in every language: the frame starts with the skip link, links every other language with `hreflang` and `lang` (no switcher with one language), names the address, the legal pages and the cookie settings in the footer and draws the banner in that language; every route renders one `main#main` with one `h1`, nothing inside marked with another `lang`; every link leads to a page of that language the sitemap lists, or a file in `public/`; "Book this room" is the room's engine page; the house rules show the context's times; the home page carries the lodging type without a price and the stay search goes to the engine (none without a search mapping); the FAQ page carries its questions; the not-found view leads home in its language; the sitemap lists every page in every language with its alternates |
 | `src/content/claims.test.ts` | no source file states a `FORBIDDEN` phrase, however it is wrapped; no legal placeholder is left in any language once the site has its own domain |
 | `src/content/legal-guard.test.ts` | the build-time guard: legal placeholders render on the sample domain only |

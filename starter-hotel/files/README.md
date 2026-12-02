@@ -13,7 +13,7 @@ address, the booking engine) live once in `src/content/hotel.context.json`, in e
 site's own words in `src/content/text.ts`, the pictures in `src/content/photos.ts` and `public/photos/`. `pnpm test`
 checks the facts file and names every fault by its path and language (`rooms[2].amenities[3].de: missing de`); `pnpm
 dev` and `pnpm build` stop with the same text. No price, rate or availability stands anywhere on the site: the booking
-engine shows them, live, and `pnpm test` fails on an amount in the facts file or the site's words.
+engine shows them, live, and an amount in the facts file or the site's words fails `pnpm test` and stops `pnpm build`.
 
 The sample hotel "Sample Bay Hotel", its rooms, reviews and pictures are invented: replace them. **Read `AGENTS.md`
 before you change facts, languages, pages or legal text** (it is written for you and for a coding agent): filling the

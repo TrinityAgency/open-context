@@ -1,6 +1,6 @@
 {
   "name": "starter-hotel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Hotel Starter",
   "description": "A hotel's website in every language it lists, built from one checked facts file: rooms and room pages, a stay search sent to its own booking engine, getting here, gallery, FAQ, house rules, contact and legal pages including accessibility, cookie consent, language alternates and lodging data for search engines, all on the design tokens a claude.ai design system sets",
   "type": "starter",
@@ -186,6 +186,7 @@
     "src/components/hotel/HomePage.tsx",
     "src/components/hotel/HouseRules.tsx",
     "src/components/hotel/PageIntro.tsx",
+    "src/content/allowed-amounts.ts",
     "src/content/claims.test.ts",
     "src/content/hotel.context.json",
     "src/content/hotel.test.ts",

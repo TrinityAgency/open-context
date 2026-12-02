@@ -1,8 +1,13 @@
 import type { NextConfig } from 'next';
-import { HOTEL } from './src/content/hotel';
+import json from './src/content/hotel.context.json';
+import { assertNoAmounts, HOTEL } from './src/content/hotel';
+import { ALLOWED_AMOUNTS } from './src/content/allowed-amounts';
+import { TEXT } from './src/content/text';
 
 // Reading the context here checks it before Next does anything else: a fault stops `pnpm dev` and `pnpm build` at
-// once, naming src/content/hotel.context.json and every faulty path.
+// once, naming src/content/hotel.context.json and every faulty path. An amount in the context's texts or in TEXT stops
+// them too, as it fails `pnpm test` (H2): a platform that builds the site without the tests refuses a price as well.
+assertNoAmounts(json, TEXT, ALLOWED_AMOUNTS);
 const DEFAULT_LANGUAGE = HOTEL.languages.default;
 
 const config: NextConfig = {
