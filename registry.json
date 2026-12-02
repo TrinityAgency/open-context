@@ -3711,6 +3711,27 @@
       "fileCount": 1,
       "version": "1.0.0"
     },
+    "hotel-context": {
+      "name": "Hotel Context",
+      "description": "A hotel's facts in one checked JSON file: rooms, policies, facilities, FAQ and the booking engine, in every language it lists, with a zod schema, a check that names every fault by path and no price anywhere",
+      "type": "module",
+      "category": "STORAGE",
+      "tags": [
+        "hotel",
+        "context",
+        "schema",
+        "booking",
+        "languages"
+      ],
+      "stack": [
+        "zod"
+      ],
+      "fileCount": 10,
+      "version": "1.0.0",
+      "family": "hotel",
+      "vocabVersion": 1,
+      "proof": "installs alone on Next 16 (build, typecheck, lint); schema type equals the vocabulary; each rule refuses its fault at its path; booking links and amounts at their edges; mutants caught"
+    },
     "integration-ai-openai": {
       "name": "OpenAI Integration",
       "description": "OpenAI integration with chat completions, streaming, embeddings, and structured output. Uses official SDK.",
@@ -4499,6 +4520,30 @@
       "proof": "installs alone on Next 16; sections byte-identical at 3.0.0; default look equals 1.0.0; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; mutants caught",
       "tokens": 1
     },
+    "page-legal-accessibility": {
+      "name": "Accessibility Statement Page",
+      "description": "Accessibility statement page: the conformance status in the owner's words, the parts that do not yet conform with third-party parts named, how it was assessed, feedback and enforcement, with clearly marked placeholders, in the project's design system",
+      "type": "page",
+      "category": "WEB_DESIGN",
+      "tags": [
+        "legal",
+        "accessibility",
+        "statement",
+        "wcag",
+        "page",
+        "design-tokens"
+      ],
+      "stack": [
+        "react",
+        "next",
+        "tailwind"
+      ],
+      "fileCount": 8,
+      "version": "1.0.0",
+      "family": "site",
+      "proof": "installs alone on Next 16; the three statuses, placeholders marked and announced, limitations by part; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; mutants caught",
+      "tokens": 1
+    },
     "page-legal-imprint": {
       "name": "Imprint Page",
       "description": "Imprint page: provider identification fields for German and Austrian sites, as marked placeholders, in the project's design system",
@@ -4681,6 +4726,44 @@
       ],
       "fileCount": 1,
       "version": "1.0.0"
+    },
+    "page-rooms": {
+      "name": "Rooms Page",
+      "description": "A hotel's room types: an overview of cards and a page per room with breadcrumbs, its pictures in a gallery, the facts, amenities, accessibility and a booking or enquiry link, from one list, without any price, in the project's design system",
+      "type": "page",
+      "category": "WEB_DESIGN",
+      "tags": [
+        "hotel",
+        "rooms",
+        "accommodation",
+        "page",
+        "breadcrumbs",
+        "gallery",
+        "design-tokens"
+      ],
+      "stack": [
+        "react",
+        "next",
+        "tailwind"
+      ],
+      "fileCount": 23,
+      "version": "1.0.0",
+      "family": "site",
+      "vocabVersion": 1,
+      "parts": [
+        {
+          "slug": "component-breadcrumbs",
+          "version": "2.0.0",
+          "into": "_parts/breadcrumbs"
+        },
+        {
+          "slug": "section-gallery",
+          "version": "1.0.0",
+          "into": "_sections/gallery"
+        }
+      ],
+      "proof": "installs alone on Next 16; parts byte-identical; overview cards and a page per room, no price; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; mutants caught",
+      "tokens": 1
     },
     "page-saas-comparison": {
       "name": "SaaS Comparison Page",
@@ -5943,6 +6026,47 @@
         }
       ]
     },
+    "section-stay-search": {
+      "name": "Stay Search Section",
+      "description": "Arrival, departure and guests sent to a hotel's own booking engine as a plain GET form: nothing leaves the page before the guest submits, the dates are checked and converted to the engine's format, and it still submits ISO dates without JavaScript; two layouts (bar, stacked), colours, fonts and radius from the project's design system",
+      "type": "component",
+      "category": "SECTIONS",
+      "tags": [
+        "hotel",
+        "booking",
+        "stay",
+        "dates",
+        "search",
+        "form",
+        "section",
+        "layouts",
+        "design-tokens"
+      ],
+      "stack": [
+        "react",
+        "tailwind"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "site",
+      "vocabVersion": 1,
+      "proof": "installs alone on Next 16; two layouts (bar, stacked); nothing sent before submit; dates checked, in the engine's format, ISO without JS; 3 brands, light and dark, 390/768/1280 px, 2 hosts; axe clean",
+      "tokens": 1,
+      "layouts": [
+        {
+          "id": "bar",
+          "title": "Bar",
+          "description": "A full-width band with every field and the button in one row where the width allows, wrapping where it does not; the heading is read by screen readers only; the default.",
+          "usage": "<StaySearch layout=\"bar\" action=\"https://book.example.com/search\" fields={{ arrival: 'checkin', departure: 'checkout', adults: 'adults' }} />"
+        },
+        {
+          "id": "stacked",
+          "title": "Stacked",
+          "description": "The heading above the fields, one under another in one column at every width, then the button.",
+          "usage": "<StaySearch layout=\"stacked\" title=\"Plan your stay\" action={action} fields={fields} rooms={rooms} />"
+        }
+      ]
+    },
     "section-team": {
       "name": "Team Section",
       "description": "Team section in three layouts (grid, rows, minimal) that takes its colours, fonts and radius from the project's design system",
@@ -6452,7 +6576,7 @@
     },
     "site-header": {
       "name": "Site Header",
-      "description": "Responsive site navigation in three layouts (bar, centered, minimal): mobile drawer, skip link and current-page mark, in the project's design system",
+      "description": "Responsive site navigation in three layouts (bar, centered, minimal): mobile drawer, skip link, current-page mark and an optional language switcher, in the project's design system",
       "type": "component",
       "category": "WEB_DESIGN",
       "tags": [
@@ -6461,17 +6585,18 @@
         "navbar",
         "mobile-menu",
         "layouts",
-        "design-tokens"
+        "design-tokens",
+        "languages"
       ],
       "stack": [
         "react",
         "tailwind"
       ],
       "fileCount": 7,
-      "version": "2.0.1",
+      "version": "2.1.0",
       "family": "site",
       "vocabVersion": 1,
-      "proof": "installs alone on Next 16; layouts bar, centered, minimal; default look equals 2.0.0; drawer and sub-menu measured open; 3 sample brands, light and dark, at 390/768/1280 px in two host apps; axe clean",
+      "proof": "installs alone on Next 16; layouts bar, centered, minimal; default look equals 2.0.1; drawer, sub-menu and languages measured open; 3 brands, light and dark, 390/768/1280, two hosts; axe clean",
       "tokens": 1,
       "layouts": [
         {
@@ -6529,7 +6654,7 @@
         "react"
       ],
       "fileCount": 6,
-      "version": "1.1.0",
+      "version": "1.2.0",
       "family": "site",
       "vocabVersion": 1,
       "proof": "installs alone on Next 16 (build, typecheck, lint); JSON-LD validated against its shapes and escaped; canonical and Open Graph rendered in the built page; mutants caught"
