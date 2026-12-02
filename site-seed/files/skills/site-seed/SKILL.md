@@ -1,15 +1,15 @@
 ---
 name: site-seed
-description: Use when someone wants a website, landing page, blog or portfolio built from the Open Context website kit. Asks what the site is for, picks one of five starters, installs it into an empty folder, then walks the owner through facts, language, pages, design, legal text and release, with the tests green after every step.
+description: Use when someone wants a website, landing page, blog, portfolio or hotel website built from the Open Context website kit. Asks what the site is for, picks one of six starters, installs it into an empty folder, then walks the owner through facts, language, pages, design, legal text and release, with the tests green after every step.
 ---
 
 # Site Seed
 
-Five starters, all assembled from one kit of published templates (sections, pages, the blog, cookie consent, the
-legal pages), each proven on its own and proven together. They share one layout: facts once in
-`src/content/site.ts`, page text in `src/content/`, guard tests that fail when a link, a fact or a colour goes wrong,
-and an `AGENTS.md` that says where everything lives. English by default; German is one switch (`LOCALE` in
-`src/content/locale.ts`).
+Six starters, all assembled from one kit of published templates (sections, pages, the blog, cookie consent, the
+legal pages), each proven on its own and proven together. They share one layout: facts once in `src/content/`, page
+text in `src/content/`, guard tests that fail when a link, a fact or a colour goes wrong, and an `AGENTS.md` that says
+where everything lives. English by default; German is one switch (`LOCALE` in `src/content/locale.ts`). The hotel
+starter is the exception: it serves every language its facts file lists, at once.
 
 This skill orders the work: ask, pick, install, then content, the owner's part, design and release. Once a starter is
 installed, its `AGENTS.md` is the authority for that site; where this skill and `AGENTS.md` differ, follow `AGENTS.md`.
@@ -18,9 +18,10 @@ installed, its `AGENTS.md` is the authority for that site; where this skill and 
 
 At most five questions, **one at a time**. Skip a question the owner has already answered.
 
-1. **What is the site mainly for?** One offer, writing, work to show, a company with several pages, or something
-   else. This picks the starter (section 2).
-2. **Which language?** English or German. Other languages: English, and say that the text is theirs to translate.
+1. **What is the site mainly for?** One offer, writing, work to show, a company with several pages, a place to stay,
+   or something else. This picks the starter (section 2).
+2. **Which language?** English or German. Other languages: English, and say that the text is theirs to translate. A
+   place to stay (`starter-hotel`) serves several at once: ask which languages the house speaks with its guests.
 3. **Which pages?** Ask once you know the starter: list its pages (its `README.md` and `AGENTS.md` name them) and
    say which can go: those `AGENTS.md` shows how to remove ("Removing a page" where it has one). The blog in
    `starter-website` and `starter-portfolio` is wired into every page and stays; for a site with no blog at all,
@@ -42,12 +43,14 @@ is visibly a sample; an invented fact looks real.
 | writing: articles, news, a publication | `starter-blog` |
 | work to show: projects, case studies, references | `starter-portfolio` |
 | a company or product with several pages: features, pricing, about, contact, blog | `starter-website` |
+| a hotel, guesthouse, B&B or holiday let: rooms, stays, several languages | `starter-hotel` |
 | none of these, or the owner brings a full design and wants only the skeleton | `site-starter` |
 
 When two rows fit, pick the one that matches what the owner named first, and say why. Then read the starter:
 `npx @trinity369/use info <starter>`. Tell the owner, in a few lines, what the starter holds and what it does not
 (for example: the portfolio has services, about, contact and a blog, but no pricing; the landing page is one page
-with no blog). Go on when the owner agrees.
+with no blog; the hotel has rooms, getting here, house rules and a stay search sent to its own booking engine, but no
+blog and never a price). Go on when the owner agrees.
 
 ## 3. Install
 
@@ -67,18 +70,23 @@ with no blog). Go on when the owner agrees.
 
 ## Every starter has
 
-These exist in all five starters, so every step below can rely on them:
+These exist in all six starters, so every step below can rely on them:
 
 - `AGENTS.md`: how the site is put together; read before any change
 - `README.md`: what the starter is made of, "The design" and the release steps
-- `src/content/site.ts`: the facts, once (`SITE`, `CONTACT`, the navigation, `FORBIDDEN`)
-- `src/content/locale.ts`: the language switch
-- `src/app/sitemap.ts`: every page the site has (`PAGES`)
-- `src/app/layout.tsx`: the header, footer and language of every page
+- `src/content/site.ts`: the site's identity, contact and navigation (`SITE`, `CONTACT`) and `FORBIDDEN`
+- `src/content/locale.ts`: the language
+- `src/app/sitemap.ts`: every page the site has
+- a root layout: the header, footer and language of every page (`AGENTS.md` names its file)
 - `src/app/globals.css`: Tailwind's theme and the design's tokens
 - `src/design-system/design-tokens/README.md`: the design tokens every part reads, and their utilities
 - `design-sync.config.json` and `design/export/README.md`: where a design export goes
 - the scripts `pnpm dev`, `pnpm build`, `pnpm start`, `pnpm test`, `pnpm lint` and `pnpm design:sync`
+
+`starter-hotel` differs in two ways, both because it serves several languages at once: its root layout is
+`src/app/[lang]/layout.tsx`, one per language, since every page lives below its language's path (`/en/rooms`); and its
+languages are not a switch but its facts file's, which `src/content/locale.ts` reads (`LANGUAGES`, `DEFAULT_LANGUAGE`).
+In the other five the root layout holds `LOCALE`'s language and `src/content/site.ts` the facts themselves.
 
 ## 4. Content
 
@@ -87,6 +95,10 @@ tests name the file and the problem.
 
 1. **The language.** Set `LOCALE` in `src/content/locale.ts` (`'en'` or `'de'`). Every text, label, date format and
    the page's `lang` follow it; routes stay English (`AGENTS.md`, "The language switch", says how to rename them).
+   In `starter-hotel` there is no switch: the languages, and every fact, come from
+   `src/content/hotel.context.json`, filled as its `AGENTS.md` says ("Filling the context": its questionnaire, asked
+   one topic at a time; "Adding a language" and "Removing a language" for the owner's languages). Steps 2 and 3 then
+   mean that file and `src/content/text.ts`, in every language it lists.
 2. **The facts** in `src/content/site.ts`: the name, email, phone and address the owner gave. A fact the owner has
    not given stays as the sample and goes on the open list. Without a domain yet, the URL stays `https://example.com`.
 3. **The page texts**, where `AGENTS.md` says they live (in the composite starters `src/content/home.ts` and
@@ -111,10 +123,12 @@ tests name the file and the problem.
   owner asks for it.** Say why: legal text carries the owner's liability, depends on their business and country, and
   a coding agent's draft looks finished while nobody has checked it. Leave the legal pages' files exactly as
   installed (in the composite starters `src/app/_page-legal-imprint/content.ts`, `src/app/_page-legal-privacy/content.ts`
-  and `src/app/_page-legal-terms/content.ts`), and tell the owner what the placeholders ask for, so they know what
-  to bring. The guard is on their side: once the URL is their domain, `pnpm test` names every legal file that still
+  and `src/app/_page-legal-terms/content.ts`; in `starter-hotel` `src/content/legal.ts`, one entry per language), and
+  tell the owner what the placeholders ask for, so they know what to bring. The guard is on their side: once the URL is their domain, `pnpm test` names every legal file that still
   holds a placeholder and `pnpm build` refuses to render one (`src/content/legal-guard.ts`). `site-starter` has no
-  legal pages; `AGENTS.md` says how to add them from the kit.
+  legal pages; `AGENTS.md` says how to add them from the kit. In `starter-hotel`, a language the owner adds before its
+  legal text exists gets a marked copy of the default language's entry, exactly as its `AGENTS.md` ("Adding a
+  language") says: that writes no legal text, and keeps the build refusing a real domain until the owner's text is in.
 - **Where messages go.** `deliver()` in `src/app/_page-contact/deliver.ts` (contact form) and `subscribe()` in
   `src/content/subscribe.ts` (newsletter), in the starters that have them. As shipped they refuse in production, so a
   visitor sees "could not be sent" instead of a message lost in silence. They need the owner's providers: an email
@@ -124,7 +138,8 @@ tests name the file and the problem.
   as `AGENTS.md` ("Consent") says. Nothing from another host loads before the visitor chooses. A kit part that embeds
   (`section-location`'s map, `section-video`'s player) takes the gate as a prop: pass `Gate={ConsentGate}` from the
   page that holds it, a server page included, with its `category` (`"media"` unless you pass another) one of the
-  categories the consent provider is given (`CONSENT_CATEGORIES` in the starters that ship consent); it needs no
+  categories the consent provider is given (`CONSENT_CATEGORIES` in the starters that ship consent; in
+  `starter-hotel` `consent` in each language's `TEXT`, and its map is `MAP` in `src/content/site.ts`); it needs no
   client component. Any other embed goes inside a `ConsentGate` created in a client component.
 
 ## 6. Design
@@ -180,16 +195,20 @@ lists them): colours, fonts and corners come from there, structure from each par
   `npx @trinity369/use <slug> --dir src/components/<slug>`, a page where `AGENTS.md` ("Growing with the kit") puts
   it: into its route, or, in the starters whose pages set `blogMetadata`, into a private folder beside a route file of
   its own. Then wire it as `AGENTS.md` says ("Adding a page": its route in `PAGES`, its link in the navigation, its
-  text in both languages).
+  text in both languages; in `starter-hotel`, its route below `src/app/[lang]/`, its path in `ROUTES` and its text in
+  every language).
 - **The company sections** a site most often adds: `section-team`, `section-process`, `section-references`,
   `section-gallery`, `section-location` (address, hours and a map) and `section-video`, each into
   `src/components/<slug>` and placed on a page as its `README.md` shows. The map and the video take
   `Gate={ConsentGate}` (section 5).
 - **The two pieces of chrome** go in `src/app/layout.tsx`: `site-announcement-bar` right after the header, and
   `site-call-button` right after the footer (inside `ConsentProvider` where the starter has one). While the cookie
-  banner is up the call button is not drawn.
+  banner is up the call button is not drawn. `starter-hotel` draws its frame in `src/components/SiteFrame.tsx` and
+  holds the call button already.
 - **`page-coming-soon`** says `noindex`: it is never added to `PAGES` or linked from the navigation or the footer. To
-  make it the whole site until launch, render it from `src/app/page.tsx`, as its `README.md` says.
+  make it the whole site until launch, render it from `src/app/page.tsx`, as its `README.md` says. `starter-hotel` has
+  no such page (`/` leads to a language, and every page lives below one): there, a coming-soon site is a question for
+  the kit, not a route of the site's.
 - **Parts are never edited in place.** The folders `AGENTS.md` lists under "Parts" are published templates. Change
   them through their props, labels and content; a change beyond that belongs in the template (`AGENTS.md`, "Parts").
 - **Nothing but content and the design is written.** The owner's text and facts, each entry written out as data (no
@@ -201,7 +220,8 @@ lists them): colours, fonts and corners come from there, structure from each par
 
 ## Never
 
-- Never ask more than five questions, or more than one at a time.
+- Never ask more than five questions in section 1, or more than one at a time. `starter-hotel`'s questionnaire
+  (section 4) is its facts file's own interview: ask it one topic at a time, as its `AGENTS.md` says.
 - Never invent a fact: a sample stays a sample until the owner gives the real one, and it is on the open list.
 - Never install into a folder that holds anything but `.git`, `.claude` and `.open-context.json`, and never use
   `--no-overwrite` to install into someone's project.
