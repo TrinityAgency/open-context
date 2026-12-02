@@ -1,0 +1,70 @@
+{
+  "name": "page-rooms",
+  "version": "1.0.0",
+  "title": "Rooms Page",
+  "description": "A hotel's room types: an overview of cards and a page per room with breadcrumbs, its pictures in a gallery, the facts, amenities, accessibility and a booking or enquiry link, from one list, without any price, in the project's design system",
+  "type": "page",
+  "category": "WEB_DESIGN",
+  "tags": [
+    "hotel",
+    "rooms",
+    "accommodation",
+    "page",
+    "breadcrumbs",
+    "gallery",
+    "design-tokens"
+  ],
+  "stack": [
+    "react",
+    "next",
+    "tailwind"
+  ],
+  "family": "site",
+  "vocabVersion": 1,
+  "tokens": 1,
+  "parts": [
+    {
+      "slug": "component-breadcrumbs",
+      "version": "2.0.0",
+      "into": "_parts/breadcrumbs"
+    },
+    {
+      "slug": "section-gallery",
+      "version": "1.0.0",
+      "into": "_sections/gallery"
+    }
+  ],
+  "outputDir": "app/page-rooms",
+  "files": [
+    "README.md",
+    "page.tsx",
+    "[room]/page.tsx",
+    "rooms.ts",
+    "rooms-page.tsx",
+    "room-page.tsx",
+    "content.ts",
+    "labels.ts",
+    "labels.de.ts",
+    "site-types.ts",
+    "_parts/breadcrumbs/README.md",
+    "_parts/breadcrumbs/breadcrumb-json-ld.ts",
+    "_parts/breadcrumbs/breadcrumbs.tsx",
+    "_parts/breadcrumbs/collapse-trail.ts",
+    "_parts/breadcrumbs/labels.de.ts",
+    "_parts/breadcrumbs/labels.ts",
+    "_parts/breadcrumbs/site-types.ts",
+    "_sections/gallery/README.md",
+    "_sections/gallery/gallery-section.tsx",
+    "_sections/gallery/labels.de.ts",
+    "_sections/gallery/labels.ts",
+    "_sections/gallery/lightbox.tsx",
+    "_sections/gallery/site-types.ts"
+  ],
+  "proof": "installs alone on Next 16; parts byte-identical; overview cards and a page per room, no price; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; mutants caught",
+  "peerDependencies": {
+    "react": ">=19",
+    "next": ">=16",
+    "tailwindcss": ">=4"
+  },
+  "postMessage": "Installed at app/page-rooms/ (served at /page-rooms and /page-rooms/<id>; rename the folder for another path and set ROOMS.base). Edit content.ts; see README.md."
+}

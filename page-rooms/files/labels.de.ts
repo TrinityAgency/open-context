@@ -1,0 +1,27 @@
+import type { RoomsLabels } from './labels';
+
+export const ROOMS_LABELS_DE: RoomsLabels = {
+  home: 'Startseite',
+  overview: 'Zimmer',
+  photos: 'Bilder: {name}',
+  facts: 'Auf einen Blick',
+  size: 'Größe',
+  sizeM2: '{count} m²',
+  sizeFt2: '{count} sq ft',
+  occupancy: 'Gäste',
+  sleeps: 'Für {count} Personen',
+  adultsUpTo: 'Erwachsene: bis zu {count}',
+  childrenUpTo: 'Kinder: bis zu {count}',
+  beds: 'Betten',
+  bed: '{count} × {label}',
+  view: 'Aussicht',
+  amenities: 'Im Zimmer',
+  accessibility: 'Barrierefreiheit',
+  accessibleNote: 'Dieses Zimmer ist barrierefrei. Fragen Sie uns nach den Einzelheiten, die Sie brauchen.',
+  accessible: 'Barrierefrei',
+  book: 'Dieses Zimmer buchen',
+  ask: 'Anfrage zu diesem Zimmer',
+  pager: 'Weitere Zimmer',
+  previous: 'Voriges Zimmer',
+  next: 'Nächstes Zimmer',
+};
