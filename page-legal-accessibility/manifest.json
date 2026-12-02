@@ -1,0 +1,26 @@
+{
+  "name": "page-legal-accessibility",
+  "version": "1.0.0",
+  "title": "Accessibility Statement Page",
+  "description": "Accessibility statement page: the conformance status in the owner's words, the parts that do not yet conform with third-party parts named, how it was assessed, feedback and enforcement, with clearly marked placeholders, in the project's design system",
+  "type": "page",
+  "category": "WEB_DESIGN",
+  "tags": ["legal", "accessibility", "statement", "wcag", "page", "design-tokens"],
+  "stack": ["react", "next", "tailwind"],
+  "family": "site",
+  "tokens": 1,
+  "outputDir": "app/page-legal-accessibility",
+  "files": [
+    "README.md",
+    "content.ts",
+    "labels.de.ts",
+    "labels.ts",
+    "legal-document.tsx",
+    "legal-text.tsx",
+    "page.tsx",
+    "placeholders.ts"
+  ],
+  "proof": "installs alone on Next 16; the three statuses, placeholders marked and announced, limitations by part; 3 brands, light and dark, at 390/768/1280 px in two hosts; axe clean; no leak; mutants caught",
+  "peerDependencies": { "react": ">=19", "next": ">=16", "tailwindcss": ">=4" },
+  "postMessage": "Installed at app/page-legal-accessibility/ (served at /page-legal-accessibility; rename the folder for another path). Edit content.ts; see README.md."
+}
