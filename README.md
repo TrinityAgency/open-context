@@ -1,6 +1,6 @@
 # Open Context
 
-364 standalone templates for Next.js, React and agent tooling, each installed with one command.
+368 standalone templates for Next.js, React and agent tooling, each installed with one command.
 
 Browse, search and preview them at **[open-context.com](https://open-context.com)**; every command and option is explained at [open-context.com/cli](https://open-context.com/cli).
 
@@ -24,7 +24,7 @@ npx @trinity369/use <template>
 | `--dir <path>` | install into another folder |
 | `--no-overwrite` | keep files that already exist |
 
-## Templates (364)
+## Templates (368)
 
 ### AGENTIC (40)
 
@@ -386,7 +386,7 @@ npx @trinity369/use <template>
 | `primitive-spinner` | component | Loading spinner with size (xs/sm/default/lg/xl) and color variants |
 | `primitive-tooltip` | component | Tooltip with configurable placement and delay — convenience wrapper + low-level exports |
 
-### SECTIONS (14)
+### SECTIONS (15)
 
 | Template | Type | Description |
 |---|---|---|
@@ -401,6 +401,7 @@ npx @trinity369/use <template>
 | `section-process` | component | Numbered steps of how you work, in two layouts (rows, grid), that takes its colours and fonts from the project's design system |
 | `section-references` | component | Past projects or clients as cards, in two layouts (grid, rows), that takes its colours, fonts and radius from the project's design system |
 | `section-stats` | component | Stats section in three layouts (grid, split, band): key figures as a description list, in the project's design system |
+| `section-stay-search` | component | Arrival, departure and guests sent to a hotel's own booking engine as a plain GET form: nothing leaves the page before the guest submits, the dates are checked and converted to the engine's format, and it still submits ISO dates without JavaScript; two layouts (bar, stacked), colours, fonts and radius from the project's design system |
 | `section-team` | component | Team section in three layouts (grid, rows, minimal) that takes its colours, fonts and radius from the project's design system |
 | `section-testimonials` | component | Testimonials section in three layouts (grid, centered, wall) that takes its colours, fonts and radius from the project's design system |
 | `section-video` | component | A video with its title and text in two layouts (centered, split): a 16:9 cover with a play control that embeds the video only behind your consent gate, and links to it without one; colours, fonts and radius from the project's design system |
@@ -438,7 +439,7 @@ npx @trinity369/use <template>
 | `starter-social-network` | starter | Social network with feeds, profiles, and messaging |
 | `starter-website` | starter | Company website assembled from the website kit: home, features, pricing, about, contact form, changelog, MDX blog with feeds, cookie consent, SEO, legal and error pages, all on the design tokens a claude.ai design system sets |
 
-### STORAGE (13)
+### STORAGE (14)
 
 | Template | Type | Description |
 |---|---|---|
@@ -447,6 +448,7 @@ npx @trinity369/use <template>
 | `booking-manage-link` | module | Account-free manage links for bookings — random 256-bit token, only its SHA-256 stored, constant-time check, one answer for expired/revoked/tampered/unknown; storage as callbacks, node:crypto only. |
 | `booking-schema` | module | PostgreSQL 16 booking schema that refuses every conflict itself: no double booking (buffers, multi-resource), travel time between visits, request holds with deadlines, consented notes with retention, hashed manage links. Ships its own law battery. |
 | `booking-service-area` | utility | Which service zone an address falls in, or outside — postcode exact/prefix/range, accent-free locality, optional radius and polygon matchers; pure TypeScript, no network. |
+| `hotel-context` | module | A hotel's facts in one checked JSON file: rooms, policies, facilities, FAQ and the booking engine, in every language it lists, with a zod schema, a check that names every fault by path and no price anywhere |
 | `storage-avatar-upload` | component | Avatar upload with crop, resize, and preview |
 | `storage-bulk-upload` | component | Multi-file bulk upload with queue management |
 | `storage-download-manager` | component | File download manager with progress and resume |
@@ -470,7 +472,7 @@ npx @trinity369/use <template>
 | `support-nps-survey` | component | Net Promoter Score survey with follow-up |
 | `support-status-page` | page | Service status page with incident history |
 
-### WEB_DESIGN (30)
+### WEB_DESIGN (32)
 
 | Template | Type | Description |
 |---|---|---|
@@ -487,6 +489,7 @@ npx @trinity369/use <template>
 | `page-features` | page | Features page: feature groups with icon, text and image, then a call to action, in the project's design system; every section takes a layout |
 | `page-landing-full` | page | Full landing page: hero, logos, features, figures, testimonials, pricing, questions and a call to action, in the project's design system; every section takes a layout |
 | `page-landing-hero` | page | Short landing page: hero, features and a call to action, assembled from the kit's sections, in the project's design system; every section takes a layout |
+| `page-legal-accessibility` | page | Accessibility statement page: the conformance status in the owner's words, the parts that do not yet conform with third-party parts named, how it was assessed, feedback and enforcement, with clearly marked placeholders, in the project's design system |
 | `page-legal-imprint` | page | Imprint page: provider identification fields for German and Austrian sites, as marked placeholders, in the project's design system |
 | `page-legal-privacy` | page | Privacy policy page: table of contents, short summaries and clearly marked placeholders, in the project's design system |
 | `page-legal-terms` | page | Terms page: collapsible sections with a table of contents and marked placeholders, in the project's design system |
@@ -495,6 +498,7 @@ npx @trinity369/use <template>
 | `page-press-kit` | page | Press kit with logos, photos, and brand guidelines |
 | `page-pricing` | page | Pricing page: plans with an interval switch, a comparison table and questions, in the project's design system; every section takes a layout |
 | `page-restaurant-menu` | page | Digital restaurant menu with category navigation, dietary badges, and elegant dark theme |
+| `page-rooms` | page | A hotel's room types: an overview of cards and a page per room with breadcrumbs, its pictures in a gallery, the facts, amenities, accessibility and a booking or enquiry link, from one list, without any price, in the project's design system |
 | `page-saas-comparison` | page | SaaS tool comparison page with scoring matrix, card view, and interactive filters |
 | `page-security-trust` | page | Security practices and compliance badges page with trust stats, data handling policies, and responsible disclosure info |
 | `page-services` | page | Services: an overview of cards and a page per service, with breadcrumbs, details as disclosures, offers, a call to action and the previous and next service, from one list, in the project's design system |
@@ -502,7 +506,7 @@ npx @trinity369/use <template>
 | `page-waitlist` | page | Pre-launch waitlist page with email signup, animated position counter, social sharing, and referral system |
 | `site-cookie-consent` | module | Consent banner in two layouts (card, bar), preferences dialog and a gate that holds back anything non-essential until a choice is made, in the project's design system |
 | `site-footer` | component | Footer in three layouts (columns, centered, minimal): link columns, contact block, legal links and a cookie-settings hook, in the project's design system |
-| `site-header` | component | Responsive site navigation in three layouts (bar, centered, minimal): mobile drawer, skip link and current-page mark, in the project's design system |
+| `site-header` | component | Responsive site navigation in three layouts (bar, centered, minimal): mobile drawer, skip link, current-page mark and an optional language switcher, in the project's design system |
 | `site-seo` | utility | JSON-LD builders plus canonical and Open Graph helpers |
 
 ## How it works
