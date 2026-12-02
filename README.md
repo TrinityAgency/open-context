@@ -1,6 +1,6 @@
 # Open Context
 
-368 standalone templates for Next.js, React and agent tooling, each installed with one command.
+369 standalone templates for Next.js, React and agent tooling, each installed with one command.
 
 Browse, search and preview them at **[open-context.com](https://open-context.com)**; every command and option is explained at [open-context.com/cli](https://open-context.com/cli).
 
@@ -24,7 +24,7 @@ npx @trinity369/use <template>
 | `--dir <path>` | install into another folder |
 | `--no-overwrite` | keep files that already exist |
 
-## Templates (368)
+## Templates (369)
 
 ### AGENTIC (40)
 
@@ -415,7 +415,7 @@ npx @trinity369/use <template>
 | `sidebar-mobile` | layout | Slide-out mobile drawer sidebar with overlay and close button |
 | `sidebar-settings` | layout | Settings panel sidebar with grouped section links and active highlight |
 
-### STARTER (19)
+### STARTER (20)
 
 | Template | Type | Description |
 |---|---|---|
@@ -427,6 +427,7 @@ npx @trinity369/use <template>
 | `starter-event-platform` | starter | Next.js 14 event platform starter with event listings, speaker profiles, ticket tiers, schedule timeline, and countdown timer. Purple/violet theme. TypeScript, Tailwind CSS, App Router. |
 | `starter-gym-fitness` | starter | Next.js 14 gym and fitness starter with class schedule, membership plans, trainer profiles, and testimonials. Dark theme with orange accents. TypeScript, Tailwind CSS, App Router. |
 | `starter-healthcare-portal` | starter | Next.js 14 healthcare patient portal with appointments, health records, doctor profiles, multi-step booking, and department directory. Teal/cyan theme. TypeScript, Tailwind CSS, App Router. |
+| `starter-hotel` | starter | A hotel's website in every language it lists, built from one checked facts file: rooms and room pages, a stay search sent to its own booking engine, getting here, gallery, FAQ, house rules, contact and legal pages including accessibility, cookie consent, language alternates and lodging data for search engines, all on the design tokens a claude.ai design system sets |
 | `starter-inventory` | starter | Inventory management with products and stock tracking |
 | `starter-job-board` | starter | Next.js 14 job board starter with job listings, search filters, company profiles, application forms, and employer posting. Blue/indigo theme. TypeScript, Tailwind CSS, App Router. |
 | `starter-landing-page` | starter | Company landing page assembled from the website kit: header, footer, cookie consent, SEO, eight sections, legal and error pages, all on the design tokens a claude.ai design system sets, with guard tests |
