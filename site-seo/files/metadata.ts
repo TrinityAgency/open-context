@@ -56,11 +56,28 @@ export type PageMetadataInput = {
   noIndex?: boolean;
   /** Open Graph locale, e.g. `de_DE`. */
   locale?: string;
+  /**
+   * The same page in every language the site serves (language tag → path or absolute URL), and the page for a reader
+   * whose language is none of them (`xDefault`, usually the default language's). Each becomes an absolute URL.
+   */
+  alternates?: { languages: Record<string, string>; xDefault?: string };
 };
 
+/** The language alternates as Next writes them (`<link rel="alternate" hreflang>`), every URL absolute; none when empty. */
+function languageAlternates(input: PageMetadataInput): Record<string, string> | undefined {
+  const given = input.alternates;
+  if (!given) return undefined;
+  const { site } = input;
+  const languages: Record<string, string> = {};
+  for (const [tag, href] of Object.entries(given.languages)) languages[tag] = canonicalUrl(href, site.url);
+  if (given.xDefault !== undefined) languages['x-default'] = canonicalUrl(given.xDefault, site.url);
+  return Object.keys(languages).length > 0 ? languages : undefined;
+}
+
 /**
- * Next metadata for one page: title, description, canonical, Open Graph (website or article) and Twitter card
- * (`summary_large_image` with an image, else `summary`). Every URL is absolute; keys without a value are left out.
+ * Next metadata for one page: title, description, canonical, language alternates (with `alternates`), Open Graph
+ * (website or article) and Twitter card (`summary_large_image` with an image, else `summary`). Every URL is absolute;
+ * keys without a value are left out.
  */
 export function pageMetadata(input: PageMetadataInput): Metadata {
   const { site, title } = input;
@@ -89,7 +106,7 @@ export function pageMetadata(input: PageMetadataInput): Metadata {
   return compact({
     title,
     description,
-    alternates: { canonical: url },
+    alternates: compact({ canonical: url, languages: languageAlternates(input) }),
     openGraph,
     twitter,
     robots: input.noIndex ? { index: false, follow: false } : undefined,

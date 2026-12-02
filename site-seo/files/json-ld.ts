@@ -1,5 +1,5 @@
 import { absoluteUrl, compact } from './metadata';
-import type { Author, ContactFacts, FaqItem, LinkItem, PostalAddress, Post, SiteIdentity } from './site-types';
+import type { Author, ContactFacts, FaqItem, ImageRef, LinkItem, PostalAddress, Post, SiteIdentity } from './site-types';
 
 /** One schema.org object as these builders return it. */
 export type JsonLdObject = { '@context': 'https://schema.org'; '@type': string; [key: string]: unknown };
@@ -102,6 +102,109 @@ export function localBusinessJsonLd(site: SiteIdentity, opts: LocalBusinessOptio
     priceRange: opts.priceRange,
   };
   return compact(business);
+}
+
+/** schema.org's lodging types: a hotel, a guesthouse or B&B, a hostel, a resort, a motel, a campsite, a holiday let. */
+export type LodgingType = 'LodgingBusiness' | 'Hotel' | 'Motel' | 'Hostel' | 'BedAndBreakfast' | 'Resort' | 'Campground' | 'VacationRental';
+/** One kind of room, as `containsPlace` lists it. `floorSize.unit` is a UN/CEFACT code: MTK (m²) or FTK (ft²). */
+export type LodgingRoom = {
+  name: string;
+  occupancy?: number;
+  beds?: { type: string; count: number }[];
+  floorSize?: { value: number; unit: 'MTK' | 'FTK' };
+  amenities?: string[];
+};
+export type LodgingOptions = {
+  /** Default `Hotel`. */
+  type?: LodgingType;
+  contact: ContactFacts & { address: PostalAddress };
+  geo?: { latitude: number; longitude: number };
+  /** `HH:MM`, 24 hours. */
+  checkinTime?: string;
+  /** `HH:MM`, 24 hours. */
+  checkoutTime?: string;
+  numberOfRooms?: number;
+  /** The official category only. */
+  starRating?: 1 | 2 | 3 | 4 | 5;
+  amenities?: string[];
+  petsAllowed?: boolean | string;
+  /** Language tags, e.g. `['en', 'de']`. */
+  availableLanguage?: string[];
+  /** Photos of the house; their src is made absolute. Without them, the logo is the image. */
+  images?: ImageRef[];
+  rooms?: LodgingRoom[];
+  sameAs?: string[];
+};
+
+const LODGING_TYPES: readonly string[] = ['LodgingBusiness', 'Hotel', 'Motel', 'Hostel', 'BedAndBreakfast', 'Resort', 'Campground', 'VacationRental'];
+
+function refuseLodging(what: string): never {
+  throw new Error(`lodgingBusinessJsonLd: ${what}`);
+}
+
+const features = (names: string[] | undefined) =>
+  names && names.length > 0 ? names.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })) : undefined;
+
+/**
+ * schema.org `Hotel` (or the lodging type `type` names): name, url, description, logo, image (the photos, else the
+ * logo), telephone, email, postal address, `GeoCoordinates`, check-in and check-out time, number of rooms, the star
+ * rating as a `Rating`, amenities as `LocationFeatureSpecification`, petsAllowed, availableLanguage, the room kinds as
+ * `HotelRoom` in `containsPlace`, sameAs. Never a priceRange or an offer: prices come from the booking engine, live.
+ * Throws `lodgingBusinessJsonLd: …` for a type that is no lodging type, a time that is not `HH:MM`, a rating outside
+ * 1–5, fewer than one room, or a latitude or longitude out of range.
+ */
+export function lodgingBusinessJsonLd(site: SiteIdentity, opts: LodgingOptions): JsonLdObject {
+  const type = opts.type ?? 'Hotel';
+  if (!LODGING_TYPES.includes(type)) refuseLodging(`type must be one of ${LODGING_TYPES.join(', ')}, got ${JSON.stringify(type)}`);
+  for (const time of [opts.checkinTime, opts.checkoutTime]) {
+    if (time !== undefined && !TIME.test(time)) refuseLodging(`check-in and check-out are HH:MM from 00:00 to 23:59, got ${JSON.stringify(time)}`);
+  }
+  const { starRating, numberOfRooms, geo } = opts;
+  if (starRating !== undefined && !(Number.isInteger(starRating) && starRating >= 1 && starRating <= 5)) {
+    refuseLodging(`starRating is a whole number from 1 to 5, got ${starRating}`);
+  }
+  if (numberOfRooms !== undefined && !(Number.isInteger(numberOfRooms) && numberOfRooms >= 1)) {
+    refuseLodging(`numberOfRooms is a whole number of 1 or more, got ${numberOfRooms}`);
+  }
+  if (geo && (!inRange(geo.latitude, 90) || !inRange(geo.longitude, 180))) {
+    refuseLodging(`latitude is −90…90 and longitude −180…180, got ${geo.latitude}, ${geo.longitude}`);
+  }
+  const logo = site.logo ? absoluteUrl(site.logo.src, site.url) : undefined;
+  const images = opts.images && opts.images.length > 0 ? opts.images.map((image) => absoluteUrl(image.src, site.url)) : undefined;
+  const rooms = opts.rooms && opts.rooms.length > 0 ? opts.rooms : undefined;
+  return compact({
+    '@context': CONTEXT,
+    '@type': type,
+    name: site.name,
+    url: siteHref(site),
+    description: site.description,
+    logo,
+    image: images ?? logo,
+    telephone: opts.contact.phone,
+    email: opts.contact.email,
+    address: postalAddress(opts.contact.address),
+    geo: geo ? { '@type': 'GeoCoordinates', latitude: geo.latitude, longitude: geo.longitude } : undefined,
+    checkinTime: opts.checkinTime,
+    checkoutTime: opts.checkoutTime,
+    numberOfRooms,
+    starRating: starRating === undefined ? undefined : { '@type': 'Rating', ratingValue: starRating },
+    amenityFeature: features(opts.amenities),
+    petsAllowed: opts.petsAllowed,
+    availableLanguage: opts.availableLanguage && opts.availableLanguage.length > 0 ? opts.availableLanguage : undefined,
+    containsPlace: rooms?.map((room) =>
+      compact({
+        '@type': 'HotelRoom',
+        name: room.name,
+        occupancy: room.occupancy === undefined ? undefined : { '@type': 'QuantitativeValue', maxValue: room.occupancy },
+        bed: room.beds && room.beds.length > 0
+          ? room.beds.map((bed) => ({ '@type': 'BedDetails', typeOfBed: bed.type, numberOfBeds: bed.count }))
+          : undefined,
+        floorSize: room.floorSize ? { '@type': 'QuantitativeValue', value: room.floorSize.value, unitCode: room.floorSize.unit } : undefined,
+        amenityFeature: features(room.amenities),
+      }),
+    ),
+    sameAs: opts.sameAs && opts.sameAs.length > 0 ? opts.sameAs : undefined,
+  });
 }
 
 /** schema.org `WebSite`: name, url, description. */
