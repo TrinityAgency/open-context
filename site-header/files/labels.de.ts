@@ -5,4 +5,5 @@ export const SITE_HEADER_LABELS_DE: SiteHeaderLabels = {
   nav: 'Hauptnavigation',
   menu: 'Menü',
   close: 'Menü schließen',
+  language: 'Sprache',
 };

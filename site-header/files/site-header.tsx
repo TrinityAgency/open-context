@@ -7,6 +7,11 @@ import type { Cta, ImageComponent, LinkComponent, LinkItem, NavItem, SiteIdentit
 /** The header's layouts, named as in the kit's layout vocabulary. */
 export type SiteHeaderLayout = 'bar' | 'centered' | 'minimal';
 
+/** One language of the site: its BCP 47 tag, its name in itself ("Deutsch", "Ελληνικά"), this page's URL in it. */
+export type LanguageOption = { tag: string; label: string; href: string };
+/** The languages this page exists in, and the tag of the one it is in. */
+export type LanguageSwitch = { current: string; options: LanguageOption[] };
+
 export type SiteHeaderProps = {
   /** The brand: the logo when given (through ImageComponent), else the name as text. */
   identity: Pick<SiteIdentity, 'name' | 'logo'>;
@@ -26,6 +31,11 @@ export type SiteHeaderProps = {
    * every width; every link lives in the drawer.
    */
   layout?: SiteHeaderLayout;
+  /**
+   * The page in every language of the site (2.1.0). Drawn only with two or more options: in `bar` and `centered` a
+   * switcher after the navigation, before the call to action (from `md`), and in every layout a group in the drawer.
+   */
+  languages?: LanguageSwitch;
   labels?: Partial<SiteHeaderLabels>;
   /** Renders every link but the skip link; pass next/link's Link in a Next app. Default: a plain `a`. */
   LinkComponent?: LinkComponent;
@@ -110,6 +120,46 @@ function Chevron() {
   );
 }
 
+function Globe() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.25}
+      className="block h-4 w-4 shrink-0 text-[var(--oc-ink-subtle,oklch(55.6%_0_none))]"
+    >
+      <circle cx="8" cy="8" r="6.25" />
+      <path d="M1.75 8h12.5M8 1.75c1.75 1.75 2.5 3.9 2.5 6.25S9.75 12.5 8 14.25C6.25 12.5 5.5 10.35 5.5 8S6.25 3.5 8 1.75z" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/**
+ * The page in each language (R67): plain `a` elements with hreflang and lang, never LinkComponent, whose type carries
+ * neither; a change of language loads the page under another `<html lang>` anyway. The current one is marked.
+ */
+function LanguageLinks({ languages, listClass, linkClass }: { languages: LanguageSwitch; listClass: string; linkClass: string }) {
+  return (
+    <ul className={listClass}>
+      {languages.options.map((option) => (
+        <li key={option.tag}>
+          <a
+            href={option.href}
+            hrefLang={option.tag}
+            lang={option.tag}
+            aria-current={option.tag === languages.current ? 'page' : undefined}
+            className={linkClass}
+          >
+            {option.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const current = (item: LinkItem, path: string) => (isCurrent(item.href, path) ? ('page' as const) : undefined);
 const parentCurrent = (item: NavItem, path: string) =>
   isCurrent(item.href, path) || (item.children ?? []).some((child) => isCurrent(child.href, path));
@@ -117,9 +167,10 @@ const parentCurrent = (item: NavItem, path: string) =>
 /**
  * The site's header: skip link, brand, navigation and one call to action, in one of three layouts (`layout`). Server
  * component. On wide screens the navigation is a row whose sub-menus are native `details` (`minimal` has none); on
- * narrow screens, and at every width in `minimal`, a menu button opens a native popover drawer with every link. One
- * small client island (CloseOnNavigate) closes menus on link clicks, Escape and outside clicks. Colours, fonts and
- * corner radius come from the design tokens.
+ * narrow screens, and at every width in `minimal`, a menu button opens a native popover drawer with every link. With
+ * two or more `languages`, a native `details` switcher (bar, centered) and a group in the drawer link the page in each
+ * language. One small client island (CloseOnNavigate) closes menus on link clicks, Escape and outside clicks. Colours,
+ * fonts and corner radius come from the design tokens.
  */
 export function SiteHeader({
   identity,
@@ -129,6 +180,7 @@ export function SiteHeader({
   cta,
   mainId = 'main',
   layout = 'bar',
+  languages,
   labels,
   LinkComponent: Link = PlainLink,
   ImageComponent: Image = PlainImage,
@@ -138,6 +190,22 @@ export function SiteHeader({
   const id = useId();
   const drawerId = `${id}-drawer`;
   const menuName = `${id}-menu`;
+  // A switcher needs a second language to switch to (R68: the label falls back to English for a 2.0 label set).
+  const switchable = languages && languages.options.length >= 2 ? languages : null;
+  const languageLabel = l.language ?? SITE_HEADER_LABELS.language;
+  const languageName = switchable?.options.find((option) => option.tag === switchable.current)?.label ?? switchable?.current;
+  const languageSwitch =
+    switchable && layout !== 'minimal' ? (
+      <details name={menuName} data-languages="" className="group relative hidden md:block">
+        <summary className={SUMMARY}>
+          <span className="sr-only">{`${languageLabel}: `}</span>
+          <Globe />
+          <span lang={switchable.current}>{languageName}</span>
+          <Chevron />
+        </summary>
+        <LanguageLinks languages={switchable} listClass={PANEL.end} linkClass={SUB_LINK} />
+      </details>
+    ) : null;
   const ctaLink = cta ? (
     <Link href={cta.href} data-variant={cta.variant} className={CTA_CLASS[cta.variant]}>
       {cta.label}
@@ -181,6 +249,7 @@ export function SiteHeader({
 
   const actions = (
     <div className="flex shrink-0 items-center gap-2">
+      {languageSwitch}
       {ctaLink ? <div className="hidden md:flex">{ctaLink}</div> : null}
       <button type="button" popoverTarget={drawerId} className={MENU_BUTTON[layout]}>
         <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} className="block h-4 w-4 shrink-0">
@@ -278,6 +347,17 @@ export function SiteHeader({
           </ul>
           {ctaLink ? <div className="mt-6 flex">{ctaLink}</div> : null}
         </nav>
+        {switchable ? (
+          <div role="group" aria-labelledby={`${id}-language`} className="box-border px-4 pb-6">
+            <span
+              id={`${id}-language`}
+              className="block px-3 pt-2 pb-1 text-xs font-semibold tracking-wide text-[var(--oc-ink-subtle,oklch(55.6%_0_none))] uppercase wrap-break-word"
+            >
+              {languageLabel}
+            </span>
+            <LanguageLinks languages={switchable} listClass="m-0 list-none p-0" linkClass={DRAWER_LINK} />
+          </div>
+        ) : null}
       </div>
       <CloseOnNavigate drawerId={drawerId} />
     </header>

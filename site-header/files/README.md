@@ -133,6 +133,7 @@ them by hand, declare them once in your global stylesheet, e.g. `:root { --oc-br
 | `cta` | `Cta` | | `{ href, label, variant: 'primary' \| 'secondary' }` |
 | `mainId` | `string` | `main` | the skip link's target |
 | `layout` | `'bar' \| 'centered' \| 'minimal'` | `bar` | see Layouts |
+| `languages` | `LanguageSwitch` | | `{ current, options: { tag, label, href }[] }`; see Languages |
 | `labels` | `Partial<SiteHeaderLabels>` | English | see below |
 | `LinkComponent` | `LinkComponent` | plain `a` | e.g. `next/link` |
 | `ImageComponent` | `ImageComponent` | plain `img` | e.g. a `next/image` wrapper |
@@ -154,6 +155,40 @@ import { SITE_HEADER_LABELS_DE } from '@/components/site-header/labels.de';
 | `nav` | Main | Hauptnavigation |
 | `menu` | Menu | Menü |
 | `close` | Close menu | Menü schließen |
+| `language` | Language | Sprache |
+
+`language` is optional (2.1.0): a complete 2.0 label set of your own keeps compiling, and the switcher then takes the
+English word until you add yours.
+
+## Languages
+
+A site in several languages passes the same page in each of them; the header links them.
+
+```tsx
+<SiteHeader
+  {...props}
+  currentPath="/de/rooms"
+  languages={{
+    current: 'de',
+    options: [
+      { tag: 'en', label: 'English', href: '/en/rooms' },
+      { tag: 'de', label: 'Deutsch', href: '/de/rooms' },
+      { tag: 'el', label: 'Ελληνικά', href: '/el/rooms' },
+    ],
+  }}
+/>
+```
+
+- Each `label` is the language's name in itself ("Deutsch", "Ελληνικά"), so a reader finds their own language whatever
+  the page's language is; `tag` is its BCP 47 tag.
+- With two or more options, `bar` and `centered` draw a switcher after the navigation and before the call to action
+  from `md` (a native `details`, named "Language: Deutsch" for a screen reader), and the drawer of every layout holds
+  the same links in a group named by `labels.language`. `minimal` has the drawer's group only. With one option (or
+  none) nothing is drawn.
+- Each option is a plain `a` with `hreflang` and `lang`, never `LinkComponent`: its type carries neither, and a change
+  of language loads the page under another `<html lang>` anyway. The current language carries `aria-current="page"`.
+- Name the same pages to search engines with `link rel="alternate" hreflang` in the head (`site-seo`'s
+  `pageMetadata` takes `alternates`).
 
 ## Keyboard and screen readers
 
@@ -163,8 +198,8 @@ import { SITE_HEADER_LABELS_DE } from '@/components/site-header/labels.de';
   (in `minimal`, only the drawer's).
 - The current link carries `aria-current="page"`. A sub-menu whose page is current is marked with `data-current`
   (style hook, no ARIA).
-- Sub-menus: Enter or Space on the item opens it, Tab reaches its links, Escape closes it and returns focus to the
-  item; opening one closes the other; a click outside closes it.
+- Sub-menus and the language switcher: Enter or Space on the item opens it, Tab reaches its links, Escape closes it
+  and returns focus to the item; opening one closes the other; a click outside closes it.
 - The menu button opens the drawer (the browser announces it as expanded); Escape, the close button, a click outside
   or a link click close it, and focus returns to the menu button.
 - Icons are inline SVG with `aria-hidden="true"`; every transition sits behind `motion-safe:`.
@@ -182,3 +217,9 @@ import { SITE_HEADER_LABELS_DE } from '@/components/site-header/labels.de';
   drew. A link in the drawer now takes ink under the pointer, as the row's links do.
 - 2.0.1: a sub-menu label with a word wider than its panel (a long compound, from `md` up) breaks inside the panel
   instead of widening it past the page; every other label draws as in 2.0.0.
+
+## From 2.0
+
+2.1.0 adds the optional `languages` prop (see Languages) and the optional `language` label. Without `languages` the
+header draws exactly what 2.0.1 drew, and a complete 2.0 label set of your own still type-checks: nothing to change.
+New exports: `LanguageSwitch` and `LanguageOption` from `site-header.tsx`.
