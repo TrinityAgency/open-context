@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "languages": { "default": "en", "list": ["en", "de"] },
+  "hotel": {
+    "name": "Sample Bay Hotel",
+    "kind": "hotel",
+    "stars": 3,
+    "roomsTotal": 20,
+    "address": { "street": "1 Sample Street", "postalCode": "12345", "city": "Sampletown", "country": "US" },
+    "timezone": "America/New_York",
+    "currency": "USD",
+    "contact": { "email": "hello@example.com", "phone": "+1 555 0100" },
+    "website": "https://example.com"
+  },
+  "rooms": [
+    {
+      "id": "classic-double",
+      "name": { "en": "Classic Double", "de": "Klassisches Doppelzimmer" },
+      "summary": {
+        "en": "A quiet double room facing the garden.",
+        "de": "Ein ruhiges Doppelzimmer zum Garten."
+      },
+      "description": {
+        "en": "Our classic double has a queen bed, a desk by the window and a bathroom with a walk-in shower. The windows open onto the garden, so the room stays quiet at night.",
+        "de": "Unser klassisches Doppelzimmer hat ein Queensize-Bett, einen Schreibtisch am Fenster und ein Bad mit ebenerdiger Dusche. Die Fenster gehen zum Garten, so bleibt das Zimmer nachts ruhig."
+      },
+      "count": 12,
+      "size": { "value": 22, "unit": "m2" },
+      "occupancy": { "adults": 2, "max": 2 },
+      "beds": [{ "type": "queen", "count": 1 }],
+      "amenities": [
+        { "en": "Walk-in shower", "de": "Ebenerdige Dusche" },
+        { "en": "Desk", "de": "Schreibtisch" },
+        { "en": "Free wifi", "de": "Kostenloses WLAN" }
+      ],
+      "accessible": false,
+      "view": { "en": "Garden", "de": "Garten" }
+    },
+    {
+      "id": "garden-twin",
+      "name": { "en": "Accessible Garden Twin", "de": "Barrierefreies Gartenzimmer mit zwei Betten" },
+      "summary": {
+        "en": "A step-free twin room on the ground floor.",
+        "de": "Ein stufenloses Zweibettzimmer im Erdgeschoss."
+      },
+      "description": {
+        "en": "The garden twin is on the ground floor, with step-free access from the entrance, a wide door and a roll-in shower with a seat and grab rails. Two single beds can stand apart or together.",
+        "de": "Das Gartenzimmer liegt im Erdgeschoss, mit stufenlosem Zugang vom Eingang, einer breiten Tür und einer befahrbaren Dusche mit Sitz und Haltegriffen. Die zwei Einzelbetten stehen getrennt oder zusammen."
+      },
+      "count": 4,
+      "size": { "value": 28, "unit": "m2" },
+      "occupancy": { "adults": 2, "max": 2 },
+      "beds": [{ "type": "single", "count": 2 }],
+      "amenities": [
+        { "en": "Roll-in shower", "de": "Befahrbare Dusche" },
+        { "en": "Terrace door to the garden", "de": "Terrassentür zum Garten" },
+        { "en": "Free wifi", "de": "Kostenloses WLAN" }
+      ],
+      "accessible": true,
+      "accessibility": [
+        { "en": "Step-free route from the entrance", "de": "Stufenloser Weg vom Eingang" },
+        { "en": "Door 90 cm wide", "de": "Tür 90 cm breit" },
+        { "en": "Shower seat and grab rails", "de": "Duschsitz und Haltegriffe" },
+        { "en": "Visual door alarm", "de": "Optischer Türalarm" }
+      ],
+      "view": { "en": "Garden", "de": "Garten" }
+    },
+    {
+      "id": "family-suite",
+      "name": { "en": "Family Suite", "de": "Familiensuite" },
+      "summary": {
+        "en": "Two rooms under one door, for up to four guests.",
+        "de": "Zwei Räume hinter einer Tür, für bis zu vier Gäste."
+      },
+      "description": {
+        "en": "The family suite has a bedroom with a king bed and a living room with a sofa bed, joined by a sliding door. A cot is free on request. The windows look out over the bay.",
+        "de": "Die Familiensuite hat ein Schlafzimmer mit Kingsize-Bett und ein Wohnzimmer mit Schlafsofa, verbunden durch eine Schiebetür. Ein Kinderbett stellen wir auf Wunsch kostenlos dazu. Die Fenster gehen zur Bucht."
+      },
+      "count": 4,
+      "size": { "value": 38, "unit": "m2" },
+      "occupancy": { "adults": 2, "children": 2, "max": 4 },
+      "beds": [
+        { "type": "king", "count": 1 },
+        { "type": "sofa-bed", "count": 1 }
+      ],
+      "amenities": [
+        { "en": "Separate living room", "de": "Eigenes Wohnzimmer" },
+        { "en": "Bathtub", "de": "Badewanne" },
+        { "en": "Cot on request", "de": "Kinderbett auf Wunsch" },
+        { "en": "Free wifi", "de": "Kostenloses WLAN" }
+      ],
+      "accessible": false,
+      "view": { "en": "Bay", "de": "Bucht" }
+    }
+  ],
+  "policies": {
+    "checkIn": { "from": "15:00", "until": "22:00" },
+    "checkOut": { "until": "11:00" },
+    "cancellation": {
+      "en": "Cancel free of charge until 48 hours before arrival. The booking engine shows the terms of each rate before you book.",
+      "de": "Bis 48 Stunden vor der Anreise stornieren Sie kostenlos. Die Buchungsmaschine zeigt die Bedingungen jeder Rate vor der Buchung."
+    },
+    "children": {
+      "en": "Children of every age are welcome. A cot is free on request.",
+      "de": "Kinder jeden Alters sind willkommen. Ein Kinderbett stellen wir auf Wunsch kostenlos dazu."
+    },
+    "pets": {
+      "en": "Well-behaved dogs are welcome in the garden twin rooms. Please tell us when you book.",
+      "de": "Gut erzogene Hunde sind in den Gartenzimmern willkommen. Bitte sagen Sie es uns bei der Buchung."
+    },
+    "smoking": {
+      "en": "The whole house is non-smoking. You may smoke in the marked corner of the garden.",
+      "de": "Im ganzen Haus wird nicht geraucht. Rauchen können Sie in der markierten Ecke des Gartens."
+    },
+    "payment": {
+      "en": "You pay on the booking engine's own pages or at the front desk. We never ask for card details by email, chat or phone.",
+      "de": "Sie bezahlen auf den Seiten der Buchungsmaschine oder an der Rezeption. Wir fragen nie per E-Mail, Chat oder Telefon nach Kartendaten."
+    },
+    "mealPlans": ["room-only", "breakfast"],
+    "more": [
+      {
+        "id": "quiet-hours",
+        "title": { "en": "Quiet hours", "de": "Nachtruhe" },
+        "text": {
+          "en": "Please keep the house quiet between 22:00 and 7:00.",
+          "de": "Bitte halten Sie zwischen 22:00 und 7:00 Uhr Ruhe im Haus."
+        }
+      }
+    ]
+  },
+  "facilities": [
+    {
+      "id": "breakfast-room",
+      "name": { "en": "Breakfast room", "de": "Frühstücksraum" },
+      "description": {
+        "en": "A buffet with bread from the village bakery, fruit, eggs to order and coffee.",
+        "de": "Ein Buffet mit Brot vom Bäcker im Ort, Obst, Eiern nach Wunsch und Kaffee."
+      },
+      "hours": { "en": "Daily 7:00–10:30", "de": "Täglich 7:00–10:30 Uhr" },
+      "accessible": true
+    },
+    {
+      "id": "garden",
+      "name": { "en": "Garden", "de": "Garten" },
+      "description": {
+        "en": "Loungers under the trees and a terrace with step-free paths.",
+        "de": "Liegen unter den Bäumen und eine Terrasse mit stufenlosen Wegen."
+      },
+      "accessible": true
+    },
+    {
+      "id": "parking",
+      "name": { "en": "Parking", "de": "Parkplatz" },
+      "description": {
+        "en": "Spaces behind the house, two of them wide spaces for guests with a disability.",
+        "de": "Stellplätze hinter dem Haus, zwei davon breite Plätze für Gäste mit Behinderung."
+      },
+      "accessible": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "breakfast-times",
+      "question": { "en": "When is breakfast served?", "de": "Wann gibt es Frühstück?" },
+      "answer": {
+        "en": "Breakfast is served daily from 7:00 to 10:30 in the breakfast room.",
+        "de": "Frühstück gibt es täglich von 7:00 bis 10:30 Uhr im Frühstücksraum."
+      },
+      "keywords": { "en": ["breakfast", "morning", "buffet"], "de": ["Frühstück", "morgens", "Buffet"] }
+    },
+    {
+      "id": "parking",
+      "question": { "en": "Can I park at the hotel?", "de": "Kann ich am Hotel parken?" },
+      "answer": {
+        "en": "Yes. The spaces are behind the house, and two wide spaces are kept for guests with a disability.",
+        "de": "Ja. Die Stellplätze liegen hinter dem Haus, zwei breite Plätze halten wir für Gäste mit Behinderung frei."
+      },
+      "keywords": { "en": ["parking", "car", "garage"], "de": ["Parken", "Auto", "Stellplatz"] }
+    },
+    {
+      "id": "early-check-in",
+      "question": { "en": "Can I check in before 15:00?", "de": "Kann ich vor 15:00 Uhr einchecken?" },
+      "answer": {
+        "en": "When your room is ready, yes. Until then you can leave your luggage at the front desk.",
+        "de": "Wenn Ihr Zimmer fertig ist, ja. Bis dahin können Sie Ihr Gepäck an der Rezeption lassen."
+      },
+      "keywords": { "en": ["check-in", "early", "arrival", "luggage"], "de": ["Check-in", "früh", "Anreise", "Gepäck"] }
+    },
+    {
+      "id": "pets",
+      "question": { "en": "May I bring my dog?", "de": "Darf ich meinen Hund mitbringen?" },
+      "answer": {
+        "en": "Well-behaved dogs are welcome in the garden twin rooms. Please tell us when you book.",
+        "de": "Gut erzogene Hunde sind in den Gartenzimmern willkommen. Bitte sagen Sie es uns bei der Buchung."
+      },
+      "keywords": { "en": ["dog", "pet", "animal"], "de": ["Hund", "Haustier", "Tier"] }
+    },
+    {
+      "id": "wifi",
+      "question": { "en": "Is there wifi?", "de": "Gibt es WLAN?" },
+      "answer": {
+        "en": "Yes, free wifi reaches every room and the garden. The password is on your key card.",
+        "de": "Ja, kostenloses WLAN reicht in jedes Zimmer und in den Garten. Das Passwort steht auf Ihrer Schlüsselkarte."
+      },
+      "keywords": { "en": ["wifi", "internet", "password"], "de": ["WLAN", "Internet", "Passwort"] }
+    },
+    {
+      "id": "getting-here",
+      "question": { "en": "How do I get to the hotel?", "de": "Wie komme ich zum Hotel?" },
+      "answer": {
+        "en": "Sampletown station is a ten-minute walk away. Write to us and we will send you the way.",
+        "de": "Der Bahnhof von Sampletown ist zehn Gehminuten entfernt. Schreiben Sie uns, dann schicken wir Ihnen den Weg."
+      },
+      "keywords": { "en": ["station", "train", "directions", "arrive"], "de": ["Bahnhof", "Zug", "Anfahrt", "ankommen"] }
+    }
+  ],
+  "booking": {
+    "engine": {
+      "url": "https://book.example.com/?hotel=123",
+      "roomUrl": "https://book.example.com/rooms/{room}?hotel=123",
+      "roomCodes": { "classic-double": "CD", "garden-twin": "GT" },
+      "search": {
+        "action": "https://book.example.com/search?hotel=123",
+        "fields": { "arrival": "checkin", "departure": "checkout", "adults": "adults", "children": "children", "room": "room" },
+        "dateFormat": "YYYY-MM-DD",
+        "hidden": { "source": "website" }
+      }
+    }
+  },
+  "tone": {
+    "address": "formal",
+    "style": {
+      "en": "Warm and brief. Answer the question first, then offer one helpful next step.",
+      "de": "Herzlich und knapp. Erst die Frage beantworten, dann einen hilfreichen nächsten Schritt anbieten."
+    },
+    "never": {
+      "en": ["guaranteed", "cheapest"],
+      "de": ["garantiert", "am billigsten"]
+    }
+  },
+  "channels": [
+    { "kind": "email", "servedBy": "both" },
+    { "kind": "web", "servedBy": "agent" },
+    { "kind": "phone", "servedBy": "person" }
+  ],
+  "systems": [
+    { "kind": "pms", "name": "Sample PMS", "api": true, "adapter": null },
+    { "kind": "booking-engine", "name": "Sample Booking Engine", "api": true, "adapter": null },
+    { "kind": "pos", "name": "Sample Till", "api": false, "adapter": null, "fiscalDevice": true }
+  ],
+  "handover": {
+    "name": "Front desk",
+    "channel": "email",
+    "hours": { "en": "Daily 7:00–22:00", "de": "Täglich 7:00–22:00 Uhr" }
+  }
+}

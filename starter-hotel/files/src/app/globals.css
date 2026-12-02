@@ -1,0 +1,23 @@
+/* Tailwind's theme and utilities only. Its preflight reset is left out on purpose: a Claude Design export is built
+   for the browser's own base, and preflight would restyle the export's element rules (every svg a block, lists and
+   headings reset). Layer order: the design's components sit below Tailwind's utilities, so a utility always wins. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+/* The design, written by `pnpm design:sync` from design/export/ (until the first sync these two files define
+   nothing, and every colour, font and corner keeps the design tokens' neutral default). */
+@import '../design-system/generated/tokens.css';
+@import '../design-system/generated/components.css';
+/* The design tokens as utilities for this site's own code: bg-oc-surface, text-oc-ink, border-oc-line,
+   rounded-oc-lg, font-oc-heading (src/design-system/design-tokens/README.md lists them all). */
+@import '../design-system/design-tokens/oc-tokens.css';
+
+/* The page's font until a design sets one: Tailwind's sans stack. The body's font-oc-body (layout.tsx) takes over
+   once the design maps font-body. */
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+}
