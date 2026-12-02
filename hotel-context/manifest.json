@@ -1,0 +1,28 @@
+{
+  "name": "hotel-context",
+  "version": "1.0.0",
+  "title": "Hotel Context",
+  "description": "A hotel's facts in one checked JSON file: rooms, policies, facilities, FAQ and the booking engine, in every language it lists, with a zod schema, a check that names every fault by path and no price anywhere",
+  "type": "module",
+  "category": "STORAGE",
+  "tags": ["hotel", "context", "schema", "booking", "languages"],
+  "stack": ["zod"],
+  "family": "hotel",
+  "vocabVersion": 1,
+  "outputDir": "src/modules/hotel-context",
+  "files": [
+    "README.md",
+    "QUESTIONNAIRE.md",
+    "amounts.ts",
+    "booking.ts",
+    "check.ts",
+    "hotel-types.ts",
+    "index.ts",
+    "localize.ts",
+    "schema.ts",
+    "sample/hotel.context.json"
+  ],
+  "proof": "installs alone on Next 16 (build, typecheck, lint); schema type equals the vocabulary; each rule refuses its fault at its path; booking links and amounts at their edges; mutants caught",
+  "peerDependencies": { "zod": ">=3" },
+  "postMessage": "Fill src/modules/hotel-context/sample/hotel.context.json (or your own copy) with QUESTIONNAIRE.md, then load it with loadHotelContext(): the build stops on any fault, naming its path. See README.md."
+}
