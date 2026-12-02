@@ -6630,13 +6630,14 @@
         "website",
         "starter",
         "blog",
-        "portfolio"
+        "portfolio",
+        "hotel"
       ],
       "stack": [],
       "fileCount": 1,
-      "version": "1.2.0",
+      "version": "1.3.0",
       "family": "site",
-      "proof": "every command, path and script it names exists in the five starters it picks; a scripted run chose the right starter, passed its tests and left the legal text to the owner"
+      "proof": "every command, path and script it names exists in the six starters it picks; 1.2.0's scripted run chose the right one of five, passed its tests and left the legal text to the owner"
     },
     "site-seo": {
       "name": "Site SEO",
