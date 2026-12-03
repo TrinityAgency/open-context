@@ -3711,6 +3711,46 @@
       "fileCount": 1,
       "version": "1.0.0"
     },
+    "hotel-agents": {
+      "name": "Hotel Agents",
+      "description": "A hotel's agents as data: the tool catalogue (read, internal, write, forbidden) with phases and PMS operations, the approval rules, a checker for an owner's own agent, and three phase-1 agents: concierge, review reply, daily report",
+      "type": "module",
+      "category": "AGENTIC",
+      "tags": [
+        "hotel",
+        "agents",
+        "tools",
+        "approval",
+        "catalogue"
+      ],
+      "stack": [
+        "zod"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "hotel",
+      "vocabVersion": 1,
+      "proof": "installs alone on Next 16 (build, typecheck, lint); the shipped agents pass their own check; forbidden, unknown and out-of-phase tools are named by path; approvals per tool kind; mutants caught"
+    },
+    "hotel-concierge": {
+      "name": "Hotel Concierge",
+      "description": "Routes a guest's question to the smallest packet a model may answer from (FAQ entries, live PMS rows or the booking link) or to a named handover for payment data and gaps, builds provider-neutral model messages, and refuses an answer holding a figure the packet lacks",
+      "type": "module",
+      "category": "AGENTIC",
+      "tags": [
+        "hotel",
+        "agents",
+        "concierge",
+        "routing",
+        "languages"
+      ],
+      "stack": [],
+      "fileCount": 10,
+      "version": "1.0.0",
+      "family": "hotel",
+      "vocabVersion": 1,
+      "proof": "installs alone on Next 16 (build, typecheck, lint); price questions in disguise routed live; payment data kept from the model; an answer's figures checked against the packet; mutants caught"
+    },
     "hotel-context": {
       "name": "Hotel Context",
       "description": "A hotel's facts in one checked JSON file: rooms, policies, facilities, FAQ and the booking engine, in every language it lists, with a zod schema, a check that names every fault by path and no price anywhere",
@@ -3731,6 +3771,65 @@
       "family": "hotel",
       "vocabVersion": 1,
       "proof": "installs alone on Next 16 (build, typecheck, lint); schema type equals the vocabulary; each rule refuses its fault at its path; booking links and amounts at their edges; mutants caught"
+    },
+    "hotel-daily-report": {
+      "name": "Hotel Daily Report",
+      "description": "Builds a hotel owner's morning report on one screen, most important first: open handovers, flagged reviews, deadlines, then arrivals, departures and occupancy from the PMS (left out, not zero, without one), with labels in English and German",
+      "type": "module",
+      "category": "AGENTIC",
+      "tags": [
+        "hotel",
+        "agents",
+        "report",
+        "morning",
+        "labels"
+      ],
+      "stack": [],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "hotel",
+      "vocabVersion": 1,
+      "proof": "installs alone on Next 16 (build, typecheck, lint); sections in order, PMS sections absent without one, deadlines in their window, 36 lines at most, German labels; mutants caught"
+    },
+    "hotel-pms-contract": {
+      "name": "Hotel PMS Contract",
+      "description": "The contract between a hotel's agents and its property management system: six reads and one approved write, a runtime guard that refuses card data and impossible rows, a mock PMS and a conformance suite an adapter's author runs",
+      "type": "module",
+      "category": "INTEGRATION",
+      "tags": [
+        "hotel",
+        "agents",
+        "pms",
+        "contract",
+        "adapter"
+      ],
+      "stack": [
+        "zod"
+      ],
+      "fileCount": 10,
+      "version": "1.0.0",
+      "family": "hotel",
+      "vocabVersion": 1,
+      "proof": "installs alone on Next 16 (build, typecheck, lint); schemas equal the vocabulary; the guard names each fault by path; stays counted at their edges; conformance names a broken adapter; mutants caught"
+    },
+    "hotel-review-reply": {
+      "name": "Hotel Review Reply",
+      "description": "Turns a guest's review into a provider-neutral draft request in the review's language and the hotel's tone, for a person to approve, or a flag for management on safety, health or discrimination, and refuses a reply holding the guest's name, contact, payment data or a figure the review lacks",
+      "type": "module",
+      "category": "AGENTIC",
+      "tags": [
+        "hotel",
+        "agents",
+        "reviews",
+        "drafts",
+        "approval"
+      ],
+      "stack": [],
+      "fileCount": 9,
+      "version": "1.0.0",
+      "family": "hotel",
+      "vocabVersion": 1,
+      "proof": "installs alone on Next 16 (build, typecheck, lint); safety, health and discrimination flagged, unscreened languages never drafted; guest data kept from the model; replies checked; mutants caught"
     },
     "integration-ai-openai": {
       "name": "OpenAI Integration",
