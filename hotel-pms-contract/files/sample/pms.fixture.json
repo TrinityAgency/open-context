@@ -1,0 +1,68 @@
+{
+  "rooms": [
+    { "roomId": "classic-double", "count": 12 },
+    { "roomId": "garden-twin", "count": 4 },
+    { "roomId": "family-suite", "count": 4 }
+  ],
+  "reservations": [
+    {
+      "id": "R-1001",
+      "arrival": "2027-05-01",
+      "departure": "2027-05-04",
+      "roomId": "classic-double",
+      "guests": 2,
+      "channel": "direct",
+      "status": "confirmed"
+    },
+    {
+      "id": "R-1002",
+      "arrival": "2027-04-30",
+      "departure": "2027-05-02",
+      "roomId": "garden-twin",
+      "guests": 2,
+      "channel": "email",
+      "status": "checked-in"
+    },
+    {
+      "id": "R-1003",
+      "arrival": "2027-05-02",
+      "departure": "2027-05-05",
+      "roomId": "family-suite",
+      "guests": 4,
+      "channel": "phone",
+      "status": "confirmed"
+    },
+    {
+      "id": "R-1004",
+      "arrival": "2027-05-01",
+      "departure": "2027-05-03",
+      "roomId": "classic-double",
+      "guests": 1,
+      "channel": "website",
+      "status": "cancelled"
+    },
+    {
+      "id": "R-1005",
+      "arrival": "2027-05-02",
+      "departure": "2027-05-04",
+      "roomId": "garden-twin",
+      "guests": 2,
+      "channel": "website",
+      "status": "no-show"
+    },
+    {
+      "id": "R-1006",
+      "arrival": "2027-05-03",
+      "departure": "2027-05-04",
+      "roomId": "garden-twin",
+      "guests": 1,
+      "channel": "direct",
+      "status": "tentative"
+    }
+  ],
+  "rates": {
+    "classic-double": { "amount": 129, "currency": "USD" },
+    "garden-twin": { "amount": 119, "currency": "USD" },
+    "family-suite": { "amount": 189, "currency": "USD" }
+  }
+}

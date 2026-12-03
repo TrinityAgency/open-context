@@ -1,0 +1,28 @@
+{
+  "name": "hotel-pms-contract",
+  "version": "1.0.0",
+  "title": "Hotel PMS Contract",
+  "description": "The contract between a hotel's agents and its property management system: six reads and one approved write, a runtime guard that refuses card data and impossible rows, a mock PMS and a conformance suite an adapter's author runs",
+  "type": "module",
+  "category": "INTEGRATION",
+  "tags": ["hotel", "agents", "pms", "contract", "adapter"],
+  "stack": ["zod"],
+  "family": "hotel",
+  "vocabVersion": 1,
+  "outputDir": "src/modules/hotel-pms-contract",
+  "files": [
+    "README.md",
+    "conformance.ts",
+    "contract.ts",
+    "hotel-types.ts",
+    "index.ts",
+    "mock.ts",
+    "operations.ts",
+    "payment-data.ts",
+    "schema.ts",
+    "sample/pms.fixture.json"
+  ],
+  "proof": "installs alone on Next 16 (build, typecheck, lint); schemas equal the vocabulary; the guard names each fault by path; stays counted at their edges; conformance names a broken adapter; mutants caught",
+  "peerDependencies": { "zod": ">=3" },
+  "postMessage": "Write your adapter against PmsAdapter in src/modules/hotel-pms-contract, run runConformance() on it (read-only first), and call it only through withContract(). See README.md."
+}
