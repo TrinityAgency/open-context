@@ -1,0 +1,26 @@
+{
+  "name": "hotel-review-reply",
+  "version": "1.0.0",
+  "title": "Hotel Review Reply",
+  "description": "Turns a guest's review into a provider-neutral draft request in the review's language and the hotel's tone, for a person to approve, or a flag for management on safety, health or discrimination, and refuses a reply holding the guest's name, contact, payment data or a figure the review lacks",
+  "type": "module",
+  "category": "AGENTIC",
+  "tags": ["hotel", "agents", "reviews", "drafts", "approval"],
+  "stack": [],
+  "family": "hotel",
+  "vocabVersion": 1,
+  "outputDir": "src/modules/hotel-review-reply",
+  "files": [
+    "README.md",
+    "figures.ts",
+    "hotel-types.ts",
+    "index.ts",
+    "match.ts",
+    "packet.ts",
+    "payment-data.ts",
+    "reply.ts",
+    "words.ts"
+  ],
+  "proof": "installs alone on Next 16 (build, typecheck, lint); safety, health and discrimination flagged, unscreened languages never drafted; guest data kept from the model; replies checked; mutants caught",
+  "postMessage": "Turn each review into a packet with reviewPacket() from src/modules/hotel-review-reply, send a draft's request to your model, check its reply with checkReply(), and let a person approve it. See README.md."
+}
