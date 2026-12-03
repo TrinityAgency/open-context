@@ -1,0 +1,27 @@
+{
+  "name": "hotel-concierge",
+  "version": "1.0.0",
+  "title": "Hotel Concierge",
+  "description": "Routes a guest's question to the smallest packet a model may answer from (FAQ entries, live PMS rows or the booking link) or to a named handover for payment data and gaps, builds provider-neutral model messages, and refuses an answer holding a figure the packet lacks",
+  "type": "module",
+  "category": "AGENTIC",
+  "tags": ["hotel", "agents", "concierge", "routing", "languages"],
+  "stack": [],
+  "family": "hotel",
+  "vocabVersion": 1,
+  "outputDir": "src/modules/hotel-concierge",
+  "files": [
+    "README.md",
+    "answer.ts",
+    "figures.ts",
+    "hotel-types.ts",
+    "index.ts",
+    "match.ts",
+    "messages.ts",
+    "packet.ts",
+    "payment-data.ts",
+    "words.ts"
+  ],
+  "proof": "installs alone on Next 16 (build, typecheck, lint); price questions in disguise routed live; payment data kept from the model; an answer's figures checked against the packet; mutants caught",
+  "postMessage": "Route each guest question with conciergePacket() from src/modules/hotel-concierge, send conciergeMessages() to your model, and hand over whatever the packet names. See README.md."
+}
