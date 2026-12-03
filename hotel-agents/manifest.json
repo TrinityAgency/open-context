@@ -1,0 +1,25 @@
+{
+  "name": "hotel-agents",
+  "version": "1.0.0",
+  "title": "Hotel Agents",
+  "description": "A hotel's agents as data: the tool catalogue (read, internal, write, forbidden) with phases and PMS operations, the approval rules, a checker for an owner's own agent, and three phase-1 agents: concierge, review reply, daily report",
+  "type": "module",
+  "category": "AGENTIC",
+  "tags": ["hotel", "agents", "tools", "approval", "catalogue"],
+  "stack": ["zod"],
+  "family": "hotel",
+  "vocabVersion": 1,
+  "outputDir": "src/modules/hotel-agents",
+  "files": [
+    "README.md",
+    "agents.ts",
+    "check.ts",
+    "hotel-types.ts",
+    "index.ts",
+    "schema.ts",
+    "tools.ts"
+  ],
+  "proof": "installs alone on Next 16 (build, typecheck, lint); the shipped agents pass their own check; forbidden, unknown and out-of-phase tools are named by path; approvals per tool kind; mutants caught",
+  "peerDependencies": { "zod": ">=3" },
+  "postMessage": "Ask approvalFor(agent, tool) in src/modules/hotel-agents before every tool call your runtime makes, and run checkAgent() on any agent you add. See README.md."
+}
