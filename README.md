@@ -1,6 +1,6 @@
 # Open Context
 
-369 standalone templates for Next.js, React and agent tooling, each installed with one command.
+374 standalone templates for Next.js, React and agent tooling, each installed with one command.
 
 Browse, search and preview them at **[open-context.com](https://open-context.com)**; every command and option is explained at [open-context.com/cli](https://open-context.com/cli).
 
@@ -24,9 +24,9 @@ npx @trinity369/use <template>
 | `--dir <path>` | install into another folder |
 | `--no-overwrite` | keep files that already exist |
 
-## Templates (369)
+## Templates (374)
 
-### AGENTIC (40)
+### AGENTIC (44)
 
 | Template | Type | Description |
 |---|---|---|
@@ -43,6 +43,10 @@ npx @trinity369/use <template>
 | `context-seed` | skill | Autonomous project seeder — reads a PRD, maps requirements to packages, installs them in dependency order, delegates design system composition to design-system-seed, and delivers a scaffolded project. |
 | `dashboard-seed` | skill | Autonomous dashboard composer — discovers data model and user roles, selects widgets, installs layout + components, and wires navigation. Delivers a working dashboard shell with the right widgets for your domain. |
 | `design-system-seed` | skill | Skill that connects a design system made on claude.ai to every Open Context part: installs design-tokens, maps the design's tokens onto the token contract, runs design-sync with its contrast checks and loads the result |
+| `hotel-agents` | module | A hotel's agents as data: the tool catalogue (read, internal, write, forbidden) with phases and PMS operations, the approval rules, a checker for an owner's own agent, and three phase-1 agents: concierge, review reply, daily report |
+| `hotel-concierge` | module | Routes a guest's question to the smallest packet a model may answer from (FAQ entries, live PMS rows or the booking link) or to a named handover for payment data and gaps, builds provider-neutral model messages, and refuses an answer holding a figure the packet lacks |
+| `hotel-daily-report` | module | Builds a hotel owner's morning report on one screen, most important first: open handovers, flagged reviews, deadlines, then arrivals, departures and occupancy from the PMS (left out, not zero, without one), with labels in English and German |
+| `hotel-review-reply` | module | Turns a guest's review into a provider-neutral draft request in the review's language and the hotel's tone, for a person to approve, or a flag for management on safety, health or discrimination, and refuses a reply holding the guest's name, contact, payment data or a figure the review lacks |
 | `pipe-content-pipeline` | pipe | Content creation pipeline — multi-stage workflow for research, drafting, editing, and publishing content |
 | `pipe-onboarding-automation` | pipe | Automated employee/user onboarding pipeline with configurable steps per role |
 | `pipe-plan-build-review` | pipe | Full agentic pipeline: plan, build, review, fix. Each phase runs as a focused Claude agent with restricted tools and file visibility via .claudeignore. |
@@ -322,10 +326,11 @@ npx @trinity369/use <template>
 | `form-survey-builder` | module | Dynamic survey form builder with multiple question types and live preview |
 | `form-wizard-multistep` | module | Reusable multi-step form wizard with per-step Zod validation and progress tracking |
 
-### INTEGRATION (12)
+### INTEGRATION (13)
 
 | Template | Type | Description |
 |---|---|---|
+| `hotel-pms-contract` | module | The contract between a hotel's agents and its property management system: six reads and one approved write, a runtime guard that refuses card data and impossible rows, a mock PMS and a conformance suite an adapter's author runs |
 | `integration-ai-openai` | integration | OpenAI integration with chat completions, streaming, embeddings, and structured output. Uses official SDK. |
 | `integration-analytics-posthog` | integration | PostHog event tracking, user identification, and feature flags for Next.js |
 | `integration-blockchain-wallet` | integration | Web3 wallet connection and transaction signing with ethers.js |
