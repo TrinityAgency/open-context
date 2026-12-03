@@ -1,0 +1,24 @@
+{
+  "name": "hotel-daily-report",
+  "version": "1.0.0",
+  "title": "Hotel Daily Report",
+  "description": "Builds a hotel owner's morning report on one screen, most important first: open handovers, flagged reviews, deadlines, then arrivals, departures and occupancy from the PMS (left out, not zero, without one), with labels in English and German",
+  "type": "module",
+  "category": "AGENTIC",
+  "tags": ["hotel", "agents", "report", "morning", "labels"],
+  "stack": [],
+  "family": "hotel",
+  "vocabVersion": 1,
+  "outputDir": "src/modules/hotel-daily-report",
+  "files": [
+    "README.md",
+    "hotel-types.ts",
+    "index.ts",
+    "labels.de.ts",
+    "labels.ts",
+    "payment-data.ts",
+    "report.ts"
+  ],
+  "proof": "installs alone on Next 16 (build, typecheck, lint); sections in order, PMS sections absent without one, deadlines in their window, 36 lines at most, German labels; mutants caught",
+  "postMessage": "Build the owner's morning report with dailyReport() from src/modules/hotel-daily-report, send renderText() through your own channel, or render the sections. See README.md."
+}
