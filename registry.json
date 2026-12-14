@@ -29,6 +29,288 @@
       "version": "1.1.0",
       "proof": "opens from disk with no network; Chromium, Firefox, WebKit; 320 to 1920 px; axe clean; the review copy stands alone; an answer lapses when one byte of the ad changes; 9 planted defects caught"
     },
+    "admin-analytics": {
+      "name": "Admin Analytics",
+      "description": "Analytics module for the admin kit: one metrics page with 7 days to 12 months and ten panels (stat, area, line, stacked bars, split, rank, funnel, heat, meter) that add up to one set of daily figures",
+      "type": "module",
+      "category": "DASHBOARD",
+      "tags": [
+        "admin",
+        "analytics",
+        "metrics",
+        "charts",
+        "dashboard"
+      ],
+      "stack": [
+        "react"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "admin",
+      "vocabVersion": 1,
+      "proof": "12 unit tests (the parts add up to the whole in every range); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+    },
+    "admin-audit": {
+      "name": "Admin Audit Trail",
+      "description": "Audit module for the admin kit: one page that lists every change made in the admin, newest first and grouped by day, and a panel with the latest changes",
+      "type": "module",
+      "category": "DASHBOARD",
+      "tags": [
+        "admin",
+        "audit",
+        "audit-log",
+        "history",
+        "security",
+        "dashboard"
+      ],
+      "stack": [
+        "react"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "admin",
+      "vocabVersion": 1,
+      "proof": "7 unit tests (the sample trail, the latest-changes panel); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+    },
+    "admin-calendar": {
+      "name": "Admin Calendar",
+      "description": "Calendar module for the admin kit: appointments with customers in a week and a day with hours, a column per person, the time blocked around each visit, requests to accept before their deadline, and actions to book, move and cancel; nobody is booked twice",
+      "type": "module",
+      "category": "DASHBOARD",
+      "tags": [
+        "admin",
+        "calendar",
+        "appointments",
+        "booking",
+        "schedule",
+        "dashboard"
+      ],
+      "stack": [
+        "react"
+      ],
+      "fileCount": 8,
+      "version": "1.0.0",
+      "family": "admin",
+      "vocabVersion": 1,
+      "proof": "39 unit tests (no double booking, deadlines, simultaneous bookings, no address in the trail); its SQL source proven on booking-schema in a real Postgres; week, day and phone in the browser, axe clean"
+    },
+    "admin-customers": {
+      "name": "Admin Customers",
+      "description": "Customers module for the admin kit: people and firms with lifetime value and tags, a record, and actions to add, edit, archive and restore, with new-customer and top-customer panels",
+      "type": "module",
+      "category": "DASHBOARD",
+      "tags": [
+        "admin",
+        "customers",
+        "crm",
+        "contacts",
+        "dashboard"
+      ],
+      "stack": [
+        "react"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "admin",
+      "vocabVersion": 1,
+      "proof": "14 unit tests (email checks, archive and restore, widgets); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+    },
+    "admin-inventory": {
+      "name": "Admin Inventory",
+      "description": "Inventory module for the admin kit: stock against a full shelf with a 30-day trend, and actions to adjust stock, reorder and change prices, with a low-stock panel",
+      "type": "module",
+      "category": "DASHBOARD",
+      "tags": [
+        "admin",
+        "inventory",
+        "stock",
+        "products",
+        "dashboard"
+      ],
+      "stack": [
+        "react"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "admin",
+      "vocabVersion": 1,
+      "proof": "13 unit tests (stock floor, reorder, price, low-stock panel); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+    },
+    "admin-kit": {
+      "name": "Admin Kit",
+      "description": "An admin dashboard put together from modules: one list gives the navigation, command palette, overview, roles and audit trail; tables, records, boards, calendars, charts and forms on the project's design system",
+      "type": "module",
+      "category": "DASHBOARD",
+      "tags": [
+        "admin",
+        "dashboard",
+        "modules",
+        "command-palette",
+        "data-table",
+        "charts",
+        "kanban",
+        "roles",
+        "audit-log",
+        "design-tokens",
+        "layouts"
+      ],
+      "stack": [
+        "react",
+        "next",
+        "tailwind"
+      ],
+      "fileCount": 95,
+      "version": "1.0.0",
+      "family": "admin",
+      "vocabVersion": 1,
+      "proof": "installs by the CLI into an empty Next 16 app; every page at 390 and 1280, light, dark and branded, axe clean; by keyboard; an owner's server call replayed as a viewer is refused",
+      "tokens": 1,
+      "layouts": [
+        {
+          "id": "sidebar",
+          "title": "Sidebar",
+          "description": "The navigation as a full column with groups and counts; it folds to the rail. The default.",
+          "usage": "<NextAdmin {...props} run={run} search={search} layout=\"sidebar\" />"
+        },
+        {
+          "id": "rail",
+          "title": "Rail",
+          "description": "A narrow column of icons, so wide tables and boards get the room.",
+          "usage": "<NextAdmin {...props} run={run} search={search} layout=\"rail\" />"
+        },
+        {
+          "id": "top",
+          "title": "Top",
+          "description": "The navigation in one row above the page, for an admin with few modules.",
+          "usage": "<NextAdmin {...props} run={run} search={search} layout=\"top\" />"
+        }
+      ]
+    },
+    "admin-orders": {
+      "name": "Admin Orders",
+      "description": "Orders module for the admin kit: a list with tabs, a record with items, address and history, and actions to create, ship, refund and annotate, with revenue and attention panels on the overview",
+      "type": "module",
+      "category": "DASHBOARD",
+      "tags": [
+        "admin",
+        "orders",
+        "ecommerce",
+        "refunds",
+        "shipping",
+        "dashboard"
+      ],
+      "stack": [
+        "react"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "admin",
+      "vocabVersion": 1,
+      "proof": "17 unit tests (refund and shipping rules, history, revenue panels); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+    },
+    "admin-pipeline": {
+      "name": "Admin Pipeline",
+      "description": "Pipeline module for the admin kit: deals on a board by stage with value sums, a list, a close-date calendar, and moves that write a history, with an open-value figure and a funnel",
+      "type": "module",
+      "category": "DASHBOARD",
+      "tags": [
+        "admin",
+        "pipeline",
+        "crm",
+        "deals",
+        "kanban",
+        "dashboard"
+      ],
+      "stack": [
+        "react"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "admin",
+      "vocabVersion": 1,
+      "proof": "12 unit tests (stage moves, lost reason, funnel); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+    },
+    "admin-settings": {
+      "name": "Admin Settings",
+      "description": "Settings module for the admin kit: one form in three sections (general, orders, notifications) with checks, kept in one row, and a save that names what changed in the audit trail",
+      "type": "module",
+      "category": "DASHBOARD",
+      "tags": [
+        "admin",
+        "settings",
+        "form",
+        "configuration",
+        "dashboard"
+      ],
+      "stack": [
+        "react"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "admin",
+      "vocabVersion": 1,
+      "proof": "9 unit tests (saving, checks, nothing-changed); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+    },
+    "admin-sign-in": {
+      "name": "Admin Sign-in",
+      "description": "The door of an admin dashboard in the admin kit's own look: says which admin this is, why you are here and whom to ask; card or split layout; light or dark as the person chose; works before the scripts load; every state drawn",
+      "type": "component",
+      "category": "AUTH",
+      "tags": [
+        "admin",
+        "sign-in",
+        "login",
+        "auth",
+        "dashboard",
+        "design-tokens",
+        "layouts"
+      ],
+      "stack": [
+        "react",
+        "tailwind"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "admin",
+      "proof": "Unit tests of every state, its words and focus; both layouts and every state in light, dark and branded at 390 and 1280, axe clean, by keyboard and without scripts",
+      "tokens": 1,
+      "layouts": [
+        {
+          "id": "card",
+          "title": "Card",
+          "description": "The name above the form in one hairline card, centred on the page. The default.",
+          "usage": "<SignIn name=\"Samplework\" signIn={signIn} layout=\"card\" />"
+        },
+        {
+          "id": "split",
+          "title": "Split",
+          "description": "The name and the support line on one side, the form on the other, a hairline between; stacked on a phone.",
+          "usage": "<SignIn name=\"Samplework\" signIn={signIn} layout=\"split\" />"
+        }
+      ]
+    },
+    "admin-team": {
+      "name": "Admin Team",
+      "description": "Team module for the admin kit: members with roles and states, actions to invite, change role, deactivate and reactivate (never yourself), and a page that shows roles against permissions",
+      "type": "module",
+      "category": "DASHBOARD",
+      "tags": [
+        "admin",
+        "team",
+        "roles",
+        "permissions",
+        "users",
+        "dashboard"
+      ],
+      "stack": [
+        "react"
+      ],
+      "fileCount": 7,
+      "version": "1.0.0",
+      "family": "admin",
+      "vocabVersion": 1,
+      "proof": "15 unit tests (invite, role change, no self-deactivation); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+    },
     "agent-codemod": {
       "name": "Codemod Agent",
       "description": "Automated codemod and migration agent",
@@ -2871,17 +3153,23 @@
     },
     "dashboard-seed": {
       "name": "Dashboard Seed",
-      "description": "Autonomous dashboard composer — discovers data model and user roles, selects widgets, installs layout + components, and wires navigation. Delivers a working dashboard shell with the right widgets for your domain.",
+      "description": "A skill that teaches a coding agent to put an admin dashboard together from a person's sentence with the admin kit: find the things to manage, their fields, states, actions and roles, install the modules that exist, scaffold the rest, connect a real source, check it and show it",
       "type": "skill",
       "category": "AGENTIC",
-      "tags": [],
+      "tags": [
+        "skill",
+        "admin",
+        "dashboard",
+        "agent",
+        "modules",
+        "scaffold"
+      ],
       "stack": [
         "react",
-        "tailwind",
-        "shadcn"
+        "next"
       ],
       "fileCount": 1,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     "dashboard-settings-page": {
       "name": "Settings Page",
@@ -7124,23 +7412,91 @@
     },
     "starter-admin-panel": {
       "name": "Admin Panel Starter",
-      "description": "Admin panel starter with RBAC, audit log, Cmd+K search, CRUD data tables, forms, auth, and PostgreSQL. Next.js 14, shadcn/ui, TanStack Table, Recharts.",
+      "description": "An admin panel put together from modules (orders, customers, calendar, stock, pipeline, analytics, team, audit trail, settings) on the admin kit, behind a sign-in that stays closed until you set it up: scrypt passwords, a signed session cookie, roles, a throttle; on the design tokens a claude.ai design system sets",
       "type": "starter",
       "category": "STARTER",
       "tags": [
+        "starter",
         "admin",
-        "crud",
-        "panel",
-        "starter"
+        "dashboard",
+        "modules",
+        "roles",
+        "audit-log",
+        "sign-in",
+        "design-tokens"
       ],
       "stack": [
         "react",
         "next",
-        "tailwind",
-        "postgres"
+        "tailwind"
       ],
-      "fileCount": 38,
-      "version": "1.2.0"
+      "fileCount": 221,
+      "version": "2.0.0",
+      "family": "admin",
+      "parts": [
+        {
+          "slug": "design-tokens",
+          "version": "2.1.0",
+          "into": "src/design-system/design-tokens"
+        },
+        {
+          "slug": "admin-kit",
+          "version": "1.0.0",
+          "into": "src/components/admin/kit"
+        },
+        {
+          "slug": "admin-sign-in",
+          "version": "1.0.0",
+          "into": "src/components/admin/sign-in"
+        },
+        {
+          "slug": "admin-orders",
+          "version": "1.0.0",
+          "into": "src/components/admin/modules/orders"
+        },
+        {
+          "slug": "admin-customers",
+          "version": "1.0.0",
+          "into": "src/components/admin/modules/customers"
+        },
+        {
+          "slug": "admin-calendar",
+          "version": "1.0.0",
+          "into": "src/components/admin/modules/calendar"
+        },
+        {
+          "slug": "admin-inventory",
+          "version": "1.0.0",
+          "into": "src/components/admin/modules/inventory"
+        },
+        {
+          "slug": "admin-pipeline",
+          "version": "1.0.0",
+          "into": "src/components/admin/modules/pipeline"
+        },
+        {
+          "slug": "admin-analytics",
+          "version": "1.0.0",
+          "into": "src/components/admin/modules/analytics"
+        },
+        {
+          "slug": "admin-team",
+          "version": "1.0.0",
+          "into": "src/components/admin/modules/team"
+        },
+        {
+          "slug": "admin-audit",
+          "version": "1.0.0",
+          "into": "src/components/admin/modules/audit"
+        },
+        {
+          "slug": "admin-settings",
+          "version": "1.0.0",
+          "into": "src/components/admin/modules/settings"
+        }
+      ],
+      "proof": "CLI install into an empty folder; typecheck, lint, tests, build; started and driven in a browser: sign-in, refund, audit line, sign-out, deep link, refused roles",
+      "tokens": 1
     },
     "starter-blog": {
       "name": "Blog Starter",
