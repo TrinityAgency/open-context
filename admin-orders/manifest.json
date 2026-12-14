@@ -1,0 +1,36 @@
+{
+  "name": "admin-orders",
+  "version": "1.0.0",
+  "title": "Admin Orders",
+  "description": "Orders module for the admin kit: a list with tabs, a record with items, address and history, and actions to create, ship, refund and annotate, with revenue and attention panels on the overview",
+  "type": "module",
+  "category": "DASHBOARD",
+  "tags": [
+    "admin",
+    "orders",
+    "ecommerce",
+    "refunds",
+    "shipping",
+    "dashboard"
+  ],
+  "stack": [
+    "react"
+  ],
+  "family": "admin",
+  "vocabVersion": 1,
+  "outputDir": "components/admin/modules/orders",
+  "files": [
+    "README.md",
+    "admin-types.ts",
+    "labels.de.ts",
+    "labels.ts",
+    "module.ts",
+    "sample-source.ts",
+    "sample.ts"
+  ],
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "postMessage": "Run `node components/admin/kit/conduct.mjs add orders` to put it in your list of modules; it needs admin-kit to be drawn first (npx @trinity369/use admin-kit). See components/admin/modules/orders/README.md.",
+  "proof": "17 unit tests (refund and shipping rules, history, revenue panels); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+}
