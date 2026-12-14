@@ -162,7 +162,7 @@ npx @trinity369/use <template>
 
 | Template | Type | Description |
 |---|---|---|
-| `ad-preview` | component | One HTML file that previews a social media ad with its pictures, videos and description in eight placements (Instagram, Facebook, TikTok, LinkedIn, X, YouTube Shorts), shows what each app cuts off, and saves a copy to send for approval |
+| `ad-preview` | component | One HTML file that previews a social media ad with its pictures, videos and description in eight placements (Instagram, Facebook, TikTok, LinkedIn, X, YouTube Shorts), shows what each app cuts off, and saves a review copy whose yes or no is bound to exactly the ad that was seen |
 | `component-accordion` | component | Disclosure list on native details, keyboard complete without JavaScript, in the project's design system |
 | `component-barcode-scanner` | component | Camera-based barcode and QR code scanner using BarcodeDetector API |
 | `component-breadcrumbs` | component | Breadcrumb trail with overflow that emits its BreadcrumbList data, in the project's design system |
