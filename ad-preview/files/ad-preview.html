@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad preview</title>
+<!--
+  Ad preview: one file, no build, no network. Open it in a browser.
+
+  Put your ad in the JSON below, or type and drop files into the page and save it.
+  Every field is explained in README.md. In the JSON, a "<" inside a text is written <.
+-->
+<script type="application/json" id="ad-data">
+{
+  "title": "Arc One launch",
+  "language": "en",
+  "view": "edit",
+  "ads": [
+    {
+      "name": "Evening",
+      "brand": "Kvell Lamps",
+      "handle": "kvell.lamps",
+      "logo": "",
+      "color": "#c43d1f",
+      "description": "The chapter ends, your eyes get heavy, and the light goes down with you.\n\nArc One notices when the pages stop turning and dims over ten minutes. No app, no timer, one dial. Made to be repaired: every part comes off with a single screw.",
+      "headline": "Arc One, the reading lamp",
+      "button": "shop_now",
+      "link": "kvell.example/arc-one",
+      "media": [
+        { "src": "sample/lamp-portrait.jpg", "alt": "A red reading lamp shines on an open book. Text: Dims when you do." },
+        { "src": "sample/lamp-wide.jpg", "alt": "A red reading lamp shines on an open book. Text: Dims when you do." },
+        { "src": "sample/lamp-story.mp4", "alt": "Film: a red reading lamp turns on above a book and slowly dims." }
+      ]
+    },
+    {
+      "name": "Short copy",
+      "brand": "Kvell Lamps",
+      "handle": "kvell.lamps",
+      "logo": "",
+      "color": "#c43d1f",
+      "description": "Falls asleep when you do. Arc One dims as your reading slows down.",
+      "headline": "See Arc One",
+      "button": "learn_more",
+      "link": "kvell.example/arc-one",
+      "media": [
+        { "src": "sample/lamp-portrait.jpg", "alt": "A red reading lamp shines on an open book. Text: Dims when you do." },
+        { "src": "sample/lamp-story.mp4", "alt": "Film: a red reading lamp turns on above a book and slowly dims." }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* ── The tool. Its look reads the Open Context design tokens (--oc-*) when you define them. ── */
+:root {
+  color-scheme: light dark;
+  --surface: var(--oc-surface, light-dark(#ffffff, #141417));
+  --sunk: var(--oc-surface-sunk, light-dark(#ececef, #0b0b0d));
+  --line: var(--oc-line, light-dark(#d6d6db, #2e2e35));
+  --line-strong: var(--oc-line-strong, light-dark(#8e8e97, #6d6d78));
+  --ink: var(--oc-ink, light-dark(#111113, #ececef));
+  --muted: var(--oc-ink-muted, light-dark(#55555c, #a6a6af));
+  --brand: var(--oc-brand, light-dark(#336699, #6699cc));
+  --on-brand: var(--oc-on-brand, light-dark(#ffffff, #0c0c0e));
+  --focus: var(--oc-focus, light-dark(#336699, #6699cc));
+  --body: var(--oc-font-body, "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, "Liberation Sans", system-ui, sans-serif);
+  --head: var(--oc-font-heading, "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+  --z: .8;
+}
+:root[data-theme="light"] { color-scheme: light }
+:root[data-theme="dark"] { color-scheme: dark }
+*, *::before, *::after { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--sunk); color: var(--ink); font: 15px/1.5 var(--body) }
+h1, h2, h3, p, ul { margin: 0; padding: 0 }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -.01em; line-height: 1.3 }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: 0; margin: 0 }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+[hidden] { display: none !important }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+.btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; white-space: nowrap }
+.btn:hover { border-color: var(--ink) }
+.btn.main { background: var(--brand); border-color: var(--brand); color: var(--on-brand) }
+.btn.main:hover { border-color: var(--ink) }
+.btn.small { min-height: 32px; padding: 0 10px; font-size: 13px }
+.btn.plain { border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 3px; padding: 0 4px }
+.btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface) }
+select { min-height: 40px; padding: 0 8px; border: 1px solid var(--line-strong); background: var(--surface) }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--line) }
+.top h1 { font-size: 18px; overflow-wrap: anywhere }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.top .end { margin-left: auto }
+.tabs { gap: 0 }
+.tabs .btn + .btn { margin-left: -1px }
+.tabs .btn[aria-pressed="true"] { position: relative; z-index: 1 }
+
+.work { display: grid; grid-template-columns: minmax(0, 1fr) }
+.work > * { min-width: 0 }
+.panel { background: var(--surface); border-bottom: 1px solid var(--line); padding: 20px }
+.panel .group + .group { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line) }
+.panel h2 { font-size: 15px; margin-bottom: 12px }
+.field { display: block; margin-top: 14px }
+.field:first-of-type { margin-top: 0 }
+.field > span { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; font-size: 14px }
+.field small, .hint { color: var(--muted); font-size: 13px }
+.field input, .field textarea, .field select { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 16px }
+.field textarea { min-height: 216px; resize: vertical; line-height: 1.45; display: block }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px }
+.two .field { margin-top: 0; min-width: 0 }
+
+.drop { display: block; width: 100%; padding: 18px 12px; border: 1px dashed var(--line-strong); background: none; text-align: center; cursor: pointer }
+.drop:hover { border-color: var(--ink); border-style: solid }
+.drop b { display: block; font-weight: 600 }
+.files { list-style: none; margin-bottom: 12px }
+.files li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line) }
+.files li:first-child { border-top: 0; padding-top: 0 }
+.files .thumb { width: 52px; height: 52px; background: var(--sunk); object-fit: contain; display: block }
+.files p { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.files p + p { color: var(--muted); font-size: 13px }
+.logo { display: flex; align-items: center; gap: 12px; margin-top: 14px }
+
+.stage { padding: 20px }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 28px }
+.bar .end { margin-left: auto; gap: 8px 24px }
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer }
+.check input { width: 18px; height: 18px; accent-color: var(--brand) }
+.board { display: grid; grid-template-columns: repeat(auto-fill, calc(375px * var(--z))); gap: 44px 32px; justify-content: space-between }
+.board.narrow { justify-content: center }
+.card { min-width: 0; width: calc(375px * var(--z)) }
+.card > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px }
+.card h3 { font-size: 14px }
+.card > header span { color: var(--muted); font-size: 13px; white-space: nowrap }
+.tools { display: flex; gap: 8px; margin-top: 10px }
+.tools select { flex: 1; min-width: 0; min-height: 32px; font-size: 13px }
+.notes { list-style: none; margin-top: 10px; font-size: 14px; line-height: 1.4 }
+.notes li { padding: 7px 0 7px 22px; border-top: 1px solid var(--line); position: relative }
+.notes li::before { content: ""; position: absolute; left: 3px; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: light-dark(#b45309, #f0a946) }
+.notes li.ok { color: var(--muted) }
+.notes li.ok::before { background: none; border: 2px solid var(--line-strong) }
+.foot { max-width: 68ch; margin: 48px 0 12px; color: var(--muted); font-size: 13px }
+.say { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 20; width: max-content; max-width: min(560px, calc(100vw - 32px)); padding: 12px 16px; background: var(--ink); color: var(--surface) }
+.say:empty { display: none }
+body.over::after { content: attr(data-drop); position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: color-mix(in srgb, var(--surface) 88%, transparent); outline: 3px dashed var(--brand); outline-offset: -20px; font: 600 22px var(--head) }
+.fail { margin: 40px 20px; padding: 20px; max-width: 70ch; background: var(--surface); border: 1px solid var(--line-strong) }
+
+@media (min-width: 1000px) {
+  .work[data-panel="open"] { grid-template-columns: 340px minmax(0, 1fr) }
+  .panel { border-bottom: 0; border-right: 1px solid var(--line); position: sticky; top: 0; max-height: 100vh; overflow-y: auto }
+  .stage { padding: 20px 28px }
+}
+@media (max-width: 699px) {
+  .top, .stage, .panel { padding-inline: 16px }
+  .top .end, .bar .end { margin-left: 0 }
+}
+@media print {
+  :root { color-scheme: light; --z: .6 !important }
+  body { background: #fff }
+  .top .row, .panel, .bar, .tools, .say { display: none !important }
+  .work { display: block !important }
+  .board { gap: 20px }
+  .card { break-inside: avoid }
+  .screen { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+}
+
+/* ── The apps. Drawn at 375 × 764 px and scaled as a whole, so text wraps as it does on a phone. ── */
+.screen {
+  --a-bg: #fff; --a-ink: #0f1114; --a-dim: #65686c; --a-line: #dfe1e5; --a-soft: #f0f2f5; --a-link: #0064d1;
+  zoom: var(--z); position: relative; display: flex; flex-direction: column; width: 375px; height: 764px; overflow: hidden;
+  background: var(--a-bg); color: var(--a-ink); outline: 1px solid var(--line-strong); text-align: left;
+  font: 14px/18px -apple-system, "SF Pro Text", Roboto, "Segoe UI", "Liberation Sans", Arial, system-ui, sans-serif; letter-spacing: 0;
+}
+[data-app-theme="dark"] .screen { --a-bg: #0c0f14; --a-ink: #f2f4f7; --a-dim: #a4a9b1; --a-line: #2b2f36; --a-soft: #22262d; --a-link: #6bb1ff }
+[data-app-theme="dark"] .screen.facebook { --a-bg: #1c1e21 }
+[data-app-theme="dark"] .screen.linkedin { --a-bg: #1b1f23 }
+[data-app-theme="dark"] .screen.x { --a-bg: #000 }
+.screen > * { flex: none }
+.screen svg { display: block; flex: none }
+.screen b { font-weight: 600 }
+.status { display: flex; align-items: center; justify-content: space-between; height: 26px; padding: 4px 20px 0; font-size: 12px; font-weight: 600 }
+.status i { width: 20px; height: 10px; border: 1px solid currentColor; border-radius: 3px; padding: 1px }
+.status i::before { content: ""; display: block; width: 70%; height: 100%; background: currentColor; border-radius: 1px }
+.appbar { display: flex; align-items: center; gap: 18px; height: 44px; padding: 0 14px }
+.appbar strong { margin-right: auto; font-size: 21px; font-weight: 700; letter-spacing: -.03em }
+.who { display: flex; align-items: center; gap: 10px; padding: 8px 12px }
+.who > div { flex: 1; min-width: 0 }
+.who p { display: flex; align-items: center; gap: 4px }
+.cut { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0 }
+.dim { color: var(--a-dim) }
+.face { width: var(--d, 32px); height: var(--d, 32px); flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: calc(var(--d, 32px) * .46); line-height: 1; background: #666 }
+.face img { width: 100%; height: 100%; object-fit: cover; display: block }
+.text { overflow-wrap: anywhere; white-space: pre-wrap }
+.text button { all: unset; cursor: pointer; color: var(--a-dim); white-space: nowrap }
+.text button:focus-visible { outline: 2px solid currentColor }
+.acts { display: flex; align-items: center; gap: 16px; padding: 10px 12px }
+.acts .far { margin-left: auto }
+.acts span { display: flex; align-items: center; gap: 6px }
+.spread { justify-content: space-between }
+.nav { display: flex; justify-content: space-around; align-items: center; height: 52px; margin-top: auto; border-top: 1px solid var(--a-line); background: var(--a-bg); position: relative; z-index: 3 }
+.next { flex: 1 1 0; min-height: 0; overflow: hidden; border-top: 7px solid var(--a-soft) }
+.next .who i { width: 34px; height: 34px; border-radius: 50%; background: var(--a-soft) }
+.next .who div::before, .next .who div::after { content: ""; display: block; height: 9px; width: 42%; background: var(--a-soft) }
+.next .who div::after { width: 26%; margin-top: 6px }
+.next > i { display: block; height: 420px; background: var(--a-soft) }
+
+.media { position: relative; overflow: hidden; background: var(--a-soft) }
+.media > img, .media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
+.media.fit > img, .media.fit > video { object-fit: contain }
+.media > canvas { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); filter: blur(18px) brightness(.8) }
+.none { position: absolute; inset: 0; display: grid; place-content: center; gap: 4px; padding: 24px; text-align: center; color: var(--a-dim); background: repeating-linear-gradient(-45deg, transparent 0 11px, color-mix(in srgb, var(--a-ink) 5%, transparent) 11px 12px), var(--a-soft); overflow-wrap: anywhere }
+
+.linkbar { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--a-soft) }
+.linkbar > div { flex: 1; min-width: 0 }
+.pill { flex: none; padding: 8px 12px; border-radius: 6px; font-weight: 600; background: color-mix(in srgb, var(--a-ink) 12%, transparent) }
+
+.full { background: #000; color: #fff; --a-ink: #fff; --a-dim: rgb(255 255 255 / .78); --a-bg: #000 !important; --a-line: #262626; --a-soft: #1b1b1b }
+.full .media { position: absolute; top: 0; left: 50%; width: 400.5px; height: 712px; margin-left: -200.25px; background: #000 }
+.full .shade { position: absolute; inset: 0 0 52px; background: linear-gradient(#0006, transparent 16%, transparent 56%, #000a 94%); pointer-events: none }
+.full .status, .full .head, .full .rail, .full .low { position: relative; z-index: 2; text-shadow: 0 0 3px #0006 }
+.full .rail { position: absolute; right: 8px; bottom: 74px; display: grid; justify-items: center; gap: 20px; width: 44px }
+.full .low { position: absolute; left: 12px; right: 64px; bottom: 64px; display: grid; gap: 8px }
+.full .low > * { min-width: 0 }
+.full .nav { border-top: 0 }
+.full .cta { text-shadow: none; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 0 12px; border-radius: 6px; font-weight: 600 }
+.seg { height: 2px; margin: 8px 8px 0; background: #fff6; border-radius: 2px; overflow: hidden }
+.line { position: absolute; left: 0; right: 0; bottom: 52px; height: 2px; background: #fff4; z-index: 4 }
+.seg i, .line i { display: block; height: 100%; width: 0; background: #fff }
+.tag { display: inline-block; justify-self: start; padding: 1px 6px; border-radius: 3px; background: #ffffff38; font-size: 12px }
+
+.zones { position: absolute; top: 0; left: 50%; width: 400.5px; height: 712px; margin-left: -200.25px; z-index: 1; pointer-events: none; display: none }
+[data-zones="on"] .zones { display: block }
+.zones i { position: absolute; background: repeating-linear-gradient(-45deg, #ff2e63cc 0 2px, #ff2e6340 2px 9px) }
+.zones span { position: absolute; left: 50%; transform: translateX(-50%); padding: 3px 8px; background: #c2103f; color: #fff; font-size: 13px; font-style: normal; white-space: nowrap }
+
+@media (prefers-reduced-motion: no-preference) { .seg i, .line i { transition: width .25s linear } .seg i.back, .line i.back { transition: none } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<p class="say" id="say" role="status"></p>
+<noscript><p class="fail">This preview is drawn by a script in the file. Allow JavaScript to see the ad.</p></noscript>
+<script>
+'use strict';
+{
+/* The file as it was written, kept to save a copy of it later. Taken before anything is drawn. */
+const source = document.documentElement.cloneNode(true);
+
+/* ── Words ─────────────────────────────────────────────────────────────────────────────────── */
+const WORDS = {
+  en: {
+    edit: 'Edit ad', hide: 'Hide editor', language: 'Language', saveDraft: 'Save draft', saveReview: 'Save for review',
+    variants: 'Variants', addVariant: 'Add variant', copyOf: '{name} copy', variantName: 'Variant name', remove: 'Remove', removeVariant: 'Remove this variant',
+    setName: 'Name of the ad set', ad: 'Ad', brandGroup: 'Sender', files: 'Pictures and videos',
+    description: 'Description', descriptionHint: 'The text of the post: primary text, caption or intro text in the ad managers.',
+    headline: 'Headline', button: 'Button', link: 'Link', brand: 'Brand', handle: 'Account name', logo: 'Logo', chooseLogo: 'Choose logo', removeLogo: 'Remove logo',
+    drop: 'Drop pictures and videos here', browse: 'or choose files. Add several shapes: each app takes the one that fits best.', dropNow: 'Drop to add to the ad',
+    all: 'All', apps: 'Apps', appTheme: 'App colours', light: 'Light', dark: 'Dark', zones: 'Show covered areas', covered: 'Covered, about {n} %',
+    auto: 'Best fit: {name}', fileFor: 'File for {place}', play: 'Play', pause: 'Pause', sound: 'Sound on', mute: 'Sound off', of: '{what}, {place}',
+    empty: 'No picture or video yet', broken: 'This file did not load:', size: '{w} × {h}', seconds: '{n} s',
+    okay: 'Nothing is cut off.', fold: '“{more}” hides the text after {n} of {all} characters.', headlineCut: 'The headline does not fit on its line.', firstLine: 'Only the first line of the description shows.',
+    cropSides: '{n} % of the width is cut off at the sides.', cropEnds: '{n} % of the height is cut off at top and bottom.', bands: 'The file is not 9:16 and fills {n} % of the screen.',
+    tooLong: '{app} allows {max} characters. This text has {n}.', nameLong: '{app} shows at most {max} characters of the brand.', plainTags: 'TikTok does not link @ and # in ad captions.',
+    videoLong: 'The video runs {n} s. {app} plays up to {max} s.', videoShort: 'The video runs {n} s. {app} asks for at least {min} s.', small: 'The file is {n} px wide. {app} asks for at least {min} px.',
+    note: 'These are drawings of each app, not screenshots. The apps change their layout often, and the covered areas are approximate. Check the final ad in the ad manager before it runs. This page is not connected to any of the platforms.',
+    saved: 'Saved as {file} ({mb} MB).', linked: 'These files are only linked, not inside the copy: {list}. Keep them in the same place, or drop them on the page and save again.',
+    notSaved: 'Not saved. These files are only linked, so the reader would not see them: {list}. Drop them on the page, then save again.',
+    notMedia: '{name} is not a picture or a video.', badData: 'The ad data at the top of this file is not valid JSON.', working: 'Packing the files…', screens: 'Previews',
+    sponsored: 'Sponsored', promoted: 'Promoted', adMark: 'Ad', more: 'more', seeMore: 'See more', follow: 'Follow', subscribe: 'Subscribe', message: 'Send message', search: 'Search',
+    like: 'Like', comment: 'Comment', share: 'Share', repost: 'Repost', send: 'Send', forYou: 'For You', following: 'Following', from: 'From {link}',
+    buttons: { learn_more: 'Learn more', shop_now: 'Shop now', sign_up: 'Sign up', book_now: 'Book now', get_offer: 'Get offer', contact_us: 'Contact us', download: 'Download', subscribe: 'Subscribe', apply_now: 'Apply now' },
+  },
+  de: {
+    edit: 'Anzeige bearbeiten', hide: 'Editor ausblenden', language: 'Sprache', saveDraft: 'Entwurf speichern', saveReview: 'Zur Ansicht speichern',
+    variants: 'Varianten', addVariant: 'Variante hinzufügen', copyOf: '{name} Kopie', variantName: 'Name der Variante', remove: 'Entfernen', removeVariant: 'Diese Variante entfernen',
+    setName: 'Name der Anzeigengruppe', ad: 'Anzeige', brandGroup: 'Absender', files: 'Bilder und Videos',
+    description: 'Beschreibung', descriptionHint: 'Der Text des Beitrags, in den Werbeanzeigenmanagern Primärtext, Bildunterschrift oder Einleitungstext.',
+    headline: 'Überschrift', button: 'Button', link: 'Link', brand: 'Marke', handle: 'Kontoname', logo: 'Logo', chooseLogo: 'Logo wählen', removeLogo: 'Logo entfernen',
+    drop: 'Bilder und Videos hier ablegen', browse: 'oder Dateien wählen. Am besten mehrere Formate: Jede App nimmt das passendste.', dropNow: 'Loslassen, um sie der Anzeige hinzuzufügen',
+    all: 'Alle', apps: 'Apps', appTheme: 'Farben der App', light: 'Hell', dark: 'Dunkel', zones: 'Verdeckte Bereiche zeigen', covered: 'Verdeckt, etwa {n} %',
+    auto: 'Passt am besten: {name}', fileFor: 'Datei für {place}', play: 'Abspielen', pause: 'Pause', sound: 'Ton an', mute: 'Ton aus', of: '{what}, {place}',
+    empty: 'Noch kein Bild oder Video', broken: 'Diese Datei wurde nicht geladen:', size: '{w} × {h}', seconds: '{n} s',
+    okay: 'Nichts wird abgeschnitten.', fold: '„{more}“ verdeckt den Text nach {n} von {all} Zeichen.', headlineCut: 'Die Überschrift passt nicht in ihre Zeile.', firstLine: 'Nur die erste Zeile der Beschreibung ist zu sehen.',
+    cropSides: '{n} % der Breite werden an den Seiten abgeschnitten.', cropEnds: '{n} % der Höhe werden oben und unten abgeschnitten.', bands: 'Die Datei ist nicht 9:16 und füllt {n} % des Bildschirms.',
+    tooLong: '{app} erlaubt {max} Zeichen. Dieser Text hat {n}.', nameLong: '{app} zeigt höchstens {max} Zeichen der Marke.', plainTags: 'TikTok verlinkt @ und # in Anzeigentexten nicht.',
+    videoLong: 'Das Video dauert {n} s. {app} spielt bis zu {max} s.', videoShort: 'Das Video dauert {n} s. {app} verlangt mindestens {min} s.', small: 'Die Datei ist {n} px breit. {app} verlangt mindestens {min} px.',
+    note: 'Das sind Zeichnungen der Apps, keine Screenshots. Die Apps ändern ihre Darstellung oft, und die verdeckten Bereiche sind Näherungen. Prüfen Sie die fertige Anzeige vor dem Start im Werbeanzeigenmanager. Diese Seite ist mit keiner der Plattformen verbunden.',
+    saved: 'Gespeichert als {file} ({mb} MB).', linked: 'Diese Dateien sind nur verlinkt und nicht in der Kopie: {list}. Lassen Sie sie am selben Ort, oder legen Sie sie auf der Seite ab und speichern Sie erneut.',
+    notSaved: 'Nicht gespeichert. Diese Dateien sind nur verlinkt, Empfänger würden sie nicht sehen: {list}. Legen Sie sie auf der Seite ab und speichern Sie erneut.',
+    notMedia: '{name} ist weder Bild noch Video.', badData: 'Die Anzeigendaten am Anfang dieser Datei sind kein gültiges JSON.', working: 'Dateien werden gepackt …', screens: 'Vorschauen',
+    sponsored: 'Gesponsert', promoted: 'Anzeige', adMark: 'Anzeige', more: 'mehr', seeMore: 'Mehr anzeigen', follow: 'Folgen', subscribe: 'Abonnieren', message: 'Nachricht senden', search: 'Suche',
+    like: 'Gefällt mir', comment: 'Kommentar', share: 'Teilen', repost: 'Reposten', send: 'Senden', forYou: 'Für dich', following: 'Folge ich', from: 'Von {link}',
+    buttons: { learn_more: 'Mehr dazu', shop_now: 'Jetzt einkaufen', sign_up: 'Registrieren', book_now: 'Jetzt buchen', get_offer: 'Angebot nutzen', contact_us: 'Kontakt aufnehmen', download: 'Herunterladen', subscribe: 'Abonnieren', apply_now: 'Jetzt bewerben' },
+  },
+};
+
+/* ── The placements. Numbers and their sources: README.md, "What the checks know". ─────────── */
+const R916 = 9 / 16;
+const PLACES = [
+  // want: the shape to prefer · min/max: shapes the feed shows uncropped · lines: text lines before "more"
+  // width: of the picture, where it is not the whole 375 px · sec, px, textMax, nameMax: limits the notes name
+  // zones: share of a 9:16 frame the app covers, in % [top, right, bottom, left]
+  { id: 'instagram-feed', app: 'instagram', name: 'Instagram Feed', brand: 'Instagram', want: 4 / 5, min: 4 / 5, max: 1.91, ideal: '4:5, 1080 × 1350', lines: 2, sec: [3, 60], px: 600, draw: instagramFeed },
+  { id: 'instagram-story', app: 'instagram', name: 'Instagram Story', brand: 'Instagram', want: R916, full: true, ideal: '9:16, 1080 × 1920', lines: 2, px: 600, zones: [14, 6, 35, 6], draw: instagramStory },
+  { id: 'instagram-reel', app: 'instagram', name: 'Instagram Reel', brand: 'Instagram', want: R916, full: true, ideal: '9:16, 1080 × 1920', lines: 1, px: 600, zones: [14, 6, 35, 6], draw: instagramReel },
+  { id: 'facebook-feed', app: 'facebook', name: 'Facebook Feed', brand: 'Facebook', want: 4 / 5, min: 4 / 5, max: 1.91, ideal: '4:5, 1080 × 1350', lines: 3, draw: facebookFeed },
+  { id: 'tiktok', app: 'tiktok', name: 'TikTok', brand: 'TikTok', want: R916, full: true, ideal: '9:16, 1080 × 1920', lines: 2, sec: [0, 600], px: 540, nameMax: 20, zones: [12.5, 11, 34, 11], draw: tiktok },
+  { id: 'linkedin-feed', app: 'linkedin', name: 'LinkedIn Feed', brand: 'LinkedIn', want: 1.91, min: 4 / 5, max: 1.91, ideal: '1.91:1, 1200 × 628', lines: 3, textMax: 3000, px: 360, draw: linkedinFeed },
+  { id: 'x-feed', app: 'x', name: 'X Timeline', brand: 'X', want: 1.91, min: 4 / 5, max: 1.91, width: 301, ideal: '1.91:1, 1200 × 628', lines: 0, textMax: 280, sec: [0, 140], draw: xFeed },
+  { id: 'youtube-short', app: 'youtube', name: 'YouTube Shorts', brand: 'YouTube Shorts', want: R916, full: true, ideal: '9:16, 1080 × 1920', lines: 0, sec: [0, 60], zones: [15, 12, 32, 6], draw: youtubeShort },
+];
+const APPS = [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['linkedin', 'LinkedIn'], ['x', 'X'], ['youtube', 'YouTube']];
+
+/* ── Small helpers ─────────────────────────────────────────────────────────────────────────── */
+const $ = (sel, root = document) => root.querySelector(sel);
+const say = (text) => { $('#say').textContent = text; clearTimeout(say.t); if (text) say.t = setTimeout(() => { $('#say').textContent = ''; }, 9000); };
+const t = (key, vars = {}) => (WORDS[set.language][key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+const buttonLabel = (id) => WORDS[set.language].buttons[id] ?? id;
+
+/** h('p.dim', {onclick}, 'text', node): every string becomes a text node, so nothing typed or loaded is ever markup. */
+function h(spec, ...rest) {
+  const [tag, ...classes] = spec.split('.');
+  const el = document.createElement(tag);
+  if (classes.length) el.className = classes.join(' ');
+  if (rest[0] && typeof rest[0] === 'object' && !(rest[0] instanceof Node) && !Array.isArray(rest[0])) {
+    for (const [k, v] of Object.entries(rest.shift())) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'style') for (const [p, x] of Object.entries(v)) el.style.setProperty(p, x);
+      else if (k === 'value' || k === 'checked' || k === 'muted') el[k] = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+  }
+  el.append(...rest.flat().filter((c) => c !== null && c !== undefined && c !== false));
+  return el;
+}
+
+const ICONS = {
+  heart: 'M12 20.3 4.6 13a4.9 4.9 0 0 1 0-7 5 5 0 0 1 7 0l.4.5.4-.5a5 5 0 0 1 7 0 4.9 4.9 0 0 1 0 7z',
+  comment: 'M12 3.5a8.5 8.5 0 1 1-4 16L3.5 20.5l1.2-4.3A8.5 8.5 0 0 1 12 3.5z',
+  plane: 'M21 3 3 9.5l7.5 3.5L14 21z M21 3 10.5 13',
+  save: 'M6 3.5h12v17l-6-5-6 5z',
+  repost: 'M4 11V9a3 3 0 0 1 3-3h12 M16 3l3 3-3 3 M20 13v2a3 3 0 0 1-3 3H5 M8 21l-3-3 3-3',
+  share: 'M13.5 5.5 21 12l-7.5 6.5V15C8 15 5 16.5 3 19.5 3.5 14 7 9.5 13.5 9z',
+  up: 'M12 15V4 M7.5 8 12 3.5 16.5 8 M5 13v6.5h14V13',
+  thumb: 'M7.5 11v9H4v-9z M7.5 11 11 3.5a2.5 2.5 0 0 1 2.5 2.5v4h5a2 2 0 0 1 2 2.3l-1 6a2 2 0 0 1-2 1.7h-10',
+  thumbDown: 'M16.5 13V4H20v9z M16.5 13 13 20.5a2.5 2.5 0 0 1-2.5-2.5v-4h-5a2 2 0 0 1-2-2.3l1-6a2 2 0 0 1 2-1.7h10',
+  bars: 'M6 20v-6 M12 20V4 M18 20V10', home: 'M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z', search: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13z M15.5 15.5 21 21',
+  plus: 'M12 5v14 M5 12h14', inbox: 'M4 5h16v12h-9l-4 3.5V17H4z', person: 'M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M4.5 20.5c.5-4 3.5-6 7.5-6s7 2 7.5 6',
+  reel: 'M4 4h16v16H4z M10 9l5 3-5 3z', next: 'M9 5l7 7-7 7', close: 'M6 6l12 12 M18 6 6 18', globe: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z M3.5 12h17 M12 3.5c5 5 5 12 0 17-5-5-5-12 0-17z',
+  bell: 'M6 17v-6a6 6 0 0 1 12 0v6l1.5 1.5h-15z M10 21h4', dots: '',
+};
+function icon(name, size = 24) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor', 'stroke-width': size < 18 ? 2 : 1.7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
+  if (name === 'dots') for (const x of [5, 12, 19]) { const c = document.createElementNS(ns, 'circle'); for (const [k, v] of Object.entries({ cx: x, cy: 12, r: 1.2, fill: 'currentColor' })) c.setAttribute(k, v); svg.append(c); }
+  else { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', ICONS[name]); svg.append(p); }
+  return svg;
+}
+const icons = (...names) => names.map((n) => icon(n));
+
+/* ── The data ──────────────────────────────────────────────────────────────────────────────── */
+const text = (v) => (typeof v === 'string' ? v : '');
+const isVideo = (src, type = '') => type.startsWith('video/') || /^data:video\//.test(src) || /\.(mp4|m4v|mov|webm|ogv)([?#]|$)/i.test(src);
+/** A picture or video address: a file beside this page, http(s), or data:. Anything else (javascript:, …) is dropped. */
+const safeSrc = (src) => (/^[a-z][a-z0-9+.-]*:/i.test(src) && !/^(https?:|blob:|file:|data:(image|video)\/)/i.test(src) ? '' : src);
+
+function readMedia(m) {
+  const src = safeSrc(text(typeof m === 'string' ? m : m?.src));
+  if (!src) return null;
+  const name = text(m.name) || (src.startsWith('data:') ? (isVideo(src) ? 'video' : 'picture') : decodeName(src));
+  return { src, url: src, name, alt: text(m.alt), video: isVideo(src), poster: safeSrc(text(m.poster)), w: 0, h: 0, sec: 0, state: 'new' };
+}
+function decodeName(src) { const last = src.split(/[?#]/)[0].split('/').pop(); try { return decodeURIComponent(last); } catch { return last; } }
+
+function readAd(a, i) {
+  a = a && typeof a === 'object' ? a : {};
+  const media = (Array.isArray(a.media) ? a.media : []).map(readMedia).filter(Boolean);
+  const pick = {};
+  for (const [id, n] of Object.entries(a.pick ?? {})) if (media[n]) pick[id] = media[n];
+  const logo = safeSrc(text(a.logo));
+  return { name: text(a.name) || String.fromCharCode(65 + i), brand: text(a.brand), handle: text(a.handle).replace(/^@/, ''), logo: logo ? { src: logo, url: logo, name: decodeName(logo) } : null,
+    color: text(a.color), description: text(a.description), headline: text(a.headline), button: text(a.button) || 'learn_more', link: text(a.link), media, pick };
+}
+
+let set, ad, app = 'all', appTheme = 'light', zones = false, panel, dirty = false;
+const cards = new Map(); // placement id -> what its card needs to be refilled
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/** A data: address becomes a blob, so a saved video can be sought and is not kept twice in the page. */
+function unpack(file) {
+  const m = /^data:([^;,]+)(;base64)?,/.exec(file.src);
+  if (!m) return;
+  try {
+    const body = file.src.slice(m[0].length);
+    const raw = m[2] ? Uint8Array.from(atob(body), (c) => c.charCodeAt(0)) : decodeURIComponent(body);
+    file.blob = new Blob([raw], { type: m[1] });
+    file.url = URL.createObjectURL(file.blob);
+  } catch { /* keep the data: address */ }
+}
+
+/** Learns a file's size and length. Resolves in every case; a file that does not load is marked and named on the cards. */
+function probe(m) {
+  if (m.state !== 'new') return Promise.resolve();
+  if (m.src.startsWith('data:')) unpack(m);
+  return new Promise((done) => {
+    const fail = () => { m.state = 'broken'; done(); };
+    if (m.video) {
+      const v = document.createElement('video');
+      v.preload = 'metadata'; v.muted = true;
+      v.onloadedmetadata = () => { Object.assign(m, { w: v.videoWidth, h: v.videoHeight, sec: Number.isFinite(v.duration) ? v.duration : 0, state: v.videoWidth ? 'ready' : 'broken' }); done(); };
+      v.onerror = fail; v.src = m.url;
+    } else {
+      const i = new Image();
+      i.onload = () => { Object.assign(m, { w: i.naturalWidth || 1000, h: i.naturalHeight || 1000, state: 'ready' }); done(); };
+      i.onerror = fail; i.src = m.url;
+    }
+  });
+}
+
+/** The file a placement shows: the one chosen for it, else the closest shape; full-screen placements lean to video. */
+function bestFor(place) {
+  const ready = ad.media.filter((m) => m.state === 'ready');
+  const far = (m) => Math.abs(Math.log((m.w / m.h) / place.want)) - (place.full && m.video ? 0.2 : 0);
+  return ready.length ? ready.reduce((a, b) => (far(b) < far(a) ? b : a)) : ad.media[0] ?? null;
+}
+const fileFor = (place) => ad.pick[place.id] ?? bestFor(place);
+
+/* ── Parts the apps share ──────────────────────────────────────────────────────────────────── */
+const fill = (name, spec = 'span') => { const el = h(spec); el.dataset.f = name; return el; };
+const face = (size) => h('span.face', { 'aria-hidden': 'true', 'data-face': '', style: { '--d': size + 'px' } });
+const status = () => h('div.status', { 'aria-hidden': 'true' }, '9:41', h('i'));
+const nav = (...names) => h('div.nav', { 'aria-hidden': 'true' }, icons(...names));
+const nextPost = () => h('div.next', { 'aria-hidden': 'true' }, h('div.who', h('i'), h('div')), h('i'));
+const hide = (el) => { el.setAttribute('aria-hidden', 'true'); return el; };
+/** The post's text. `lead` is bold and part of the first line, as an account name in a caption is. */
+function post(place, { lead = false, more = 'more', style } = {}) {
+  const el = h('div.text', { 'data-post': '', style }, lead && h('b', fill('handle'), ' '), h('span'), h('button', { type: 'button', hidden: true, onclick: () => { el.dataset.open = '1'; refill(); } }));
+  el.dataset.more = more;
+  return el;
+}
+
+function media(place) {
+  const m = fileFor(place);
+  const ratio = m?.state === 'ready' ? m.w / m.h : place.want;
+  const shown = place.full ? R916 : Math.min(place.max, Math.max(place.min, ratio));
+  const fit = place.full && ratio > 0.66; // further from 9:16 than this, the apps show the whole file between bands
+  const width = place.width ?? 375;
+  const box = h('div.media' + (fit ? '.fit' : ''), place.full ? {} : { style: { height: Math.round(width / shown) + 'px' } });
+  const card = { m, ratio, shown, fit };
+  if (!m || m.state !== 'ready') {
+    box.append(h('div.none', h('p', m ? t('broken') : t('empty')), m && h('b', m.name)));
+    return { box, ...card, m: null };
+  }
+  let el;
+  if (m.video) {
+    el = h('video', { src: m.url, loop: true, playsinline: true, muted: true, preload: 'auto', 'aria-label': m.alt || m.name, poster: m.poster });
+    el.muted = true;
+  } else el = h('img', { src: m.url, alt: m.alt || m.name });
+  if (fit && place.app !== 'tiktok') {
+    const c = h('canvas', { width: 24, height: 42, 'aria-hidden': 'true' });
+    const paint = () => { try { c.getContext('2d').drawImage(el, 0, 0, 24, 42); } catch { /* the band stays black */ } };
+    el.addEventListener(m.video ? 'loadeddata' : 'load', paint);
+    if (m.video) el.addEventListener('seeked', paint);
+    box.append(c);
+  }
+  box.append(el);
+  return { box, el, ...card };
+}
+
+function zonesOf(place) {
+  const [top, right, bottom, left] = place.zones;
+  const at = (s) => h('i', { style: s });
+  return h('div.zones', { 'aria-hidden': 'true' },
+    at({ top: 0, left: 0, right: 0, height: top + '%' }), at({ bottom: 0, left: 0, right: 0, height: bottom + '%' }),
+    at({ top: top + '%', bottom: bottom + '%', left: 0, width: left + '%' }), at({ top: top + '%', bottom: bottom + '%', right: 0, width: right + '%' }),
+    h('span', { style: { bottom: `calc(${bottom}% - 34px)` } }, t('covered', { n: Math.round(bottom) })));
+}
+const progress = (spec) => h(spec, { 'aria-hidden': 'true', 'data-progress': '' }, h('i'));
+const full = (place, pic, ...parts) => h('div.screen.full.' + place.app, pic.box, h('div.shade'), status(), ...parts, zonesOf(place));
+
+/* ── The apps ──────────────────────────────────────────────────────────────────────────────── */
+function instagramFeed(place, pic) {
+  return h('div.screen.instagram', status(), hide(h('div.appbar', h('strong', 'Instagram'), icons('heart', 'plane'))),
+    h('div.who', face(32), h('div', h('p', fill('handle', 'b.cut')), h('p', { style: { 'font-size': '12px', 'line-height': '15px' } }, t('sponsored'))), icon('dots')),
+    pic.box,
+    h('div.linkbar', { style: { padding: '9px 12px' } }, h('div', fill('button', 'b.cut')), icon('next', 18)),
+    hide(h('div.acts', icons('heart', 'comment', 'repost', 'plane'), h('span.far', icon('save')))),
+    h('div', { style: { padding: '0 12px 10px' } }, post(place, { lead: true })),
+    nextPost(), nav('home', 'search', 'plus', 'reel', 'person'));
+}
+function instagramStory(place, pic) {
+  return full(place, pic, progress('div.seg'),
+    h('div.who.head', { style: { padding: '8px 12px' } }, face(32), h('div', h('p', fill('handle', 'b.cut')), h('p', { style: { 'font-size': '12px', 'line-height': '15px' } }, t('sponsored'))), icon('dots'), icon('close')),
+    h('div.low', { style: { right: '12px', 'text-align': 'center', gap: '12px', bottom: '70px' } }, post(place),
+      h('div.cta', { style: { background: '#fff', color: '#0f1114', 'border-radius': '22px', 'justify-self': 'center', padding: '0 22px', 'max-width': '100%' } }, fill('button', 'span.cut'))),
+    hide(h('div.nav', { style: { padding: '0 12px', gap: '14px' } }, h('span', { style: { flex: 1, border: '1px solid #666', 'border-radius': '20px', padding: '8px 14px', color: '#ccc' } }, t('message')), icons('heart', 'plane'))));
+}
+function instagramReel(place, pic) {
+  return full(place, pic,
+    hide(h('div.rail', icons('heart', 'comment', 'repost', 'plane', 'dots'))),
+    h('div.low', h('div', { style: { display: 'flex', gap: '8px', 'align-items': 'center' } }, face(32), fill('handle', 'b.cut'), h('span', { style: { border: '1px solid #fffc', 'border-radius': '6px', padding: '3px 9px', 'font-weight': 600, 'font-size': '13px', flex: 'none' } }, t('follow'))),
+      post(place), h('div.cta', { style: { background: '#ffffff30', 'justify-content': 'space-between' } }, fill('button', 'span.cut'), icon('next', 18)), h('div', { style: { 'font-size': '12px' } }, t('sponsored'))),
+    progress('div.line'), nav('home', 'search', 'plus', 'reel', 'person'));
+}
+function facebookFeed(place, pic) {
+  return h('div.screen.facebook', status(), hide(h('div.appbar', h('strong', { style: { color: 'light-dark(#0866ff, #4c94ff)', 'color-scheme': appTheme } }, 'facebook'), icons('plus', 'search', 'comment'))),
+    h('div.who', face(40), h('div', h('p', fill('brand', 'b.cut')), h('p.dim', { style: { 'font-size': '13px' } }, t('sponsored'), ' · ', icon('globe', 12))), icon('dots'), icon('close')),
+    h('div', { style: { padding: '0 12px 10px', 'font-size': '15px', 'line-height': '20px' } }, post(place, { more: 'seeMore' })),
+    pic.box,
+    h('div.linkbar', h('div', h('p.dim.cut', { style: { 'font-size': '12px' } }, fill('domain')), fill('headline', 'b.cut.title')), fill('button', 'span.pill')),
+    hide(h('div.acts.spread', { style: { padding: '9px 20px' } }, h('span.dim', icon('thumb', 20), t('like')), h('span.dim', icon('comment', 20), t('comment')), h('span.dim', icon('share', 20), t('share')))),
+    nextPost());
+}
+function tiktok(place, pic) {
+  return full(place, pic,
+    hide(h('div.head', { style: { display: 'flex', 'justify-content': 'center', gap: '18px', padding: '12px 0', 'font-size': '16px', 'font-weight': 600 } }, h('span.dim', t('following')), h('span', { style: { 'border-bottom': '2px solid', 'padding-bottom': '4px' } }, t('forYou')))),
+    hide(h('div.rail', face(44), icons('heart', 'comment', 'save', 'share'))),
+    h('div.low', fill('brand', 'b.cut'), post(place), h('span.tag', t('sponsored')), h('div.cta', { style: { background: '#e11d48' } }, fill('button', 'span.cut'), icon('next', 16))),
+    progress('div.line'), nav('home', 'search', 'plus', 'inbox', 'person'));
+}
+function linkedinFeed(place, pic) {
+  return h('div.screen.linkedin', status(), hide(h('div.appbar', h('span.face', { style: { '--d': '30px', background: 'var(--a-line)' } }), h('span.dim', { style: { flex: 1, display: 'flex', gap: '8px', background: 'var(--a-soft)', padding: '7px 10px', 'border-radius': '4px' } }, icon('search', 18), t('search')), icon('comment'))),
+    h('div.next', { style: { flex: 'none' } }),
+    h('div.who', { style: { padding: '12px' } }, face(48), h('div', h('p', fill('brand', 'b.cut')), h('p.dim', { style: { 'font-size': '12px' } }, t('promoted'))), icon('dots')),
+    h('div', { style: { padding: '0 12px 10px', 'line-height': '20px' } }, post(place)),
+    pic.box,
+    h('div.linkbar', h('div', fill('headline', 'b.cut.title'), h('p.dim.cut', { style: { 'font-size': '12px' } }, fill('domain'))), fill('button', 'span.pill.li')),
+    hide(h('div.acts.spread', { style: { padding: '10px 22px', 'font-size': '12px' } }, ...[['thumb', 'like'], ['comment', 'comment'], ['repost', 'repost'], ['plane', 'send']].map(([i, w]) => h('span.dim', { style: { display: 'grid', 'justify-items': 'center', gap: '2px' } }, icon(i, 20), t(w))))),
+    nextPost(), nav('home', 'person', 'plus', 'bell', 'inbox'));
+}
+function xFeed(place, pic) {
+  Object.assign(pic.box.style, { borderRadius: '16px', border: '1px solid var(--a-line)' });
+  if (pic.m) pic.box.append(h('span.cut.title', { style: { position: 'absolute', left: '10px', bottom: '10px', 'max-width': 'calc(100% - 20px)', padding: '2px 8px', 'border-radius': '4px', background: '#000c', color: '#fff', 'font-size': '13px' } }, fill('headline')));
+  return h('div.screen.x', status(), hide(h('div.appbar', { style: { 'justify-content': 'space-between' } }, h('span.face', { style: { '--d': '30px', background: 'var(--a-line)' } }), h('b', t('forYou')), icon('bell'))),
+    h('div', { style: { display: 'flex', gap: '10px', padding: '12px', 'border-top': '1px solid var(--a-line)' } }, face(40),
+      h('div', { style: { flex: 1, 'min-width': 0, 'font-size': '15px', 'line-height': '20px' } },
+        h('p', { style: { display: 'flex', gap: '5px', 'align-items': 'center' } }, fill('brand', 'b.cut'), h('span.dim.cut', '@', fill('handle')), h('span.dim', { style: { 'margin-left': 'auto', flex: 'none', 'font-size': '13px' } }, t('adMark')), icon('dots', 18)),
+        post(place, { style: { 'margin-bottom': '10px' } }), pic.box,
+        h('p.dim.cut', { style: { 'font-size': '13px', 'margin-top': '4px' } }, fill('from')),
+        hide(h('div.acts.spread.dim', { style: { padding: '8px 0 0' } }, ['comment', 'repost', 'heart', 'bars', 'save', 'up'].map((i) => icon(i, 18)))))),
+    nextPost(), nav('home', 'search', 'plus', 'bell', 'inbox'));
+}
+function youtubeShort(place, pic) {
+  return full(place, pic,
+    hide(h('div.head', { style: { display: 'flex', 'justify-content': 'flex-end', gap: '18px', padding: '10px 14px' } }, icons('search', 'dots'))),
+    hide(h('div.rail', icons('thumb', 'thumbDown', 'comment', 'share', 'repost'))),
+    h('div.low', h('div', { style: { display: 'flex', gap: '8px', 'align-items': 'center' } }, face(32), h('b.cut', '@', fill('handle')), h('span', { style: { background: '#fff', color: '#0f0f0f', 'border-radius': '16px', padding: '5px 11px', 'font-weight': 600, 'font-size': '13px', flex: 'none', 'text-shadow': 'none' } }, t('subscribe'))),
+      h('div.cut.first', fill('description')),
+      h('div', { style: { background: '#fff', color: '#0f0f0f', 'border-radius': '10px', padding: '10px', display: 'grid', gap: '8px', 'text-shadow': 'none' } },
+        h('div', { style: { 'min-width': 0 } }, fill('headline', 'b.cut.title'), h('p.cut', { style: { 'font-size': '12px', color: '#555' } }, t('sponsored'), ' · ', fill('domain'))),
+        h('div.cta', { style: { background: '#065fd4', color: '#fff', 'border-radius': '18px', 'min-height': '34px' } }, fill('button', 'span.cut')))),
+    progress('div.line'), nav('home', 'reel', 'plus', 'inbox', 'person'));
+}
+
+/* ── Filling text in: on every keystroke, without touching the pictures ────────────────────── */
+const domain = (link) => link.replace(/^[a-z]+:\/\//i, '').replace(/^www\./i, '').split(/[/?#]/)[0];
+
+/** Cuts `el`'s text to the lines the app shows and returns how many characters are left, or null when all fit. */
+function fold(el, full, lines) {
+  const [body, more] = [el.querySelector(':scope > span'), el.querySelector(':scope > button')];
+  more.hidden = true;
+  body.textContent = full;
+  if (!lines || !full) return null;
+  body.textContent = 'x\n'.repeat(lines - 1) + 'x';
+  const max = el.offsetHeight + 1;
+  body.textContent = full;
+  if (el.offsetHeight <= max) return null;
+  const chars = Array.from(full);
+  more.textContent = t(el.dataset.more);
+  more.hidden = false;
+  let lo = 0, hi = chars.length - 1;
+  const show = (n) => { body.textContent = chars.slice(0, n).join('').replace(/[\s.,;:]+$/, '') + '… '; return el.offsetHeight <= max; };
+  while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (show(mid)) lo = mid; else hi = mid - 1; }
+  show(lo);
+  if (el.dataset.open) { body.textContent = full; more.hidden = true; }
+  return lo;
+}
+
+function refill() {
+  const values = { brand: ad.brand, handle: ad.handle || ad.brand, headline: ad.headline, description: ad.description.replace(/\s+/g, ' '), link: ad.link, domain: domain(ad.link), from: ad.link ? t('from', { link: domain(ad.link) }) : '', button: buttonLabel(ad.button) };
+  for (const { place, el, pic, notes } of cards.values()) {
+    for (const f of el.querySelectorAll('[data-f]')) f.textContent = values[f.dataset.f];
+    for (const f of el.querySelectorAll('[data-face]')) {
+      f.style.background = ad.logo ? '#fff' : ad.color || '#55555c';
+      f.replaceChildren(ad.logo ? h('img', { src: ad.logo.url, alt: '' }) : (Array.from(ad.brand.trim())[0] ?? '').toUpperCase());
+    }
+    const body = el.querySelector('[data-post]');
+    notes.replaceChildren(...notesFor(place, pic, body ? fold(body, ad.description, place.lines) : null, body, el).map((n) => h('li', n)));
+    if (!notes.children.length && pic.m) notes.append(h('li.ok', t('okay')));
+  }
+}
+
+function notesFor(place, pic, shown, body, el) {
+  const out = [], { m, ratio, shown: box, fit } = pic, all = Array.from(ad.description).length;
+  const pct = (x) => Math.round(x * 100);
+  if (shown !== null) out.push(t('fold', { more: t(body.dataset.more), n: shown, all }));
+  const clipped = (sel) => { const x = el.querySelector(sel); return x && x.scrollWidth > x.clientWidth + 1; };
+  if (clipped('.first')) out.push(t('firstLine'));
+  if (clipped('.title')) out.push(t('headlineCut'));
+  if (place.textMax && all > place.textMax) out.push(t('tooLong', { app: place.brand, max: place.textMax, n: all }));
+  if (place.nameMax && Array.from(ad.brand).length > place.nameMax) out.push(t('nameLong', { app: place.brand, max: place.nameMax }));
+  if (place.app === 'tiktok' && /[@#]\w/.test(ad.description)) out.push(t('plainTags'));
+  if (!m) return out;
+  if (fit) out.push(t('bands', { n: pct(R916 / ratio) }));
+  else if (ratio > box * 1.02) out.push(t('cropSides', { n: pct(1 - box / ratio) }));
+  else if (ratio < box * 0.98) out.push(t('cropEnds', { n: pct(1 - ratio / box) }));
+  if (m.video && place.sec) {
+    const n = Math.round(m.sec * 10) / 10;
+    if (m.sec > place.sec[1] + 0.5) out.push(t('videoLong', { n, app: place.brand, max: place.sec[1] }));
+    if (m.sec && m.sec < place.sec[0]) out.push(t('videoShort', { n, app: place.brand, min: place.sec[0] }));
+  }
+  if (place.px && m.w < place.px) out.push(t('small', { n: m.w, app: place.brand, min: place.px }));
+  return out;
+}
+
+/* ── Cards and their videos ────────────────────────────────────────────────────────────────── */
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) { e.target.dataset.seen = e.isIntersecting ? '1' : ''; run(e.target); }
+}, { threshold: 0.25 });
+/** A video plays, without sound, while it is on screen and not paused by the viewer. */
+function run(v) {
+  const go = v.dataset.seen && !v.dataset.paused;
+  if (go) v.play().catch(() => {}); else v.pause();
+}
+
+function drawCard(place) {
+  const pic = media(place);
+  const screen = place.draw(place, pic);
+  const notes = h('ul.notes');
+  const tools = h('div.tools');
+  if (ad.media.length > 1) {
+    const best = bestFor(place);
+    tools.append(h('select', { id: 'file-' + place.id, 'aria-label': t('fileFor', { place: place.name }), onchange: (e) => {
+      if (e.target.value === '') delete ad.pick[place.id]; else ad.pick[place.id] = ad.media[e.target.value];
+      touch(); const old = cards.get(place.id).card; drawCardInto(place, old); $('#file-' + place.id)?.focus();
+    } }, h('option', { value: '', selected: !ad.pick[place.id] }, t('auto', { name: best?.name })), ad.media.map((m, i) => h('option', { value: i, selected: ad.pick[place.id] === m }, m.name))));
+  }
+  const v = pic.m?.video ? pic.el : null;
+  if (v) {
+    const btn = (onclick) => h('button.btn.small', { type: 'button', onclick });
+    const playBtn = btn(() => { if (v.paused) { delete v.dataset.paused; v.dataset.seen = '1'; } else v.dataset.paused = '1'; run(v); });
+    const soundBtn = btn(() => { const on = v.muted; for (const x of document.querySelectorAll('.screen video')) x.muted = true; v.muted = !on; });
+    const label = (b, what) => { b.textContent = what; b.setAttribute('aria-label', t('of', { what, place: place.name })); };
+    const sync = () => { label(playBtn, v.paused ? t('play') : t('pause')); label(soundBtn, v.muted ? t('sound') : t('mute')); };
+    for (const ev of ['play', 'pause', 'volumechange']) v.addEventListener(ev, sync);
+    if (calm.matches) { v.dataset.paused = '1'; v.addEventListener('loadeddata', () => { v.currentTime = v.duration * 0.45 || 0; }, { once: true }); } // a still from the middle says more than frame 1
+    const bar = screen.querySelector('[data-progress] i');
+    if (bar) v.addEventListener('timeupdate', () => { const w = (v.currentTime / v.duration) * 100 || 0; bar.classList.toggle('back', w < parseFloat(bar.style.width || 0)); bar.style.width = w + '%'; });
+    sync();
+    tools.append(playBtn, soundBtn);
+    seen.observe(v);
+  }
+  const card = h('article.card', { 'aria-label': place.name, 'data-place': place.id }, h('header', h('h3', place.name), h('span', place.ideal)), screen, tools.children.length > 0 && tools, notes);
+  cards.set(place.id, { place, el: screen, pic, notes, card });
+  return card;
+}
+function letGo(root) { for (const v of root.querySelectorAll('video')) { seen.unobserve(v); v.pause(); v.removeAttribute('src'); v.load(); } }
+function drawCardInto(place, old) { letGo(old); old.replaceWith(drawCard(place)); refill(); }
+
+function drawBoard() {
+  const board = $('#board');
+  letGo(board);
+  cards.clear();
+  board.replaceChildren(...PLACES.filter((p) => app === 'all' || p.app === app).map(drawCard));
+  size();
+  refill();
+}
+/** The phones are drawn smaller together, at full size when one app is chosen, and never wider than the page. */
+function size() {
+  const stage = $('#stage');
+  if (!stage) return;
+  const css = getComputedStyle(stage), room = stage.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+  const z = room < 640 ? Math.min(1, room / 375) : app === 'all' ? 0.8 : 1;
+  document.documentElement.style.setProperty('--z', z.toFixed(4));
+  $('#board').classList.toggle('narrow', room < 640);
+}
+
+/* ── The page around them ──────────────────────────────────────────────────────────────────── */
+function touch() { dirty = true; }
+const pressed = (on) => (on ? 'true' : 'false');
+const toggle = (label, on, onclick) => h('button.btn', { type: 'button', 'aria-pressed': pressed(on), onclick }, label);
+
+function drawTop() {
+  const review = set.view === 'review';
+  const tabs = h('div.row.tabs', { role: 'group', 'aria-label': t('variants') }, set.ads.map((a) => toggle(a.name, a === ad, () => open(a))));
+  $('#top').replaceChildren(
+    h('h1', set.title || 'Ad preview'),
+    h('div.row', (set.ads.length > 1 || !review) && tabs, !review && h('button.btn.plain', { type: 'button', onclick: addVariant }, t('addVariant'))),
+    h('div.row.end',
+      !review && h('button.btn', { type: 'button', id: 'panel-toggle', 'aria-expanded': pressed(panel), 'aria-controls': 'panel', onclick: () => { panel = !panel; showPanel(); } }, panel ? t('hide') : t('edit')),
+      h('select', { id: 'language', 'aria-label': t('language'), onchange: (e) => { set.language = e.target.value; touch(); drawAll(); $('#language').focus(); } }, [['en', 'English'], ['de', 'Deutsch']].map(([v, l]) => h('option', { value: v, selected: v === set.language }, l))),
+      !review && h('button.btn', { type: 'button', onclick: () => save('edit') }, t('saveDraft')),
+      !review && h('button.btn.main', { type: 'button', onclick: () => save('review') }, t('saveReview'))));
+}
+function showPanel() {
+  $('#panel').hidden = !panel;
+  $('.work').dataset.panel = panel ? 'open' : 'closed';
+  const b = $('#panel-toggle');
+  if (b) { b.textContent = panel ? t('hide') : t('edit'); b.setAttribute('aria-expanded', pressed(panel)); }
+  size();
+}
+
+function field(key, { area = false, hint, onset } = {}) {
+  const count = h('small', String(Array.from(ad[key]).length));
+  const input = h(area ? 'textarea' : 'input', { id: 'f-' + key, value: ad[key], 'aria-describedby': hint ? 'h-' + key : null, oninput: (e) => {
+    ad[key] = e.target.value; count.textContent = String(Array.from(ad[key]).length); touch(); onset?.(); refill();
+  } });
+  return h('label.field', h('span', t(key), area || key === 'headline' ? count : null), input, hint && h('small', { id: 'h-' + key }, hint));
+}
+
+function drawPanel() {
+  const picker = (id, accept, multiple, onpick) => h('input', { type: 'file', id, accept, multiple, hidden: true, onchange: (e) => { onpick([...e.target.files]); e.target.value = ''; } });
+  const logoIn = picker('logo-in', 'image/*', false, ([f]) => f && setLogo(f));
+  const mediaIn = picker('media-in', 'image/*,video/*', true, addFiles);
+  const list = h('ul.files', ad.media.map((m) => h('li',
+    m.state === 'broken' ? h('span.thumb') : h(m.video ? 'video.thumb' : 'img.thumb', { src: m.url + (m.video && !m.url.startsWith('data:') ? `#t=${(m.sec * 0.45).toFixed(1)}` : ''), ...(m.video ? { muted: true, preload: 'metadata', 'aria-hidden': 'true' } : { alt: '' }) }),
+    h('div', { style: { 'min-width': 0 } }, h('p', { title: m.name }, m.name), h('p', m.state === 'broken' ? t('broken').replace(/:$/, '.') : t('size', m) + (m.video ? ', ' + t('seconds', { n: Math.round(m.sec * 10) / 10 }) : ''))),
+    h('button.btn.small.plain', { type: 'button', 'aria-label': `${t('remove')}: ${m.name}`, onclick: () => removeMedia(m) }, t('remove')))));
+  $('#panel').replaceChildren(
+    h('section.group', h('h2', t('ad')),
+      field('description', { area: true, hint: t('descriptionHint') }), field('headline'),
+      field('link'),
+      h('label.field', h('span', t('button')), h('select', { id: 'f-button', onchange: (e) => { ad.button = e.target.value; touch(); refill(); } },
+        [...new Set([...Object.keys(WORDS.en.buttons), ad.button])].map((b) => h('option', { value: b, selected: b === ad.button }, buttonLabel(b)))))),
+    h('section.group', h('h2', t('files')), ad.media.length > 0 && list, mediaIn,
+      h('button.drop', { type: 'button', onclick: () => mediaIn.click() }, h('b', t('drop')), h('span.hint', t('browse')))),
+    h('section.group', h('h2', t('brandGroup')), h('div.two', field('brand'), field('handle')),
+      h('div.logo', logoIn, h('button.btn', { type: 'button', onclick: () => logoIn.click() }, t('chooseLogo')), ad.logo && h('button.btn.plain', { type: 'button', onclick: () => { ad.logo = null; touch(); drawPanel(); refill(); } }, t('removeLogo')))),
+    h('section.group', h('h2', t('variants')), fieldOf(set, 'title', 'setName', () => { $('#top h1').textContent = set.title || 'Ad preview'; }), fieldOf(ad, 'name', 'variantName', () => drawTop()),
+      set.ads.length > 1 && h('button.btn', { type: 'button', style: { 'margin-top': '14px' }, onclick: () => { const i = set.ads.indexOf(ad); set.ads.splice(i, 1); touch(); open(set.ads[Math.max(0, i - 1)]); } }, t('removeVariant'))));
+}
+const fieldOf = (obj, key, label, after) => h('label.field', h('span', t(label)), h('input', { id: 'f-' + label, value: obj[key], oninput: (e) => { obj[key] = e.target.value; touch(); after(); } }));
+
+function drawBar() {
+  $('#bar').replaceChildren(
+    h('div.row', { role: 'group', 'aria-label': t('apps') }, [['all', t('all')], ...APPS].map(([id, label]) => toggle(label, app === id, () => { app = id; drawBar(); drawBoard(); [...$('#bar').querySelectorAll('button')].find((b) => b.textContent === label)?.focus(); }))),
+    h('div.row.end', h('label.check', h('input', { type: 'checkbox', id: 'zones', checked: zones, onchange: (e) => { zones = e.target.checked; $('#board').dataset.zones = zones ? 'on' : 'off'; } }), t('zones')),
+      h('label.check', t('appTheme'), h('select', { id: 'app-theme', onchange: (e) => { appTheme = e.target.value; $('#board').dataset.appTheme = appTheme; drawBoard(); } }, ['light', 'dark'].map((x) => h('option', { value: x, selected: x === appTheme }, t(x)))))));
+}
+
+function drawAll() {
+  document.documentElement.lang = set.language;
+  document.title = set.title || 'Ad preview';
+  document.body.dataset.drop = t('dropNow');
+  const review = set.view === 'review';
+  if ($('#board')) letGo($('#board'));
+  $('#app').replaceChildren(h('header.top', { id: 'top' }),
+    h('div.work', h('aside.panel', { id: 'panel', 'aria-label': t('edit') }),
+      h('main.stage', { id: 'stage' }, h('h2.sr', t('screens')), h('div.bar', { id: 'bar' }), h('div.board', { id: 'board', 'data-app-theme': appTheme, 'data-zones': zones ? 'on' : 'off' }), h('p.foot', t('note')))));
+  if (review) panel = false;
+  drawTop(); drawPanel(); drawBar(); showPanel(); drawBoard();
+  sized.disconnect(); sized.observe($('#stage'));
+}
+const sized = new ResizeObserver(() => size());
+
+async function open(next) {
+  ad = next;
+  await Promise.all(ad.media.map(probe));
+  if (ad !== next) return;
+  drawTop(); drawPanel(); drawBoard();
+}
+function addVariant() {
+  const copy = { ...ad, name: t('copyOf', { name: ad.name }), media: [...ad.media], pick: { ...ad.pick } };
+  set.ads.splice(set.ads.indexOf(ad) + 1, 0, copy);
+  touch(); open(copy);
+}
+
+/* ── Files in ──────────────────────────────────────────────────────────────────────────────── */
+async function addFiles(files) {
+  const added = [];
+  for (const f of files) {
+    if (!/^(image|video)\//.test(f.type)) { say(t('notMedia', { name: f.name })); continue; }
+    const url = URL.createObjectURL(f);
+    added.push({ src: url, url, blob: f, name: f.name, alt: '', video: f.type.startsWith('video/'), poster: '', w: 0, h: 0, sec: 0, state: 'new' });
+  }
+  if (!added.length) return;
+  const into = ad;
+  // A file with the name of one already there takes its place (and its alt text): drop a new version to replace it.
+  for (const m of added) {
+    const i = into.media.findIndex((x) => x.name === m.name);
+    if (i < 0) { into.media.push(m); continue; }
+    m.alt = into.media[i].alt;
+    for (const id in into.pick) if (into.pick[id] === into.media[i]) into.pick[id] = m;
+    into.media[i] = m;
+  }
+  touch();
+  await Promise.all(added.map(probe));
+  if (ad === into) { drawPanel(); drawBoard(); }
+}
+function removeMedia(m) {
+  ad.media = ad.media.filter((x) => x !== m);
+  for (const id in ad.pick) if (ad.pick[id] === m) delete ad.pick[id];
+  touch(); drawPanel(); drawBoard(); $('.drop').focus();
+}
+function setLogo(f) {
+  if (!f.type.startsWith('image/')) return say(t('notMedia', { name: f.name }));
+  const url = URL.createObjectURL(f);
+  ad.logo = { src: url, url, blob: f, name: f.name };
+  touch(); drawPanel(); refill();
+}
+let depth = 0;
+const carries = (e) => set?.view !== 'review' && [...(e.dataTransfer?.types ?? [])].includes('Files');
+addEventListener('dragenter', (e) => { if (carries(e)) { e.preventDefault(); depth++; document.body.classList.add('over'); } });
+addEventListener('dragover', (e) => { if (carries(e)) e.preventDefault(); });
+addEventListener('dragleave', (e) => { if (carries(e) && --depth <= 0) { depth = 0; document.body.classList.remove('over'); } });
+addEventListener('drop', (e) => { if (!carries(e)) return; e.preventDefault(); depth = 0; document.body.classList.remove('over'); addFiles([...e.dataTransfer.files]); });
+
+/* ── The file out: this page again, with the ad and its pictures inside ────────────────────── */
+const toData = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+/** A file as a data: address. A page opened from disk may not read the files beside it; those stay links. */
+async function pack(file, linked) {
+  if (file.src.startsWith('data:')) return file.src;
+  try {
+    const blob = file.blob ?? await fetch(file.url).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); });
+    file.blob = blob;
+    return await toData(blob);
+  } catch { linked.add(file.name); return file.src; }
+}
+async function save(view) {
+  say(t('working'));
+  const linked = new Set(), ads = [];
+  for (const a of set.ads) {
+    const media = [];
+    for (const m of a.media) media.push({ src: await pack(m, linked), name: m.name, ...(m.alt && { alt: m.alt }), ...(m.poster && { poster: await pack({ src: m.poster, url: m.poster, name: decodeName(m.poster) }, linked) }) });
+    const pick = Object.fromEntries(Object.entries(a.pick).map(([id, m]) => [id, a.media.indexOf(m)]));
+    ads.push({ name: a.name, brand: a.brand, handle: a.handle, logo: a.logo ? await pack(a.logo, linked) : '', color: a.color, description: a.description, headline: a.headline, button: a.button, link: a.link, media, ...(Object.keys(pick).length && { pick }) });
+  }
+  const list = [...linked].join(', ');
+  if (linked.size && view === 'review') return say(t('notSaved', { list }));
+  const copy = source.cloneNode(true);
+  copy.querySelector('#ad-data').textContent = '\n' + JSON.stringify({ title: set.title, language: set.language, view, ads }, null, 2).replace(/</g, '\\u003c') + '\n';
+  copy.querySelector('title').textContent = set.title || 'Ad preview';
+  copy.lang = set.language;
+  const blob = new Blob(['<!DOCTYPE html>\n', copy.outerHTML, '\n'], { type: 'text/html' });
+  const file = `${(set.title || 'ad-preview').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'ad-preview'}${view === 'review' ? '-review' : ''}.html`;
+  const url = URL.createObjectURL(blob);
+  h('a', { href: url, download: file }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  if (view === 'edit') dirty = false;
+  say(t('saved', { file, mb: (blob.size / 1e6).toFixed(1) }) + (linked.size ? ' ' + t('linked', { list }) : ''));
+}
+addEventListener('beforeunload', (e) => { if (dirty && set.view !== 'review') e.preventDefault(); });
+
+/* ── Start ─────────────────────────────────────────────────────────────────────────────────── */
+(async () => {
+  let raw;
+  try { raw = JSON.parse($('#ad-data').textContent); } catch (e) {
+    $('#app').append(h('div.fail', { role: 'alert' }, h('h1', WORDS.en.badData), h('p', e.message)));
+    return;
+  }
+  const ads = Array.isArray(raw.ads) && raw.ads.length ? raw.ads : [{}];
+  set = { title: text(raw.title), language: raw.language === 'de' ? 'de' : 'en', view: raw.view === 'review' ? 'review' : 'edit', ads: ads.map(readAd) };
+  ad = set.ads[0];
+  panel = innerWidth >= 1000;
+  await Promise.all(ad.media.map(probe));
+  drawAll();
+})();
+}
+</script>
+</body>
+</html>
