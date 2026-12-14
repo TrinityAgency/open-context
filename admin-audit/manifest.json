@@ -1,0 +1,36 @@
+{
+  "name": "admin-audit",
+  "version": "1.0.0",
+  "title": "Admin Audit Trail",
+  "description": "Audit module for the admin kit: one page that lists every change made in the admin, newest first and grouped by day, and a panel with the latest changes",
+  "type": "module",
+  "category": "DASHBOARD",
+  "tags": [
+    "admin",
+    "audit",
+    "audit-log",
+    "history",
+    "security",
+    "dashboard"
+  ],
+  "stack": [
+    "react"
+  ],
+  "family": "admin",
+  "vocabVersion": 1,
+  "outputDir": "components/admin/modules/audit",
+  "files": [
+    "README.md",
+    "admin-types.ts",
+    "labels.de.ts",
+    "labels.ts",
+    "module.ts",
+    "sample-source.ts",
+    "sample.ts"
+  ],
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "postMessage": "Run `node components/admin/kit/conduct.mjs add audit` to put it in your list of modules; it needs admin-kit to be drawn first (npx @trinity369/use admin-kit). See components/admin/modules/audit/README.md.",
+  "proof": "7 unit tests (the sample trail, the latest-changes panel); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+}
