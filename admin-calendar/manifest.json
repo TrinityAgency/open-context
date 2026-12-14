@@ -1,0 +1,37 @@
+{
+  "name": "admin-calendar",
+  "version": "1.0.0",
+  "title": "Admin Calendar",
+  "description": "Calendar module for the admin kit: appointments with customers in a week and a day with hours, a column per person, the time blocked around each visit, requests to accept before their deadline, and actions to book, move and cancel; nobody is booked twice",
+  "type": "module",
+  "category": "DASHBOARD",
+  "tags": [
+    "admin",
+    "calendar",
+    "appointments",
+    "booking",
+    "schedule",
+    "dashboard"
+  ],
+  "stack": [
+    "react"
+  ],
+  "family": "admin",
+  "vocabVersion": 1,
+  "outputDir": "components/admin/modules/calendar",
+  "files": [
+    "README.md",
+    "admin-types.ts",
+    "labels.de.ts",
+    "labels.ts",
+    "module.ts",
+    "refusal.ts",
+    "sample-source.ts",
+    "sample.ts"
+  ],
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "postMessage": "Run `node components/admin/kit/conduct.mjs add calendar` to put it in your list of modules; it needs admin-kit to be drawn first (npx @trinity369/use admin-kit). See components/admin/modules/calendar/README.md.",
+  "proof": "39 unit tests (no double booking, deadlines, simultaneous bookings, no address in the trail); its SQL source proven on booking-schema in a real Postgres; week, day and phone in the browser, axe clean"
+}
