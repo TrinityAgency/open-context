@@ -20,13 +20,31 @@ below a phone picks another one. A dropped file with the name of one already the
 | Button | What you get |
 |---|---|
 | Save draft | the page with your ad, still editable |
-| Save for review | a copy without the editor, to send to whoever approves the ad |
+| Save for review | a copy without the editor, to send to whoever approves the ad. It asks them for an answer |
 
 Both are a single HTML file with the pictures and videos inside. Files you dropped are always packed in. Files that the
 JSON only names (`sample/lamp-wide.jpg`) can be packed in when the page is served over http; opened from disk, the
 browser does not let a page read them. A review copy is then not saved, and the page names the files to drop.
 
 Edits live in the page until you save: a reload starts from the file again.
+
+### The answer
+
+The review copy asks, for each variant: can it run, or what should change? With a name filled in, it makes a short text
+to send back, by the copy button or as a mail to `replyTo`. The page sends nothing by itself.
+
+Paste that text into the editor under "Answers". It says who answered what, and whether the ad is still the one they
+saw. The last line of the answer holds a fingerprint (SHA-256) of what makes the ad: every text, the button as drawn,
+every picture, film and preview picture byte for byte, and which app shows which. Change a comma after a yes, and the yes
+no longer counts. The variant's name may change. How the apps are drawn around the ad belongs to this template's version,
+not to the fingerprint.
+
+You may paste a whole mail thread: every answer in it is read. Of one person's answers to the same ad the latest counts,
+in whatever order they come. A saved draft keeps the
+answers; a review copy never carries them.
+
+An answer is a recorded word, not a signature: the page cannot know who typed the name. Where a contract asks for a
+signature, get one.
 
 ## The data
 
@@ -35,6 +53,7 @@ Edits live in the page until you save: a reload starts from the file again.
   "title": "Arc One launch",
   "language": "en",
   "view": "edit",
+  "replyTo": "ads@studio.example",
   "ads": [
     {
       "name": "Evening",
@@ -59,7 +78,8 @@ Edits live in the page until you save: a reload starts from the file again.
 | Field | |
 |---|---|
 | `language` | `en` or `de`: the page, the words of the apps and the buttons. Your ad's text stays as you wrote it. |
-| `view` | `edit`, or `review` to leave the editor out |
+| `view` | `edit`, or `review` to leave the editor out and ask for an answer |
+| `replyTo` | optional: the mail address the answer goes to |
 | `ads` | one entry per variant; with more than one, tabs switch between them |
 | `handle` | the account name, without `@`; the brand when empty |
 | `logo`, `color` | the round picture; without a logo, the brand's first letter on `color` |
@@ -68,7 +88,8 @@ Edits live in the page until you save: a reload starts from the file again.
 | `media` | pictures and videos, in any order. `src` is a path beside the file, an http(s) address or a `data:` address |
 | `pick` | optional: the position in `media` a placement must show. Ids: `instagram-feed`, `instagram-story`, `instagram-reel`, `facebook-feed`, `tiktok`, `linkedin-feed`, `x-feed`, `youtube-short` |
 
-Everything except `ads` may be left out. Broken JSON is reported on the page.
+`claims` (the ids of the proofs an ad leans on, as `ads-doctrine-check` reads them) is kept when you save. Drafts also hold
+`answers`, which the page writes itself. Everything except `ads` may be left out. Broken JSON is reported on the page.
 
 ## What the checks know
 

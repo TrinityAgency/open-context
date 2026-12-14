@@ -15,6 +15,7 @@
   "title": "Arc One launch",
   "language": "en",
   "view": "edit",
+  "replyTo": "",
   "ads": [
     {
       "name": "Evening",
@@ -83,6 +84,7 @@ button, input, select, textarea { font: inherit; color: inherit; border-radius: 
 .btn:hover { border-color: var(--ink) }
 .btn.main { background: var(--brand); border-color: var(--brand); color: var(--on-brand) }
 .btn.main:hover { border-color: var(--ink) }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; color: inherit }
 .btn.small { min-height: 32px; padding: 0 10px; font-size: 13px }
 .btn.plain { border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 3px; padding: 0 4px }
 .btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface) }
@@ -119,6 +121,15 @@ select { min-height: 40px; padding: 0 8px; border: 1px solid var(--line-strong);
 .files .thumb { width: 52px; height: 52px; background: var(--sunk); object-fit: contain; display: block }
 .files p { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .files p + p { color: var(--muted); font-size: 13px }
+.choice { border: 0; margin: 14px 0 0; padding: 0; display: grid; gap: 4px }
+.choice legend { padding: 0; margin-bottom: 4px; font-size: 14px }
+.choice label { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer }
+.choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--brand) }
+.states { list-style: none; margin-top: 14px; font-size: 14px }
+.states li { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere }
+.states small { flex-basis: 100%; color: var(--muted); font-size: 13px; white-space: pre-wrap }
+.field textarea.short { min-height: 96px }
+.gap { margin-top: 14px }
 .logo { display: flex; align-items: center; gap: 12px; margin-top: 14px }
 
 .stage { padding: 20px }
@@ -262,6 +273,10 @@ const WORDS = {
     cropSides: '{n} % of the width is cut off at the sides.', cropEnds: '{n} % of the height is cut off at top and bottom.', bands: 'The file is not 9:16 and fills {n} % of the screen.',
     tooLong: '{app} allows {max} characters. This text has {n}.', nameLong: '{app} shows at most {max} characters of the brand.', plainTags: 'TikTok does not link @ and # in ad captions.',
     videoLong: 'The video runs {n} s. {app} plays up to {max} s.', videoShort: 'The video runs {n} s. {app} asks for at least {min} s.', small: 'The file is {n} px wide. {app} asks for at least {min} px.',
+    answer: 'Your answer', showAnswer: 'Answer', hideAnswer: 'Hide answer', answerFor: 'Is “{name}” ready to run?', yes: 'Yes, it can run', change: 'No, please change it', whatChange: 'What should change', noteOptional: 'Remark (optional)',
+    yourName: 'Your name', makeAnswer: 'Create answer', answerReady: 'Your answer is ready. Send this text back to the sender:', copy: 'Copy', copied: 'Copied.', copyYourself: 'Select the text and copy it.', mail: 'Write mail', sendsNothing: 'This page sends nothing by itself.',
+    needName: 'Please enter your name.', needChoice: 'Please answer at least one ad.', needNote: 'Please say what should change in “{name}”.', open: 'open', approved: 'can run', wantsChange: 'change wanted', answerTitle: '{title}: answer by {by}, {at}',
+    answers: 'Answers', pasteAnswer: 'Paste an answer you got back', badAnswer: 'This text holds no complete answer. Paste all of it, with the last line.', gotAnswer: 'Answer by {by} read.', olderAnswer: 'A later answer by {by} is already here. The later one counts.', same: 'The ad is unchanged since.', changed: 'The ad was changed since. This answer does not count for it.', gone: 'There is no such ad here any more.', unsure: 'Cannot compare: a file of this ad is only linked. Drop it on the page.', incomplete: 'This copy is incomplete: a file is only linked. Ask the sender for one made with “Save for review”.', replyTo: 'Your mail address for answers (optional)',
     note: 'These are drawings of each app, not screenshots. The apps change their layout often, and the covered areas are approximate. Check the final ad in the ad manager before it runs. This page is not connected to any of the platforms.',
     saved: 'Saved as {file} ({mb} MB).', linked: 'These files are only linked, not inside the copy: {list}. Keep them in the same place, or drop them on the page and save again.',
     notSaved: 'Not saved. These files are only linked, so the reader would not see them: {list}. Drop them on the page, then save again.',
@@ -284,6 +299,10 @@ const WORDS = {
     cropSides: '{n} % der Breite werden an den Seiten abgeschnitten.', cropEnds: '{n} % der Höhe werden oben und unten abgeschnitten.', bands: 'Die Datei ist nicht 9:16 und füllt {n} % des Bildschirms.',
     tooLong: '{app} erlaubt {max} Zeichen. Dieser Text hat {n}.', nameLong: '{app} zeigt höchstens {max} Zeichen der Marke.', plainTags: 'TikTok verlinkt @ und # in Anzeigentexten nicht.',
     videoLong: 'Das Video dauert {n} s. {app} spielt bis zu {max} s.', videoShort: 'Das Video dauert {n} s. {app} verlangt mindestens {min} s.', small: 'Die Datei ist {n} px breit. {app} verlangt mindestens {min} px.',
+    answer: 'Ihre Antwort', showAnswer: 'Antworten', hideAnswer: 'Antwort ausblenden', answerFor: 'Kann „{name}“ so laufen?', yes: 'Ja, sie kann laufen', change: 'Nein, bitte ändern', whatChange: 'Was soll geändert werden', noteOptional: 'Anmerkung (optional)',
+    yourName: 'Ihr Name', makeAnswer: 'Antwort erstellen', answerReady: 'Ihre Antwort ist fertig. Senden Sie diesen Text an den Absender zurück:', copy: 'Kopieren', copied: 'Kopiert.', copyYourself: 'Bitte markieren und kopieren Sie den Text.', mail: 'Mail schreiben', sendsNothing: 'Diese Seite verschickt selbst nichts.',
+    needName: 'Bitte geben Sie Ihren Namen ein.', needChoice: 'Bitte beantworten Sie mindestens eine Anzeige.', needNote: 'Bitte schreiben Sie, was an „{name}“ geändert werden soll.', open: 'offen', approved: 'kann laufen', wantsChange: 'Änderung gewünscht', answerTitle: '{title}: Antwort von {by}, {at}',
+    answers: 'Antworten', pasteAnswer: 'Erhaltene Antwort einfügen', badAnswer: 'Dieser Text enthält keine vollständige Antwort. Fügen Sie ihn ganz ein, mit der letzten Zeile.', gotAnswer: 'Antwort von {by} gelesen.', olderAnswer: 'Eine spätere Antwort von {by} ist schon da. Die spätere zählt.', same: 'Die Anzeige ist seitdem unverändert.', changed: 'Die Anzeige wurde seitdem geändert. Diese Antwort gilt für sie nicht.', gone: 'Diese Anzeige gibt es hier nicht mehr.', unsure: 'Vergleich nicht möglich: Eine Datei dieser Anzeige ist nur verlinkt. Legen Sie sie auf der Seite ab.', incomplete: 'Diese Kopie ist unvollständig: Eine Datei ist nur verlinkt. Bitten Sie den Absender um eine, die mit „Zur Ansicht speichern“ erstellt wurde.', replyTo: 'Ihre Mailadresse für Antworten (optional)',
     note: 'Das sind Zeichnungen der Apps, keine Screenshots. Die Apps ändern ihre Darstellung oft, und die verdeckten Bereiche sind Näherungen. Prüfen Sie die fertige Anzeige vor dem Start im Werbeanzeigenmanager. Diese Seite ist mit keiner der Plattformen verbunden.',
     saved: 'Gespeichert als {file} ({mb} MB).', linked: 'Diese Dateien sind nur verlinkt und nicht in der Kopie: {list}. Lassen Sie sie am selben Ort, oder legen Sie sie auf der Seite ab und speichern Sie erneut.',
     notSaved: 'Nicht gespeichert. Diese Dateien sind nur verlinkt, Empfänger würden sie nicht sehen: {list}. Legen Sie sie auf der Seite ab und speichern Sie erneut.',
@@ -381,7 +400,7 @@ function readAd(a, i) {
   for (const [id, n] of Object.entries(a.pick ?? {})) if (media[n]) pick[id] = media[n];
   const logo = safeSrc(text(a.logo));
   return { name: text(a.name) || String.fromCharCode(65 + i), brand: text(a.brand), handle: text(a.handle).replace(/^@/, ''), logo: logo ? { src: logo, url: logo, name: decodeName(logo) } : null,
-    color: text(a.color), description: text(a.description), headline: text(a.headline), button: text(a.button) || 'learn_more', link: text(a.link), media, pick };
+    color: text(a.color), description: text(a.description), headline: text(a.headline), button: text(a.button) || 'learn_more', link: text(a.link), media, pick, sent: { ...pick }, claims: Array.isArray(a.claims) ? a.claims.filter((c) => typeof c === 'string') : null };
 }
 
 let set, ad, app = 'all', appTheme = 'light', zones = false, panel, dirty = false;
@@ -578,7 +597,9 @@ function fold(el, full, lines) {
   return lo;
 }
 
+let later;
 function refill() {
+  if (set.answers.length) { clearTimeout(later); later = setTimeout(drawAnswers, 250); }
   const values = { brand: ad.brand, handle: ad.handle || ad.brand, headline: ad.headline, description: ad.description.replace(/\s+/g, ' '), link: ad.link, domain: domain(ad.link), from: ad.link ? t('from', { link: domain(ad.link) }) : '', button: buttonLabel(ad.button) };
   for (const { place, el, pic, notes } of cards.values()) {
     for (const f of el.querySelectorAll('[data-f]')) f.textContent = values[f.dataset.f];
@@ -634,7 +655,7 @@ function drawCard(place) {
     const best = bestFor(place);
     tools.append(h('select', { id: 'file-' + place.id, 'aria-label': t('fileFor', { place: place.name }), onchange: (e) => {
       if (e.target.value === '') delete ad.pick[place.id]; else ad.pick[place.id] = ad.media[e.target.value];
-      touch(); const old = cards.get(place.id).card; drawCardInto(place, old); $('#file-' + place.id)?.focus();
+      if (set.view !== 'review') touch(); const old = cards.get(place.id).card; drawCardInto(place, old); $('#file-' + place.id)?.focus();
     } }, h('option', { value: '', selected: !ad.pick[place.id] }, t('auto', { name: best?.name })), ad.media.map((m, i) => h('option', { value: i, selected: ad.pick[place.id] === m }, m.name))));
   }
   const v = pic.m?.video ? pic.el : null;
@@ -689,16 +710,17 @@ function drawTop() {
     h('h1', set.title || 'Ad preview'),
     h('div.row', (set.ads.length > 1 || !review) && tabs, !review && h('button.btn.plain', { type: 'button', onclick: addVariant }, t('addVariant'))),
     h('div.row.end',
-      !review && h('button.btn', { type: 'button', id: 'panel-toggle', 'aria-expanded': pressed(panel), 'aria-controls': 'panel', onclick: () => { panel = !panel; showPanel(); } }, panel ? t('hide') : t('edit')),
-      h('select', { id: 'language', 'aria-label': t('language'), onchange: (e) => { set.language = e.target.value; touch(); drawAll(); $('#language').focus(); } }, [['en', 'English'], ['de', 'Deutsch']].map(([v, l]) => h('option', { value: v, selected: v === set.language }, l))),
+      h('button.btn', { type: 'button', id: 'panel-toggle', 'aria-expanded': pressed(panel), 'aria-controls': 'panel', onclick: () => { panel = !panel; showPanel(); } }, panelLabel()),
+      h('select', { id: 'language', 'aria-label': t('language'), onchange: (e) => { set.language = e.target.value; if (!review) touch(); drawAll(); $('#language').focus(); } }, [['en', 'English'], ['de', 'Deutsch']].map(([v, l]) => h('option', { value: v, selected: v === set.language }, l))),
       !review && h('button.btn', { type: 'button', onclick: () => save('edit') }, t('saveDraft')),
       !review && h('button.btn.main', { type: 'button', onclick: () => save('review') }, t('saveReview'))));
 }
+const panelLabel = () => (set.view === 'review' ? (panel ? t('hideAnswer') : t('showAnswer')) : panel ? t('hide') : t('edit'));
 function showPanel() {
   $('#panel').hidden = !panel;
   $('.work').dataset.panel = panel ? 'open' : 'closed';
   const b = $('#panel-toggle');
-  if (b) { b.textContent = panel ? t('hide') : t('edit'); b.setAttribute('aria-expanded', pressed(panel)); }
+  if (b) { b.textContent = panelLabel(); b.setAttribute('aria-expanded', pressed(panel)); }
   size();
 }
 
@@ -711,6 +733,7 @@ function field(key, { area = false, hint, onset } = {}) {
 }
 
 function drawPanel() {
+  if (set.view === 'review') return drawAnswer();
   const picker = (id, accept, multiple, onpick) => h('input', { type: 'file', id, accept, multiple, hidden: true, onchange: (e) => { onpick([...e.target.files]); e.target.value = ''; } });
   const logoIn = picker('logo-in', 'image/*', false, ([f]) => f && setLogo(f));
   const mediaIn = picker('media-in', 'image/*,video/*', true, addFiles);
@@ -729,7 +752,11 @@ function drawPanel() {
     h('section.group', h('h2', t('brandGroup')), h('div.two', field('brand'), field('handle')),
       h('div.logo', logoIn, h('button.btn', { type: 'button', onclick: () => logoIn.click() }, t('chooseLogo')), ad.logo && h('button.btn.plain', { type: 'button', onclick: () => { ad.logo = null; touch(); drawPanel(); refill(); } }, t('removeLogo')))),
     h('section.group', h('h2', t('variants')), fieldOf(set, 'title', 'setName', () => { $('#top h1').textContent = set.title || 'Ad preview'; }), fieldOf(ad, 'name', 'variantName', () => drawTop()),
-      set.ads.length > 1 && h('button.btn', { type: 'button', style: { 'margin-top': '14px' }, onclick: () => { const i = set.ads.indexOf(ad); set.ads.splice(i, 1); touch(); open(set.ads[Math.max(0, i - 1)]); } }, t('removeVariant'))));
+      set.ads.length > 1 && h('button.btn', { type: 'button', style: { 'margin-top': '14px' }, onclick: () => { const i = set.ads.indexOf(ad); set.ads.splice(i, 1); touch(); open(set.ads[Math.max(0, i - 1)]); } }, t('removeVariant'))),
+    h('section.group', h('h2', t('answers')), h('ul.states', { id: 'answers' }),
+      h('label.field', h('span', t('pasteAnswer')), h('textarea.short', { id: 'f-paste', oninput: (e) => { if (takeAnswer(e.target.value)) e.target.value = ''; } })),
+      fieldOf(set, 'replyTo', 'replyTo', () => {})));
+  drawAnswers();
 }
 const fieldOf = (obj, key, label, after) => h('label.field', h('span', t(label)), h('input', { id: 'f-' + label, value: obj[key], oninput: (e) => { obj[key] = e.target.value; touch(); after(); } }));
 
@@ -747,9 +774,8 @@ function drawAll() {
   const review = set.view === 'review';
   if ($('#board')) letGo($('#board'));
   $('#app').replaceChildren(h('header.top', { id: 'top' }),
-    h('div.work', h('aside.panel', { id: 'panel', 'aria-label': t('edit') }),
+    h('div.work', h('aside.panel', { id: 'panel', 'aria-label': review ? t('answer') : t('edit') }),
       h('main.stage', { id: 'stage' }, h('h2.sr', t('screens')), h('div.bar', { id: 'bar' }), h('div.board', { id: 'board', 'data-app-theme': appTheme, 'data-zones': zones ? 'on' : 'off' }), h('p.foot', t('note')))));
-  if (review) panel = false;
   drawTop(); drawPanel(); drawBar(); showPanel(); drawBoard();
   sized.disconnect(); sized.observe($('#stage'));
 }
@@ -765,6 +791,142 @@ function addVariant() {
   const copy = { ...ad, name: t('copyOf', { name: ad.name }), media: [...ad.media], pick: { ...ad.pick } };
   set.ads.splice(set.ads.indexOf(ad) + 1, 0, copy);
   touch(); open(copy);
+}
+
+/* ── The answer: given in the review copy, read in the editor ──────────────────────────────── */
+/** SHA-256 in hex. Written out, because the browser's own is missing on pages served over plain http. */
+function sha256(bytes) {
+  const primes = []; for (let n = 2; primes.length < 64; n++) if (primes.every((p) => n % p)) primes.push(n);
+  const frac = (x) => ((x - Math.floor(x)) * 2 ** 32) | 0;
+  const K = primes.map((p) => frac(Math.cbrt(p))), H = primes.slice(0, 8).map((p) => frac(Math.sqrt(p)));
+  const size = ((bytes.length + 72) >> 6) << 6, tail = new Uint8Array(size - (bytes.length & ~63));
+  tail.set(bytes.subarray(bytes.length & ~63)); tail[bytes.length & 63] = 128;
+  const end = new DataView(tail.buffer); end.setUint32(tail.length - 8, Math.floor(bytes.length / 2 ** 29)); end.setUint32(tail.length - 4, (bytes.length * 8) >>> 0);
+  const w = new Int32Array(64), turn = (x, n) => (x >>> n) | (x << (32 - n));
+  const eat = (view, length) => {
+    for (let at = 0; at < length; at += 64) {
+      for (let i = 0; i < 16; i++) w[i] = view.getInt32(at + i * 4);
+      for (let i = 16; i < 64; i++) { const x = w[i - 15], y = w[i - 2]; w[i] = (w[i - 16] + (turn(x, 7) ^ turn(x, 18) ^ (x >>> 3)) + w[i - 7] + (turn(y, 17) ^ turn(y, 19) ^ (y >>> 10))) | 0; }
+      let [a, b, c, d, e, f, g, k] = H;
+      for (let i = 0; i < 64; i++) {
+        const one = (k + (turn(e, 6) ^ turn(e, 11) ^ turn(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0, two = ((turn(a, 2) ^ turn(a, 13) ^ turn(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        k = g; g = f; f = e; e = (d + one) | 0; d = c; c = b; b = a; a = (one + two) | 0;
+      }
+      [a, b, c, d, e, f, g, k].forEach((x, i) => { H[i] = (H[i] + x) | 0; });
+    }
+  };
+  eat(new DataView(bytes.buffer, bytes.byteOffset), bytes.length & ~63); eat(end, tail.length);
+  return H.map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+const utf8 = (s) => new TextEncoder().encode(s);
+async function fileMark(file) {
+  if (file.mark) return file.mark;
+  if (!file.blob && file.src.startsWith('data:')) unpack(file);
+  file.blob ??= await fetch(file.url).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); });
+  return (file.mark = sha256(new Uint8Array(await file.blob.arrayBuffer())));
+}
+/** One mark for all that makes an ad look as it does: every text, the button as drawn, every picture, film and preview
+    picture byte for byte, and which app shows which. The variant's name is ours, not the ad's, and is left out. */
+async function markOf(a) {
+  const media = [];
+  for (const m of a.media) {
+    if (m.poster) m.still ??= { src: m.poster, url: m.poster };
+    media.push([await fileMark(m), m.alt, m.poster ? await fileMark(m.still) : '']);
+  }
+  // A reader may look at another file in an app, or in another language; the answer is about the ad as it was sent.
+  const label = WORDS[set.view === 'review' ? set.sent : set.language].buttons[a.button] ?? a.button;
+  const pick = Object.entries(set.view === 'review' ? a.sent : a.pick).map(([id, m]) => [id, a.media.indexOf(m)]).sort((x, y) => (x[0] < y[0] ? -1 : 1));
+  return sha256(utf8(JSON.stringify([a.brand, a.handle.replace(/^@/, ''), a.logo ? await fileMark(a.logo) : '', a.color, a.description, a.headline, label, a.link, media, pick])));
+}
+
+/** An instant as the viewer's own day and time. */
+const when = (at) => { const d = new Date(at), two = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`; };
+const stateWord = (yes) => (yes === true ? t('approved') : yes === false ? t('wantsChange') : t('open'));
+let reader = '', answerText = '';
+function drawAnswer() {
+  const mine = (ad.reply ??= { yes: null, note: '' });
+  const states = () => $('#states')?.replaceChildren(...set.ads.map((a) => h('li', h('span', a.name), h('span', stateWord(a.reply?.yes)))));
+  const redo = () => { touch(); answerText = ''; $('#ready').replaceChildren(); states(); };
+  const pickOne = (yes, label) => h('label', h('input', { type: 'radio', name: 'answer', id: yes ? 'answer-yes' : 'answer-change', checked: mine.yes === yes, onchange: () => { mine.yes = yes; redo(); noteLabel(); } }), label);
+  const noteLabel = () => { $('#note-label').textContent = mine.yes === false ? t('whatChange') : t('noteOptional'); };
+  $('#panel').replaceChildren(h('section.group', h('h2', t('answer')),
+    h('fieldset.choice', h('legend', t('answerFor', { name: ad.name })), pickOne(true, t('yes')), pickOne(false, t('change'))),
+    h('label.field', h('span', { id: 'note-label' }), h('textarea.short', { id: 'f-note', value: mine.note, oninput: (e) => { mine.note = e.target.value; redo(); } })),
+    set.ads.length > 1 && h('ul.states', { id: 'states' }),
+    h('label.field', h('span', t('yourName')), h('input', { id: 'f-reader', autocomplete: 'name', value: reader, oninput: (e) => { reader = e.target.value; redo(); } })),
+    h('div.row.gap', h('button.btn.main', { type: 'button', id: 'make-answer', onclick: makeAnswer }, t('makeAnswer'))),
+    h('div', { id: 'ready' }), h('p.hint.gap', t('sendsNothing'))));
+  noteLabel(); states(); showReady();
+}
+async function makeAnswer() {
+  const given = set.ads.filter((a) => typeof a.reply?.yes === 'boolean'), by = reader.trim(), at = new Date().toISOString();
+  if (!given.length) return say(t('needChoice'));
+  const silent = given.find((a) => a.reply.yes === false && !a.reply.note.trim());
+  if (silent) return say(t('needNote', { name: silent.name }));
+  if (!by) { say(t('needName')); return $('#f-reader').focus(); }
+  const answers = [];
+  try {
+    for (const a of given) answers.push({ name: a.name, mark: await markOf(a), yes: a.reply.yes, note: a.reply.note.trim() });
+  } catch { return say(t('incomplete')); }
+  const code = btoa(Array.from(utf8(JSON.stringify({ by, at, answers })), (c) => String.fromCharCode(c)).join(''));
+  answerText = [t('answerTitle', { title: set.title || 'Ad preview', by, at: when(at) }), '', ...answers.map((a) => `${a.name}: ${stateWord(a.yes)}${a.note ? '\n' + a.note.replace(/^/gm, '  ') : ''}`), '', `[ad-answer 1 ${code}]`].join('\n');
+  dirty = false;
+  showReady(); $('#answer-text').focus(); $('#answer-text').select();
+}
+function showReady() {
+  if (!answerText) return;
+  const subject = answerText.split('\n')[0];
+  $('#ready').replaceChildren(h('label.field', h('span', t('answerReady')), h('textarea.short', { id: 'answer-text', readonly: true, value: answerText })),
+    h('div.row.gap', h('button.btn', { type: 'button', id: 'copy-answer', onclick: async () => { try { await navigator.clipboard.writeText(answerText); say(t('copied')); } catch { $('#answer-text').select(); say(t('copyYourself')); } } }, t('copy')),
+      set.replyTo && h('a.btn', { id: 'mail-answer', href: `mailto:${encodeURIComponent(set.replyTo)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(answerText)}` }, t('mail'))));
+}
+
+/** Every answer in a pasted text, the earliest first. Mail may have wrapped an answer's last line or put "> " before it;
+    both are undone. A thread quotes earlier answers, perhaps of other people: all count. A remark that only looks like an
+    answer does not read as a whole and is left out. */
+function readAnswers(raw) {
+  return [...raw.matchAll(/\[ad-answer 1 ([A-Za-z0-9+/=>\s]+)\]/g)].map((m) => {
+    try {
+      return readAnswerData(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(m[1].replace(/[>\s]/g, '')), (c) => c.charCodeAt(0)))));
+    } catch { return null; }
+  }).filter(Boolean).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+}
+function readAnswerData(v) {
+  const fine = (x) => typeof x === 'string';
+  if (!v || !fine(v.by) || !fine(v.at) || Number.isNaN(Date.parse(v.at)) || !Array.isArray(v.answers) || !v.answers.length) return null;
+  if (!v.answers.every((a) => a && fine(a.name) && /^[0-9a-f]{64}$/.test(a.mark) && typeof a.yes === 'boolean' && fine(a.note))) return null;
+  return { by: v.by, at: v.at, answers: v.answers.map(({ name, mark, yes, note }) => ({ name, mark, yes, note })) };
+}
+function takeAnswer(raw) {
+  if (!raw.trim()) return false;
+  const all = readAnswers(raw);
+  if (!all.length) { say(t('badAnswer')); return false; }
+  const overtaken = all.filter(addAnswer);
+  touch(); drawAnswers();
+  say(t(overtaken.length ? 'olderAnswer' : 'gotAnswer', { by: [...new Set((overtaken.length ? overtaken : all).map((a) => a.by))].join(', ') }));
+  return true;
+}
+/** Adds one answer; true when a later word of the same person on the same ad was already there and stands. */
+function addAnswer(got) {
+  // Of one person's words on one ad the latest counts, in whatever order they are pasted.
+  const later = (o, n) => Date.parse(o.at) > Date.parse(n.at), count = got.answers.length;
+  got.answers = got.answers.filter((n) => !set.answers.some((o) => o.by === got.by && later(o, got) && o.answers.some((x) => x.mark === n.mark)));
+  set.answers = set.answers.map((o) => (o.by === got.by ? { ...o, answers: o.answers.filter((x) => !got.answers.some((n) => n.mark === x.mark)) } : o));
+  set.answers = [...set.answers, got].filter((o) => o.answers.length);
+  return got.answers.length < count;
+}
+let answersRun = 0;
+async function drawAnswers() {
+  const run = ++answersRun, marks = new Map();
+  if (set.answers.length) for (const a of set.ads) { try { marks.set(a, await markOf(a)); } catch { marks.set(a, null); } }
+  const list = $('#answers');
+  if (run !== answersRun || !list) return;
+  list.replaceChildren(...set.answers.flatMap((o) => o.answers.map((x) => {
+    const same = set.ads.find((a) => marks.get(a) === x.mark), named = set.ads.find((a) => a.name === x.name);
+    const state = same ? 'same' : !named ? 'gone' : marks.get(named) === null ? 'unsure' : 'changed';
+    return h('li', { 'data-state': state }, h('span', (same ?? x).name), h('b', stateWord(x.yes)), h('small', `${o.by}, ${when(o.at)}. ${t(state)}${x.note ? '\n' + x.note : ''}`));
+  })));
+  list.hidden = !set.answers.length;
 }
 
 /* ── Files in ──────────────────────────────────────────────────────────────────────────────── */
@@ -825,12 +987,12 @@ async function save(view) {
     const media = [];
     for (const m of a.media) media.push({ src: await pack(m, linked), name: m.name, ...(m.alt && { alt: m.alt }), ...(m.poster && { poster: await pack({ src: m.poster, url: m.poster, name: decodeName(m.poster) }, linked) }) });
     const pick = Object.fromEntries(Object.entries(a.pick).map(([id, m]) => [id, a.media.indexOf(m)]));
-    ads.push({ name: a.name, brand: a.brand, handle: a.handle, logo: a.logo ? await pack(a.logo, linked) : '', color: a.color, description: a.description, headline: a.headline, button: a.button, link: a.link, media, ...(Object.keys(pick).length && { pick }) });
+    ads.push({ name: a.name, brand: a.brand, handle: a.handle, logo: a.logo ? await pack(a.logo, linked) : '', color: a.color, description: a.description, headline: a.headline, button: a.button, link: a.link, media, ...(Object.keys(pick).length && { pick }), ...(a.claims && { claims: a.claims }) });
   }
   const list = [...linked].join(', ');
   if (linked.size && view === 'review') return say(t('notSaved', { list }));
   const copy = source.cloneNode(true);
-  copy.querySelector('#ad-data').textContent = '\n' + JSON.stringify({ title: set.title, language: set.language, view, ads }, null, 2).replace(/</g, '\\u003c') + '\n';
+  copy.querySelector('#ad-data').textContent = '\n' + JSON.stringify({ title: set.title, language: set.language, view, replyTo: set.replyTo, ads, ...(view === 'edit' && set.answers.length && { answers: set.answers }) }, null, 2).replace(/</g, '\\u003c') + '\n';
   copy.querySelector('title').textContent = set.title || 'Ad preview';
   copy.lang = set.language;
   const blob = new Blob(['<!DOCTYPE html>\n', copy.outerHTML, '\n'], { type: 'text/html' });
@@ -841,7 +1003,7 @@ async function save(view) {
   if (view === 'edit') dirty = false;
   say(t('saved', { file, mb: (blob.size / 1e6).toFixed(1) }) + (linked.size ? ' ' + t('linked', { list }) : ''));
 }
-addEventListener('beforeunload', (e) => { if (dirty && set.view !== 'review') e.preventDefault(); });
+addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 
 /* ── Start ─────────────────────────────────────────────────────────────────────────────────── */
 (async () => {
@@ -851,7 +1013,8 @@ addEventListener('beforeunload', (e) => { if (dirty && set.view !== 'review') e.
     return;
   }
   const ads = Array.isArray(raw.ads) && raw.ads.length ? raw.ads : [{}];
-  set = { title: text(raw.title), language: raw.language === 'de' ? 'de' : 'en', view: raw.view === 'review' ? 'review' : 'edit', ads: ads.map(readAd) };
+  set = { replyTo: text(raw.replyTo), answers: (Array.isArray(raw.answers) ? raw.answers : []).map(readAnswerData).filter(Boolean), title: text(raw.title), language: raw.language === 'de' ? 'de' : 'en', view: raw.view === 'review' ? 'review' : 'edit', ads: ads.map(readAd) };
+  set.sent = set.language;
   ad = set.ads[0];
   panel = innerWidth >= 1000;
   await Promise.all(ad.media.map(probe));
