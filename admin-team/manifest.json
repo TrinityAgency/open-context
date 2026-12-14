@@ -1,0 +1,36 @@
+{
+  "name": "admin-team",
+  "version": "1.0.0",
+  "title": "Admin Team",
+  "description": "Team module for the admin kit: members with roles and states, actions to invite, change role, deactivate and reactivate (never yourself), and a page that shows roles against permissions",
+  "type": "module",
+  "category": "DASHBOARD",
+  "tags": [
+    "admin",
+    "team",
+    "roles",
+    "permissions",
+    "users",
+    "dashboard"
+  ],
+  "stack": [
+    "react"
+  ],
+  "family": "admin",
+  "vocabVersion": 1,
+  "outputDir": "components/admin/modules/team",
+  "files": [
+    "README.md",
+    "admin-types.ts",
+    "labels.de.ts",
+    "labels.ts",
+    "module.ts",
+    "sample-source.ts",
+    "sample.ts"
+  ],
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "postMessage": "Run `node components/admin/kit/conduct.mjs add team` to put it in your list of modules; it needs admin-kit to be drawn first (npx @trinity369/use admin-kit). See components/admin/modules/team/README.md.",
+  "proof": "15 unit tests (invite, role change, no self-deactivation); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+}
