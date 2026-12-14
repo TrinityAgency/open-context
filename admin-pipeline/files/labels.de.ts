@@ -1,0 +1,73 @@
+import type { PipelineLabels } from './labels';
+
+export const PIPELINE_LABELS_DE: PipelineLabels = {
+  title: 'Pipeline',
+  group: 'Verkauf',
+  text: 'Geschäfte mit Firmen und Büros, vom ersten Kontakt bis gewonnen oder verloren.',
+
+  permRead: 'Pipeline ansehen',
+  permCreate: 'Geschäfte anlegen',
+  permMove: 'Geschäfte zwischen Phasen verschieben',
+
+  one: 'Geschäft',
+  many: 'Geschäfte',
+
+  fieldTitle: 'Geschäft',
+  fieldCompany: 'Firma',
+  fieldCustomerId: 'Kunden-ID',
+  fieldValue: 'Wert',
+  fieldStage: 'Phase',
+  fieldOwner: 'Zuständig',
+  fieldNextStep: 'Nächster Schritt',
+  fieldCloseDate: 'Voraussichtlicher Abschluss',
+  fieldLostReason: 'Warum es verloren ging',
+  fieldHistory: 'Verlauf',
+  columnAt: 'Wann',
+  columnTitle: 'Was geschah',
+  columnText: 'Einzelheiten',
+  columnTone: 'Ton',
+
+  stageLead: 'Interessent',
+  stageQualified: 'Qualifiziert',
+  stageProposal: 'Angebot',
+  stageNegotiation: 'Verhandlung',
+  stageWon: 'Gewonnen',
+  stageLost: 'Verloren',
+
+  boardTitle: 'Pipeline',
+  boardText: 'Ziehen Sie ein Geschäft in die nächste Phase. Jede Spalte addiert den Wert ihrer Geschäfte.',
+  listTitle: 'Alle Geschäfte',
+  listText: 'Alle Geschäfte in einer Liste, der nächste Abschluss zuerst.',
+  calendarTitle: 'Abschlusstermine',
+  calendarText: 'Wann jedes Geschäft voraussichtlich abgeschlossen wird.',
+  recordTitle: 'Geschäft',
+  tabAll: 'Alle',
+  tabOpen: 'Offen',
+  tabWon: 'Gewonnen',
+  tabLost: 'Verloren',
+  emptyTitle: 'Keine Geschäfte',
+  emptyText: 'Geschäfte erscheinen hier, sobald jemand eines anlegt. Gewonnene und verlorene stehen in eigenen Reitern.',
+  sectionDeal: 'Geschäft',
+
+  actionCreate: 'Neues Geschäft',
+  actionMove: 'In Phase verschieben',
+  actionLose: 'Als verloren markieren',
+  inputLostReason: 'Warum ging es verloren?',
+  inputLostReasonHelp: 'Nötig, wenn ein Geschäft auf Verloren gesetzt wird. Es hilft der nächsten Person, die mit dieser Firma spricht.',
+  confirmLoseTitle: 'Dieses Geschäft als verloren markieren?',
+  confirmLoseText: 'Das Geschäft verlässt die offene Pipeline, sein erwarteter Wert zählt nicht mehr. Sie können es später wieder in eine andere Phase verschieben.',
+
+  errorSameStage: 'Das Geschäft ist bereits in dieser Phase.',
+  errorLostReason: 'Nennen Sie den Grund, warum das Geschäft verloren ging.',
+
+  summaryCreated: (title, company) => `Geschäft ${title} mit ${company} angelegt`,
+  summaryMoved: (title, from, to) => `${title} von ${from} nach ${to} verschoben`,
+  summaryLost: (title, reason) => `${title} als verloren markiert: ${reason}`,
+  historyCreated: 'Geschäft angelegt',
+  historyMoved: (to) => `Verschoben nach ${to}`,
+  historyLost: (reason) => `Verloren: ${reason}`,
+
+  widgetOpen: 'Offene Pipeline',
+  widgetStages: 'Geschäfte nach Phase',
+  openCompare: (count) => `${count} offene Geschäfte`,
+};
