@@ -1,0 +1,53 @@
+{
+  "name": "admin-sign-in",
+  "version": "1.0.0",
+  "title": "Admin Sign-in",
+  "description": "The door of an admin dashboard in the admin kit's own look: says which admin this is, why you are here and whom to ask; card or split layout; light or dark as the person chose; works before the scripts load; every state drawn",
+  "type": "component",
+  "category": "AUTH",
+  "tags": [
+    "admin",
+    "sign-in",
+    "login",
+    "auth",
+    "dashboard",
+    "design-tokens",
+    "layouts"
+  ],
+  "stack": [
+    "react",
+    "tailwind"
+  ],
+  "family": "admin",
+  "tokens": 1,
+  "layouts": [
+    {
+      "id": "card",
+      "title": "Card",
+      "description": "The name above the form in one hairline card, centred on the page. The default.",
+      "usage": "<SignIn name=\"Samplework\" signIn={signIn} layout=\"card\" />"
+    },
+    {
+      "id": "split",
+      "title": "Split",
+      "description": "The name and the support line on one side, the form on the other, a hairline between; stacked on a phone.",
+      "usage": "<SignIn name=\"Samplework\" signIn={signIn} layout=\"split\" />"
+    }
+  ],
+  "outputDir": "components/admin/sign-in",
+  "files": [
+    "README.md",
+    "labels.de.ts",
+    "labels.ts",
+    "sign-in-form.tsx",
+    "sign-in-look.ts",
+    "sign-in-state.ts",
+    "sign-in.tsx"
+  ],
+  "peerDependencies": {
+    "react": ">=19",
+    "tailwindcss": ">=4"
+  },
+  "postMessage": "Needs admin-kit (npx @trinity369/use admin-kit): its stylesheet draws this. Put <SignIn name signIn support /> on your sign-in page and keep your own action behind it. See components/admin/sign-in/README.md.",
+  "proof": "Unit tests of every state, its words and focus; both layouts and every state in light, dark and branded at 390 and 1280, axe clean, by keyboard and without scripts"
+}
