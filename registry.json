@@ -1,6 +1,33 @@
 {
   "version": 2,
   "templates": {
+    "ad-preview": {
+      "name": "Ad Preview",
+      "description": "One HTML file that previews a social media ad with its pictures, videos and description in eight placements (Instagram, Facebook, TikTok, LinkedIn, X, YouTube Shorts), shows what each app cuts off, and saves a copy to send for approval",
+      "type": "component",
+      "category": "COMPONENTS",
+      "tags": [
+        "ads",
+        "social-media",
+        "preview",
+        "mockup",
+        "marketing",
+        "video",
+        "instagram",
+        "facebook",
+        "tiktok",
+        "linkedin",
+        "html"
+      ],
+      "stack": [
+        "html",
+        "css",
+        "js"
+      ],
+      "fileCount": 5,
+      "version": "1.0.0",
+      "proof": "opens from disk with no network; Chromium, Firefox, WebKit; 320 to 1920 px; light and dark; axe clean; the saved review copy stands alone; 6 planted defects caught"
+    },
     "agent-codemod": {
       "name": "Codemod Agent",
       "description": "Automated codemod and migration agent",
