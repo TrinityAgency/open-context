@@ -1,0 +1,35 @@
+{
+  "name": "admin-settings",
+  "version": "1.0.0",
+  "title": "Admin Settings",
+  "description": "Settings module for the admin kit: one form in three sections (general, orders, notifications) with checks, kept in one row, and a save that names what changed in the audit trail",
+  "type": "module",
+  "category": "DASHBOARD",
+  "tags": [
+    "admin",
+    "settings",
+    "form",
+    "configuration",
+    "dashboard"
+  ],
+  "stack": [
+    "react"
+  ],
+  "family": "admin",
+  "vocabVersion": 1,
+  "outputDir": "components/admin/modules/settings",
+  "files": [
+    "README.md",
+    "admin-types.ts",
+    "labels.de.ts",
+    "labels.ts",
+    "module.ts",
+    "sample-source.ts",
+    "sample.ts"
+  ],
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "postMessage": "Run `node components/admin/kit/conduct.mjs add settings` to put it in your list of modules; it needs admin-kit to be drawn first (npx @trinity369/use admin-kit). See components/admin/modules/settings/README.md.",
+  "proof": "9 unit tests (saving, checks, nothing-changed); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+}
