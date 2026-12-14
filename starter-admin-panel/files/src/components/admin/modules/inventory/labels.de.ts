@@ -1,0 +1,70 @@
+import type { InventoryLabels } from './labels';
+
+export const INVENTORY_LABELS_DE: InventoryLabels = {
+  title: 'Lager',
+  group: 'Verkauf',
+  text: 'Was im Regal liegt, was knapp wird und was von Lieferanten unterwegs ist.',
+
+  permRead: 'Lager ansehen',
+  permAdjust: 'Bestand korrigieren',
+  permReorder: 'Ware nachbestellen',
+  permPrice: 'Preise ändern',
+
+  one: 'Produkt',
+  many: 'Produkte',
+
+  fieldProduct: 'Produkt',
+  fieldSku: 'Artikelnr.',
+  fieldCategory: 'Kategorie',
+  fieldPrice: 'Preis',
+  fieldStock: 'Auf Lager',
+  fieldFullLevel: 'Volle Menge',
+  fieldReorderPoint: 'Nachbestellen bei',
+  fieldOnOrder: 'Bestellt',
+  fieldStatus: 'Status',
+  fieldTrend: 'Letzte 30 Tage',
+  unitPieces: 'Stk.',
+
+  categoryLamps: 'Leuchten',
+  categoryDesks: 'Tische',
+  categorySeating: 'Sitzmöbel',
+  categoryStorage: 'Aufbewahrung',
+  categoryAccessories: 'Zubehör',
+  statusIn: 'Auf Lager',
+  statusLow: 'Knapp',
+  statusOut: 'Ausverkauft',
+
+  listTitle: 'Lager',
+  listText: 'Eine Zeile je Produkt und Ausführung. Der Balken zeigt den Rest im Vergleich zu einem vollen Regal.',
+  tabAll: 'Alle',
+  tabLow: 'Knapp',
+  tabOut: 'Ausverkauft',
+  emptyTitle: 'Keine Produkte',
+  emptyText: 'Produkte erscheinen hier mit ihrem Bestand, sobald sie in Ihrem Katalog sind. Knappe und ausverkaufte Produkte stehen in eigenen Reitern.',
+  recordTitle: 'Produkt',
+  sectionStock: 'Bestand',
+  sectionDetails: 'Angaben',
+
+  actionAdjust: 'Bestand korrigieren',
+  actionReorder: 'Nachbestellen',
+  actionPrice: 'Preis ändern',
+  inputChange: 'Änderung in Stück',
+  inputChangeHelp: 'Mit Minuszeichen nehmen Sie Ware heraus, zum Beispiel -3 für drei zerbrochene Stücke.',
+  inputReason: 'Grund',
+  confirmReorderTitle: 'Mehr von diesen Produkten bestellen?',
+  confirmReorderText: 'Eine Bestellung über die fehlenden Stücke geht an den Lieferanten. Nach dem Absenden lässt sie sich hier nicht mehr stornieren.',
+
+  errorBelowZero: (stock) => `Der Bestand kann nicht unter null fallen. Höchstens ${stock} Stück lassen sich entnehmen.`,
+  errorNoChange: 'Geben Sie eine Änderung ungleich null ein.',
+  errorSamePrice: 'Das ist bereits der Preis.',
+
+  summaryAdjusted: (product, change, stock) => `Bestand von ${product} um ${change} korrigiert, jetzt ${stock} auf Lager`,
+  summaryReordered: (units, names) => `${units} Stück nachbestellt: ${names}`,
+  summaryPrice: (product, from, to) => `Preis von ${product} von ${from} auf ${to} geändert`,
+
+  widgetLow: 'Knapper Bestand',
+  lowEmpty: 'Nichts wird knapp. Produkte auf oder unter ihrer Nachbestellgrenze erscheinen hier.',
+  lowLeft: (stock) => `${stock} übrig`,
+  toneLow: 'Knapp',
+  toneOut: 'Ausverkauft',
+};

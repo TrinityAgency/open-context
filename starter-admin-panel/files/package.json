@@ -1,38 +1,41 @@
 {
-  "name": "admin-panel",
+  "name": "starter-admin-panel",
   "version": "0.1.0",
   "private": true,
+  "description": "An admin panel put together from modules: orders, customers, stock, a pipeline, analytics, a team, an audit trail and settings, behind a sign-in that stays closed until you set it up.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "db:migrate": "psql $DATABASE_URL < lib/schema.sql",
-    "generate": "npx tsx scripts/generate-entity.ts"
+    "postbuild": "node scripts/assemble-standalone.mjs",
+    "start": "node --env-file-if-exists=.env.local .next/standalone/server.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "hash-password": "node scripts/hash-password.mjs",
+    "admin": "node src/components/admin/kit/conduct.mjs",
+    "design:sync": "node src/design-system/design-tokens/design-sync.mjs --config design-sync.config.json",
+    "design:check": "node src/design-system/design-tokens/design-sync.mjs --config design-sync.config.json --check",
+    "design:diff": "node src/design-system/design-tokens/design-sync.mjs --config design-sync.config.json --diff"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.9.1",
-    "@tanstack/react-table": "^8.20.6",
-    "clsx": "^2.1.1",
-    "jsonwebtoken": "^9.0.2",
-    "lucide-react": "^0.468.0",
-    "next": "14.2.21",
-    "postgres": "^3.4.5",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-hook-form": "^7.54.2",
-    "recharts": "^2.15.0",
-    "tailwind-merge": "^2.6.0",
-    "zod": "^3.24.1"
+    "next": "^16.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/jsonwebtoken": "^9.0.7",
-    "@types/node": "^20.17.12",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.7.3"
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^22",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9",
+    "eslint-config-next": "^16.4.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9",
+    "vitest": "^5.0.4"
   }
 }

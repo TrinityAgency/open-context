@@ -1,0 +1,14 @@
+/* Tailwind with its preflight, then the design tokens, then the admin kit's look. The kit reads the --oc-* tokens
+   (README, "Connect a design system"); without a design it has its own light and dark look. */
+@import 'tailwindcss';
+/* The design tokens as utilities for this project's own code: bg-oc-surface, text-oc-ink, rounded-oc-lg. */
+@import '../design-system/design-tokens/oc-tokens.css';
+/* Written by `pnpm design:sync` from design/export/. Until then these two files define nothing. */
+@import '../design-system/generated/tokens.css';
+@import '../design-system/generated/components.css';
+/* The admin kit: --adm-* tokens derived from the --oc-* ones, and the classes (adm-field, adm-label) its screens use. */
+@import '../components/admin/kit/admin.css';
+
+body {
+  margin: 0;
+}
