@@ -1,6 +1,6 @@
 # Open Context
 
-374 standalone templates for Next.js, React and agent tooling, each installed with one command.
+375 standalone templates for Next.js, React and agent tooling, each installed with one command.
 
 Browse, search and preview them at **[open-context.com](https://open-context.com)**; every command and option is explained at [open-context.com/cli](https://open-context.com/cli).
 
@@ -24,7 +24,7 @@ npx @trinity369/use <template>
 | `--dir <path>` | install into another folder |
 | `--no-overwrite` | keep files that already exist |
 
-## Templates (374)
+## Templates (375)
 
 ### AGENTIC (44)
 
@@ -158,10 +158,11 @@ npx @trinity369/use <template>
 | `blog-share-buttons` | component | Share links for X, LinkedIn, Facebook, Bluesky, WhatsApp and email, plus native share and copy link where the browser has them, in the project's design system; no third-party script |
 | `blog-tag-cloud` | component | Interactive tag cloud with weighted sizing, color scaling, and staggered animations |
 
-### COMPONENTS (34)
+### COMPONENTS (35)
 
 | Template | Type | Description |
 |---|---|---|
+| `ad-preview` | component | One HTML file that previews a social media ad with its pictures, videos and description in eight placements (Instagram, Facebook, TikTok, LinkedIn, X, YouTube Shorts), shows what each app cuts off, and saves a copy to send for approval |
 | `component-accordion` | component | Disclosure list on native details, keyboard complete without JavaScript, in the project's design system |
 | `component-barcode-scanner` | component | Camera-based barcode and QR code scanner using BarcodeDetector API |
 | `component-breadcrumbs` | component | Breadcrumb trail with overflow that emits its BreadcrumbList data, in the project's design system |
