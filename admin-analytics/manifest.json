@@ -1,0 +1,35 @@
+{
+  "name": "admin-analytics",
+  "version": "1.0.0",
+  "title": "Admin Analytics",
+  "description": "Analytics module for the admin kit: one metrics page with 7 days to 12 months and ten panels (stat, area, line, stacked bars, split, rank, funnel, heat, meter) that add up to one set of daily figures",
+  "type": "module",
+  "category": "DASHBOARD",
+  "tags": [
+    "admin",
+    "analytics",
+    "metrics",
+    "charts",
+    "dashboard"
+  ],
+  "stack": [
+    "react"
+  ],
+  "family": "admin",
+  "vocabVersion": 1,
+  "outputDir": "components/admin/modules/analytics",
+  "files": [
+    "README.md",
+    "admin-types.ts",
+    "labels.de.ts",
+    "labels.ts",
+    "module.ts",
+    "sample-source.ts",
+    "sample.ts"
+  ],
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "postMessage": "Run `node components/admin/kit/conduct.mjs add analytics` to put it in your list of modules; it needs admin-kit to be drawn first (npx @trinity369/use admin-kit). See components/admin/modules/analytics/README.md.",
+  "proof": "12 unit tests (the parts add up to the whole in every range); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
+}
