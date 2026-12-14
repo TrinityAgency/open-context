@@ -1,11 +1,29 @@
 {
   "name": "dashboard-seed",
-  "version": "1.0.0",
-  "description": "Autonomous dashboard composer — discovers data model and user roles, selects widgets, installs layout + components, and wires navigation. Delivers a working dashboard shell with the right widgets for your domain.",
+  "version": "2.0.0",
+  "title": "Dashboard Seed",
+  "description": "A skill that teaches a coding agent to put an admin dashboard together from a person's sentence with the admin kit: find the things to manage, their fields, states, actions and roles, install the modules that exist, scaffold the rest, connect a real source, check it and show it",
+  "type": "skill",
+  "category": "AGENTIC",
+  "tags": [
+    "skill",
+    "admin",
+    "dashboard",
+    "agent",
+    "modules",
+    "scaffold"
+  ],
+  "stack": [
+    "react",
+    "next"
+  ],
   "outputDir": ".claude",
   "files": [
     "skills/dashboard-seed/SKILL.md"
   ],
-  "peerDependencies": {},
-  "postMessage": "Dashboard Seed installed at .claude/skills/dashboard-seed/SKILL.md\n\nDescribe your application and what data needs to be visible. The skill composes a complete dashboard from 18 available components:\n\nLayout: shell, sidebar-nav, user-menu\nData: kpi-cards, charts, data-table, heatmap\nWorkflow: kanban, calendar, gantt-chart, resource-scheduler\nComms: notification-center, activity-feed, search-global\nConfig: settings-page, realtime-websocket, map-visualization\n\nNot a list — a wired dashboard. The skill generates navigation config and layout composition."
+  "peerDependencies": {
+    "next": ">=16",
+    "react": ">=19"
+  },
+  "postMessage": "Dashboard Seed is at .claude/skills/dashboard-seed/SKILL.md. Tell your coding agent what you run and what you need to see (\"I run a bike workshop, I need to see repairs, parts and customers\"): it puts the admin together from the admin kit (npx @trinity369/use starter-admin-panel, or admin-kit and the modules), writes what is missing, checks it and shows it."
 }
