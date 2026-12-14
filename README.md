@@ -1,6 +1,6 @@
 # Open Context
 
-375 standalone templates for Next.js, React and agent tooling, each installed with one command.
+386 standalone templates for Next.js, React and agent tooling, each installed with one command.
 
 Browse, search and preview them at **[open-context.com](https://open-context.com)**; every command and option is explained at [open-context.com/cli](https://open-context.com/cli).
 
@@ -24,7 +24,7 @@ npx @trinity369/use <template>
 | `--dir <path>` | install into another folder |
 | `--no-overwrite` | keep files that already exist |
 
-## Templates (375)
+## Templates (386)
 
 ### AGENTIC (44)
 
@@ -41,7 +41,7 @@ npx @trinity369/use <template>
 | `context-engineer` | skill | Inspect, diagnose, and optimize agent context for maximum signal density. Identifies context-bloat, context-rot, and context-overfit across three layers: static context files, context bundles, and knowledge graph. |
 | `context-graph` | starter | Full-stack knowledge graph with hybrid search (vector + graph), RAG document ingestion, React visualization, and CLI + MCP integration. Powered by PostgreSQL + Apache AGE, Qdrant, Redis, and FastAPI. |
 | `context-seed` | skill | Autonomous project seeder — reads a PRD, maps requirements to packages, installs them in dependency order, delegates design system composition to design-system-seed, and delivers a scaffolded project. |
-| `dashboard-seed` | skill | Autonomous dashboard composer — discovers data model and user roles, selects widgets, installs layout + components, and wires navigation. Delivers a working dashboard shell with the right widgets for your domain. |
+| `dashboard-seed` | skill | A skill that teaches a coding agent to put an admin dashboard together from a person's sentence with the admin kit: find the things to manage, their fields, states, actions and roles, install the modules that exist, scaffold the rest, connect a real source, check it and show it |
 | `design-system-seed` | skill | Skill that connects a design system made on claude.ai to every Open Context part: installs design-tokens, maps the design's tokens onto the token contract, runs design-sync with its contrast checks and loads the result |
 | `hotel-agents` | module | A hotel's agents as data: the tool catalogue (read, internal, write, forbidden) with phases and PMS operations, the approval rules, a checker for an owner's own agent, and three phase-1 agents: concierge, review reply, daily report |
 | `hotel-concierge` | module | Routes a guest's question to the smallest packet a model may answer from (FAQ entries, live PMS rows or the booking link) or to a named handover for payment data and gaps, builds provider-neutral model messages, and refuses an answer holding a figure the packet lacks |
@@ -96,10 +96,11 @@ npx @trinity369/use <template>
 | `ivm-grid` | utility | IVM (Isotropic Vector Matrix) triangle tessellation with tri-cube coordinates, D3 symmetry, cover/resize, and hit testing. The mathematical foundation for hexagonal and other grids. |
 | `trinity-signature` | component | Animated triangle signature easter-egg for client sites |
 
-### AUTH (29)
+### AUTH (30)
 
 | Template | Type | Description |
 |---|---|---|
+| `admin-sign-in` | component | The door of an admin dashboard in the admin kit's own look: says which admin this is, why you are here and whom to ask; card or split layout; light or dark as the person chose; works before the scripts load; every state drawn |
 | `auth-2fa-setup` | module | 2FA setup flow — QR scan, recovery codes, and verification |
 | `auth-age-verification` | component | Age verification gate with date picker and localStorage persistence |
 | `auth-api-key-manager` | component | API key management UI — create keys with scoped permissions, copy to clipboard, rotate, and revoke with confirmation |
@@ -215,10 +216,20 @@ npx @trinity369/use <template>
 | `crm-task-manager` | module | CRM task management — create, assign, and track tasks with due dates, priorities, and contact/deal linking |
 | `crm-territory-map` | module | Sales territory map with Mapbox GL, assignment management, and quota tracking |
 
-### DASHBOARD (22)
+### DASHBOARD (32)
 
 | Template | Type | Description |
 |---|---|---|
+| `admin-analytics` | module | Analytics module for the admin kit: one metrics page with 7 days to 12 months and ten panels (stat, area, line, stacked bars, split, rank, funnel, heat, meter) that add up to one set of daily figures |
+| `admin-audit` | module | Audit module for the admin kit: one page that lists every change made in the admin, newest first and grouped by day, and a panel with the latest changes |
+| `admin-calendar` | module | Calendar module for the admin kit: appointments with customers in a week and a day with hours, a column per person, the time blocked around each visit, requests to accept before their deadline, and actions to book, move and cancel; nobody is booked twice |
+| `admin-customers` | module | Customers module for the admin kit: people and firms with lifetime value and tags, a record, and actions to add, edit, archive and restore, with new-customer and top-customer panels |
+| `admin-inventory` | module | Inventory module for the admin kit: stock against a full shelf with a 30-day trend, and actions to adjust stock, reorder and change prices, with a low-stock panel |
+| `admin-kit` | module | An admin dashboard put together from modules: one list gives the navigation, command palette, overview, roles and audit trail; tables, records, boards, calendars, charts and forms on the project's design system |
+| `admin-orders` | module | Orders module for the admin kit: a list with tabs, a record with items, address and history, and actions to create, ship, refund and annotate, with revenue and attention panels on the overview |
+| `admin-pipeline` | module | Pipeline module for the admin kit: deals on a board by stage with value sums, a list, a close-date calendar, and moves that write a history, with an open-value figure and a funnel |
+| `admin-settings` | module | Settings module for the admin kit: one form in three sections (general, orders, notifications) with checks, kept in one row, and a save that names what changed in the audit trail |
+| `admin-team` | module | Team module for the admin kit: members with roles and states, actions to invite, change role, deactivate and reactivate (never yourself), and a page that shows roles against permissions |
 | `dashboard-activity-feed` | component | Timestamped activity timeline with avatars, action types, and entity links |
 | `dashboard-calendar` | component | Interactive calendar with month/week/day views, event display, navigation, today indicator, and click callbacks. shadcn/ui + Tailwind. |
 | `dashboard-charts` | component | Area, bar, line, and donut chart components wrapped in shadcn Cards. Powered by recharts. |
@@ -426,7 +437,7 @@ npx @trinity369/use <template>
 | Template | Type | Description |
 |---|---|---|
 | `site-starter` | starter | Lean company website skeleton: Next 16, React 19, Tailwind 4 without preflight, strict TypeScript, the design tokens every Open Context part reads (a claude.ai design system connects through design-sync), English with a German switch, guard tests and AGENTS.md |
-| `starter-admin-panel` | starter | Admin panel starter with RBAC, audit log, Cmd+K search, CRUD data tables, forms, auth, and PostgreSQL. Next.js 14, shadcn/ui, TanStack Table, Recharts. |
+| `starter-admin-panel` | starter | An admin panel put together from modules (orders, customers, calendar, stock, pipeline, analytics, team, audit trail, settings) on the admin kit, behind a sign-in that stays closed until you set it up: scrypt passwords, a signed session cookie, roles, a throttle; on the design tokens a claude.ai design system sets |
 | `starter-blog` | starter | Blog with MDX posts, authors, categories, RSS and Atom feeds, newsletter signup, cookie consent, SEO, legal and error pages, assembled from the website kit, all on the design tokens a claude.ai design system sets |
 | `starter-booking-system` | starter | Appointment booking system with calendar view and availability management |
 | `starter-course-platform` | starter | Online course platform with lessons and progress |
