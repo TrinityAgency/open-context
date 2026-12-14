@@ -1,0 +1,43 @@
+import type { ConductorLabels } from './labels';
+
+export const CONDUCTOR_LABELS_DE: ConductorLabels = {
+  overview: 'Übersicht',
+  goTo: 'Gehe zu',
+  noRole: 'Keine Rolle',
+
+  missingTitle: 'Seite nicht gefunden',
+  missingText: 'Unter dieser Adresse gibt es nichts.',
+  pageFailed: 'Diese Seite konnte nicht geladen werden. Bitte versuchen Sie es gleich noch einmal.',
+  panelFailed: 'Das konnte nicht geladen werden.',
+
+  notAvailable: 'Das steht hier nicht zur Verfügung.',
+  notAllowed: 'Ihre Rolle erlaubt das nicht.',
+  signedOut: 'Sie sind abgemeldet. Bitte melden Sie sich wieder an und wiederholen Sie den Schritt.',
+  pickOne: 'Das geht nur mit einem Eintrag auf einmal.',
+  pickRecords: 'Bitte wählen Sie zuerst mindestens einen Eintrag aus.',
+  gone: 'Einen der gewählten Einträge gibt es nicht mehr. Bitte laden Sie die Seite neu.',
+  changed: 'Das hat sich inzwischen geändert. Bitte laden Sie die Seite neu und sehen Sie nach, bevor Sie es wiederholen.',
+  checkFields: 'Bitte prüfen Sie die markierten Felder.',
+  nothingChanged: 'Es wurde nichts geändert, also gibt es nichts zu speichern.',
+  actionFailed: 'Das hat nicht geklappt. Die Einträge sind unverändert. Bitte versuchen Sie es gleich noch einmal.',
+  stopped: 'Auf halbem Weg abgebrochen. Seitdem steht hier etwas anderes: {names}.',
+  stoppedUnknown: 'Auf halbem Weg abgebrochen. Ein Teil davon kann schon geschehen sein.',
+  lookAgain: 'Bitte laden Sie die Seite neu und sehen Sie nach, bevor Sie es wiederholen.',
+  outcomeUnknown: 'Das wurde unterbrochen, ein Teil davon kann schon geschehen sein. Bitte laden Sie die Seite neu und sehen Sie nach, bevor Sie es wiederholen.',
+  notRecorded: '(Das Protokoll konnte nicht geschrieben werden.)',
+
+  required: 'Bitte füllen Sie dieses Feld aus.',
+  tooLong: 'Höchstens {max} Zeichen.',
+  tooSmall: 'Mindestens {min}.',
+  tooLarge: 'Höchstens {max}.',
+  wrongText: 'Bitte geben Sie einen Text ein.',
+  wrongNumber: 'Bitte geben Sie eine Zahl ein.',
+  wrongMoney: 'Bitte geben Sie einen Betrag ohne Bruchteile eines Cents ein.',
+  wrongDate: 'Bitte geben Sie ein Datum ein.',
+  wrongDateTime: 'Bitte geben Sie Datum und Uhrzeit ein.',
+  wrongEmail: 'Bitte geben Sie eine E-Mail-Adresse ein, zum Beispiel name@example.com.',
+  wrongPhone: 'Bitte geben Sie eine Telefonnummer ein.',
+  wrongUrl: 'Bitte geben Sie eine Webadresse ein, die mit https:// beginnt.',
+  wrongOption: 'Bitte wählen Sie eine der Möglichkeiten.',
+  wrongSwitch: 'Bitte wählen Sie Ja oder Nein.',
+};

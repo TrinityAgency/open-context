@@ -1,0 +1,164 @@
+/*
+ * The admin kit's look. Import it after Tailwind, once, in your global stylesheet:
+ *
+ *   @import 'tailwindcss';
+ *   @import '../components/admin/kit/admin.css';
+ *
+ * It reads the Open Context design tokens (--oc-*). Connect a design system (npx @trinity369/use design-tokens) and the
+ * admin wears it; without one it has its own light and dark look. Change a --adm-* line here to change it everywhere.
+ */
+@source './**/*.{ts,tsx}';
+
+@theme inline {
+  --color-adm-surface: var(--adm-surface);
+  --color-adm-alt: var(--adm-alt);
+  --color-adm-sunk: var(--adm-sunk);
+  --color-adm-raised: var(--adm-raised);
+  --color-adm-line: var(--adm-line);
+  --color-adm-line-strong: var(--adm-line-strong);
+  --color-adm-ink: var(--adm-ink);
+  --color-adm-body: var(--adm-body);
+  --color-adm-muted: var(--adm-muted);
+  --color-adm-brand: var(--adm-brand);
+  --color-adm-brand-hover: var(--adm-brand-hover);
+  --color-adm-on-brand: var(--adm-on-brand);
+  --color-adm-brand-ink: var(--adm-brand-ink);
+  --color-adm-brand-tint: var(--adm-brand-tint);
+  --color-adm-good: var(--adm-good);
+  --color-adm-good-tint: var(--adm-good-tint);
+  --color-adm-warn: var(--adm-warn);
+  --color-adm-warn-tint: var(--adm-warn-tint);
+  --color-adm-bad: var(--adm-bad);
+  --color-adm-bad-tint: var(--adm-bad-tint);
+  --color-adm-bad-fill: var(--adm-bad-fill);
+  --color-adm-info: var(--adm-info);
+  --color-adm-info-tint: var(--adm-info-tint);
+  --color-adm-scrim: var(--adm-scrim);
+  --radius-adm: var(--adm-radius);
+  --font-adm: var(--adm-font);
+  --font-adm-heading: var(--adm-font-heading);
+  --shadow-adm: var(--adm-shadow);
+}
+
+@layer base {
+  .adm {
+    --adm-surface: var(--oc-surface, #fff);
+    --adm-alt: var(--oc-surface-alt, oklch(98.4% 0.002 250));
+    --adm-sunk: var(--oc-surface-sunk, oklch(96.2% 0.003 250));
+    --adm-raised: var(--oc-surface, #fff);
+    --adm-line: var(--oc-line, oklch(91.4% 0.004 250));
+    --adm-line-strong: var(--oc-line-strong, oklch(82% 0.006 250));
+    --adm-ink: var(--oc-ink, oklch(21% 0.012 255));
+    --adm-body: var(--oc-ink-body, oklch(35% 0.012 255));
+    --adm-muted: var(--oc-ink-muted, oklch(47% 0.012 255));
+    --adm-brand: var(--oc-brand, oklch(47% 0.19 262));
+    --adm-brand-hover: var(--oc-brand-hover, oklch(40% 0.18 262));
+    --adm-on-brand: var(--oc-on-brand, #fff);
+    --adm-brand-ink: var(--oc-brand-ink, oklch(45% 0.19 262));
+    --adm-focus: var(--oc-focus, oklch(52% 0.2 262));
+    --adm-radius: min(var(--oc-radius, 0.25rem), 0.625rem);
+    --adm-font: var(--oc-font-body, ui-sans-serif, system-ui, sans-serif);
+    --adm-font-heading: var(--oc-font-heading, var(--adm-font));
+    --adm-shade: 0.14;
+    color-scheme: light;
+  }
+  .adm[data-theme='dark'] {
+    --adm-surface: var(--oc-surface, oklch(17.5% 0.008 258));
+    --adm-alt: var(--oc-surface-alt, oklch(20% 0.009 258));
+    --adm-sunk: var(--oc-surface-sunk, oklch(23.5% 0.01 258));
+    --adm-raised: var(--oc-surface-alt, oklch(21% 0.01 258));
+    --adm-line: var(--oc-line, oklch(28% 0.011 258));
+    --adm-line-strong: var(--oc-line-strong, oklch(39% 0.014 258));
+    --adm-ink: var(--oc-ink, oklch(95.5% 0.004 250));
+    --adm-body: var(--oc-ink-body, oklch(85% 0.006 250));
+    --adm-muted: var(--oc-ink-muted, oklch(71% 0.011 252));
+    --adm-brand: var(--oc-brand, oklch(74% 0.14 255));
+    --adm-brand-hover: var(--oc-brand-hover, oklch(81% 0.11 255));
+    --adm-on-brand: var(--oc-on-brand, oklch(17% 0.03 260));
+    --adm-brand-ink: var(--oc-brand-ink, oklch(79% 0.12 255));
+    --adm-focus: var(--oc-focus, oklch(79% 0.13 255));
+    --adm-shade: 0.5;
+    color-scheme: dark;
+  }
+  /* Derived from the surface and the ink above, so they follow a connected design system in light and in dark. */
+  .adm {
+    --adm-good: color-mix(in oklab, oklch(60% 0.15 152) 62%, var(--adm-ink));
+    --adm-warn: color-mix(in oklab, oklch(66% 0.15 68) 60%, var(--adm-ink));
+    --adm-bad: color-mix(in oklab, oklch(58% 0.21 27) 72%, var(--adm-ink));
+    --adm-info: color-mix(in oklab, oklch(60% 0.13 245) 64%, var(--adm-ink));
+    --adm-good-tint: color-mix(in oklab, oklch(65% 0.15 152) 11%, var(--adm-surface));
+    --adm-warn-tint: color-mix(in oklab, oklch(75% 0.15 75) 14%, var(--adm-surface));
+    --adm-bad-tint: color-mix(in oklab, oklch(62% 0.21 27) 10%, var(--adm-surface));
+    --adm-info-tint: color-mix(in oklab, oklch(65% 0.13 245) 11%, var(--adm-surface));
+    --adm-bad-fill: oklch(50% 0.19 27);
+    --adm-brand-tint: color-mix(in oklab, var(--adm-brand) 9%, var(--adm-surface));
+    --adm-scrim: color-mix(in oklab, oklch(15% 0.01 255) 45%, transparent);
+    --adm-shadow: 0 0 0 1px var(--adm-line), 0 12px 32px -8px rgb(0 0 0 / var(--adm-shade)), 0 2px 6px -2px rgb(0 0 0 / var(--adm-shade));
+    /* Chart series after the first (which is the brand): steps between ink and surface, so any brand can lead. */
+    --adm-series-1: var(--adm-brand);
+    --adm-series-2: color-mix(in oklab, var(--adm-ink) 62%, var(--adm-surface));
+    --adm-series-3: color-mix(in oklab, var(--adm-brand) 48%, var(--adm-surface));
+    --adm-series-4: color-mix(in oklab, var(--adm-ink) 34%, var(--adm-surface));
+    --adm-series-5: color-mix(in oklab, var(--adm-brand) 24%, var(--adm-surface));
+
+    background: var(--adm-surface);
+    color: var(--adm-body);
+    font-family: var(--adm-font);
+    font-size: 13px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* What Tailwind's preflight does, only inside .adm, so the kit looks the same in a project without it. */
+  .adm,
+  .adm :where(*, ::before, ::after) { box-sizing: border-box; border: 0 solid var(--adm-line); }
+  .adm :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, pre) { margin: 0; padding: 0; }
+  .adm :where(h1, h2, h3, h4) { font-size: inherit; font-weight: inherit; }
+  .adm :where(ul, ol) { list-style: none; }
+  .adm :where(a) { color: inherit; text-decoration: none; }
+  .adm :where(button, input, select, textarea) { margin: 0; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; border-radius: 0; }
+  .adm :where(button, [role='button'], select, summary) { cursor: pointer; }
+  .adm :where(button:disabled, [aria-disabled='true']) { cursor: not-allowed; }
+  .adm :where(table) { border-collapse: collapse; border-spacing: 0; text-indent: 0; }
+  .adm :where(th) { font-weight: inherit; text-align: inherit; }
+  .adm :where(svg) { display: block; flex-shrink: 0; }
+  .adm :where(dialog) { padding: 0; margin: 0; color: inherit; background: none; max-width: none; max-height: none; }
+  .adm :where(:focus-visible) { outline: 2px solid var(--adm-focus); outline-offset: 2px; }
+  .adm :where([hidden]) { display: none !important; }
+}
+
+@layer components {
+  /* The sheet: panels edge to edge, the 1 px gaps between them are its lines. Put it on a 12-column grid. */
+  .adm-sheet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1px; background: var(--adm-line); border-block: 1px solid var(--adm-line); }
+  .adm-sheet > * { background: var(--adm-surface); min-width: 0; }
+
+  /* Small capitals for column heads and group heads. */
+  .adm-label { font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--adm-muted); }
+
+  .adm-field {
+    display: block; width: 100%; height: 32px; padding-inline: 10px; font-size: 14px; color: var(--adm-ink);
+    background: var(--adm-surface); border: 1px solid color-mix(in oklab, var(--adm-ink) 46%, var(--adm-surface)); border-radius: var(--adm-radius);
+  }
+  .adm-field::placeholder { color: var(--adm-muted); opacity: 1; }
+  .adm-field:hover { border-color: var(--adm-muted); }
+  .adm-field:focus-visible { outline: 2px solid var(--adm-focus); outline-offset: -1px; }
+  .adm-field[aria-invalid='true'] { border-color: var(--adm-bad); }
+  textarea.adm-field { height: auto; min-height: 88px; padding-block: 8px; line-height: 1.5; resize: vertical; }
+
+  .adm-scroll { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--adm-line-strong) transparent; }
+
+  .adm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+  /* A layer that comes in: the palette, a drawer, a menu, a toast. --adm-from is where it starts. */
+  .adm-in { animation: adm-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes adm-in { from { opacity: 0; transform: var(--adm-from, translateY(6px)); } }
+
+  @media (pointer: coarse) {
+    .adm-field { height: 40px; font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .adm-in { animation: none; }
+    .adm *, .adm *::before, .adm *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
