@@ -367,7 +367,7 @@ export function calendar(options: CalendarOptions): AdminModule {
     actions: [...(offered(people) && offered(services) ? [make] : []), accept, decline, move, relocate, done, noShow, cancel],
     widgets: [
       {
-        id: 'today', title: L.widgetToday, size: 'l', weight: 12, href: '',
+        id: 'today', title: L.widgetToday, size: 'l', weight: 16, href: '',
         async load(ctx): Promise<PanelData> {
           const today = dayOf(ctx, ctx.now);
           // A day more on both sides: the source cuts days in UTC, this admin has a clock of its own.
@@ -388,7 +388,7 @@ export function calendar(options: CalendarOptions): AdminModule {
         },
       },
       {
-        id: 'requests', title: L.widgetRequests, size: 'l', weight: 11, href: '/all?tab=requests',
+        id: 'requests', title: L.widgetRequests, size: 'l', weight: 15, href: '/all?tab=requests',
         async load(ctx): Promise<PanelData> {
           return {
             kind: 'records', empty: L.widgetRequestsEmpty,

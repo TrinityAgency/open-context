@@ -1,6 +1,6 @@
 {
   "name": "starter-admin-panel",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "title": "Admin Panel Starter",
   "description": "An admin panel put together from modules (orders, customers, calendar, stock, pipeline, analytics, team, audit trail, settings) on the admin kit, behind a sign-in that stays closed until you set it up: scrypt passwords, a signed session cookie, roles, a throttle; on the design tokens a claude.ai design system sets",
   "type": "starter",
@@ -50,7 +50,7 @@
     },
     {
       "slug": "admin-calendar",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "into": "src/components/admin/modules/calendar"
     },
     {
