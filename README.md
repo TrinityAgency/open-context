@@ -1,6 +1,6 @@
 # Open Context
 
-386 standalone templates for Next.js, React and agent tooling, each installed with one command.
+387 standalone templates for Next.js, React and agent tooling, each installed with one command.
 
 Browse, search and preview them at **[open-context.com](https://open-context.com)**; every command and option is explained at [open-context.com/cli](https://open-context.com/cli).
 
@@ -24,7 +24,7 @@ npx @trinity369/use <template>
 | `--dir <path>` | install into another folder |
 | `--no-overwrite` | keep files that already exist |
 
-## Templates (386)
+## Templates (387)
 
 ### AGENTIC (44)
 
@@ -96,10 +96,11 @@ npx @trinity369/use <template>
 | `ivm-grid` | utility | IVM (Isotropic Vector Matrix) triangle tessellation with tri-cube coordinates, D3 symmetry, cover/resize, and hit testing. The mathematical foundation for hexagonal and other grids. |
 | `trinity-signature` | component | Animated triangle signature easter-egg for client sites |
 
-### AUTH (30)
+### AUTH (31)
 
 | Template | Type | Description |
 |---|---|---|
+| `admin-auth` | utility | The sign-in logic of an admin, with its tests: scrypt password hashes, a signed session cookie tied to the hash and the role, attempt limits that hold under parallel guesses, a safe return path, and an admin that stays closed until it is set up |
 | `admin-sign-in` | component | The door of an admin dashboard in the admin kit's own look: says which admin this is, why you are here and whom to ask; card or split layout; light or dark as the person chose; works before the scripts load; every state drawn |
 | `auth-2fa-setup` | module | 2FA setup flow — QR scan, recovery codes, and verification |
 | `auth-age-verification` | component | Age verification gate with date picker and localStorage persistence |
