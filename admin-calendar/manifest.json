@@ -1,6 +1,6 @@
 {
   "name": "admin-calendar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Admin Calendar",
   "description": "Calendar module for the admin kit: appointments with customers in a week and a day with hours, a column per person, the time blocked around each visit, requests to accept before their deadline, and actions to book, move and cancel; nobody is booked twice",
   "type": "module",
