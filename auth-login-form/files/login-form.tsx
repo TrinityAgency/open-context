@@ -1,309 +1,218 @@
-"use client";
+import type { ComponentProps, ReactNode } from 'react';
+import { LOGIN_LABELS, type LoginLabels } from './labels';
+import { LoginFields } from './login-fields';
+import { providerText, type LoginAction, type LoginProvider, type LoginState } from './login';
+import type { ImageComponent, ImageRef, LinkComponent, LinkItem, Testimonial } from './site-types';
 
-import * as React from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-
-import {
-  loginSchema,
-  type LoginFormData,
-  type LoginFormProps,
-  type OAuthProvider,
-} from "./login-form.types";
-
-// ---------------------------------------------------------------------------
-// OAuth provider SVG icons (inlined to avoid external icon-library dependency)
-// ---------------------------------------------------------------------------
-
-function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" {...props}>
-      <path
-        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
-        fill="#4285F4"
-      />
-      <path
-        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-        fill="#34A853"
-      />
-      <path
-        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-        fill="#FBBC05"
-      />
-      <path
-        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-        fill="#EA4335"
-      />
-    </svg>
-  );
+function PlainLink(props: ComponentProps<LinkComponent>) {
+  return <a {...props} />;
 }
 
-function GitHubIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
-    </svg>
-  );
+function PlainImage({ src, alt, width, height, className }: ComponentProps<ImageComponent>) {
+  return <img src={src} alt={alt} width={width} height={height} className={className} />;
 }
 
-function AppleIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
-    </svg>
-  );
+/** The layouts, in the manifest's order: the first is the default. */
+export type LoginLayout = 'card' | 'split' | 'minimal';
+
+/** What stands beside the form in `split`: a picture, a quote, or the quote under the picture. Without either `split` draws `card`. */
+export type LoginAside = { image?: ImageRef; quote?: Omit<Testimonial, 'image'> };
+
+export type LoginFormProps = {
+  /** Your server action: a `'use server'` function that answers a `LoginState` (see the README). */
+  action: LoginAction;
+  /** What the page starts with; default `{ status: 'idle' }`. Pass `{ status: 'ended' }` when a session ran out. */
+  state?: LoginState;
+  /**
+   * `card` (default): the title and the form in one framed card. `split`: the form beside `aside` from md (the form
+   * first on a phone); without `aside` it draws `card`. `minimal`: the form alone, no heading, no frame.
+   */
+  layout?: LoginLayout;
+  aside?: LoginAside;
+  /** Other ways to sign in, below the form: a link or a form of their own each. */
+  providers?: LoginProvider[];
+  /** "Forgot your password?", beside the password's label. Absent: no link. */
+  forgot?: LinkItem;
+  /** "Email me a link", among the other ways to sign in. Absent: no button. */
+  emailLink?: LinkItem;
+  /** "No account yet? Sign up", the last line. Absent: no line. */
+  signUp?: LinkItem;
+  /** Where to go after signing in, as the page was asked for (check it with `returnPath` in the action). */
+  returnTo?: string;
+  /** `1` (default) draws the title as an `h1`; `2` for a page that has one already. */
+  headingLevel?: 1 | 2;
+  id?: string;
+  labels?: Partial<LoginLabels>;
+  /** Renders the links; pass next/link's Link in a Next app. Default: a plain `a`. */
+  LinkComponent?: LinkComponent;
+  /** Renders the aside's picture; pass a next/image wrapper in a Next app. Default: a plain `img`. */
+  ImageComponent?: ImageComponent;
+  className?: string;
+};
+
+// The colours, radius and fonts are the token contract's (design-tokens), each with its default, so the form without a
+// design system draws neutral. The frames break a word wider than themselves.
+const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--oc-focus,oklch(20.5%_0_none))]';
+const INK = 'text-[var(--oc-ink,oklch(20.5%_0_none))]';
+const BODY_FONT = 'font-[family-name:var(--oc-font-body)]';
+const HEADING_FONT = 'font-[family-name:var(--oc-font-heading)]';
+const FRAME = `box-border min-w-0 wrap-break-word ${INK} ${BODY_FONT}`;
+const ROOT: Record<LoginLayout, string> = {
+  card: `mx-auto w-full max-w-[26rem] rounded-[calc(var(--oc-radius,0.25rem)*2)] border border-solid border-[var(--oc-line,oklch(92.2%_0_none))] bg-[var(--oc-surface,#fff)] p-6 sm:p-8 ${FRAME}`,
+  split: `mx-auto grid w-full max-w-5xl grid-cols-1 overflow-hidden rounded-[calc(var(--oc-radius,0.25rem)*2)] border border-solid border-[var(--oc-line,oklch(92.2%_0_none))] bg-[var(--oc-surface,#fff)] md:grid-cols-2 ${FRAME}`,
+  minimal: `mx-auto w-full max-w-[24rem] ${FRAME}`,
+};
+const FORM_PANE = 'box-border flex min-w-0 items-center justify-center p-6 sm:p-10 md:p-12';
+const FORM_PANE_INNER = 'w-full min-w-0 max-w-[24rem]';
+const ASIDE_PANE = 'relative box-border flex min-w-0 flex-col bg-[var(--oc-surface-sunk,oklch(97%_0_none))]';
+const ASIDE_PICTURE = 'relative min-h-56 min-w-0 flex-1 overflow-hidden md:min-h-96';
+const ASIDE_IMAGE = 'absolute inset-0 block h-full w-full object-cover';
+const ASIDE_QUOTE = 'm-0 box-border flex min-w-0 flex-1 flex-col justify-center gap-4 p-6 sm:p-10 md:p-12';
+const QUOTE_TEXT = `m-0 text-xl font-medium leading-snug tracking-tight sm:text-2xl ${HEADING_FONT} ${INK}`;
+const QUOTE_NAME = `m-0 block text-sm font-medium ${INK}`;
+const QUOTE_ROLE = 'm-0 block text-sm text-[var(--oc-ink-muted,oklch(43.9%_0_none))]';
+// Outlined, and the same for every other way in: the one filled button is the password's.
+const OUTLINE = `m-0 box-border inline-flex min-h-11 w-full max-w-full appearance-none items-center justify-center gap-2.5 rounded-[calc(var(--oc-radius,0.25rem)*1.5)] border border-solid border-[var(--oc-line-strong,oklch(87%_0_none))] bg-[var(--oc-surface,#fff)] px-4 py-2 text-center ${BODY_FONT} text-base font-medium no-underline wrap-break-word ${INK} hover:bg-[var(--oc-surface-sunk,oklch(97%_0_none))] ${FOCUS}`;
+const TEXT_LINK = `${INK} underline underline-offset-2 ${FOCUS}`;
+const FORGOT = `m-0 min-w-0 max-w-full wrap-break-word text-sm font-medium ${INK} underline underline-offset-2 ${FOCUS}`;
+const LIST = 'm-0 grid min-w-0 list-none grid-cols-1 gap-3 p-0';
+
+/** The layout that is drawn: `split` needs something beside the form, else it is the card. */
+function drawnLayout(layout: LoginLayout | undefined, aside: LoginAside | undefined): LoginLayout {
+  if (layout === 'minimal') return 'minimal';
+  if (layout === 'split' && aside && (aside.image || aside.quote)) return 'split';
+  return 'card';
 }
 
-// ---------------------------------------------------------------------------
-// Provider metadata for rendering the OAuth row
-// ---------------------------------------------------------------------------
+/**
+ * A sign-in screen: the title, the answer to the last attempt, email and password on your server action, then the other
+ * ways in. Server component; the fields are the client island `LoginFields`. The root carries `data-layout` with the
+ * layout it drew.
+ */
+export function LoginForm({
+  action,
+  state = { status: 'idle' },
+  layout,
+  aside,
+  providers = [],
+  forgot,
+  emailLink,
+  signUp,
+  returnTo,
+  headingLevel = 1,
+  id,
+  labels,
+  LinkComponent: Link = PlainLink,
+  ImageComponent: Image = PlainImage,
+  className,
+}: LoginFormProps) {
+  const text = { ...LOGIN_LABELS, ...labels };
+  const drawn = drawnLayout(layout, aside);
+  const others = providers.filter((provider) => provider.href !== undefined || provider.action !== undefined);
+  const hasOthers = emailLink !== undefined || others.length > 0;
 
-const OAUTH_PROVIDERS: { id: OAuthProvider; label: string; Icon: React.FC<React.SVGProps<SVGSVGElement>> }[] = [
-  { id: "google", label: "Google", Icon: GoogleIcon },
-  { id: "github", label: "GitHub", Icon: GitHubIcon },
-  { id: "apple", label: "Apple", Icon: AppleIcon },
-];
+  const forgotLink = forgot ? (
+    <Link href={forgot.href} className={FORGOT}>
+      {forgot.label}
+    </Link>
+  ) : undefined;
 
-// ---------------------------------------------------------------------------
-// LoginForm component
-// ---------------------------------------------------------------------------
+  const below: ReactNode = (
+    <>
+      {hasOthers ? (
+        <div data-others="" className="grid min-w-0 grid-cols-1 gap-4">
+          <div className={`m-0 flex min-w-0 items-center gap-3 text-sm text-[var(--oc-ink-muted,oklch(43.9%_0_none))] ${BODY_FONT}`}>
+            <span aria-hidden="true" className="h-px min-w-0 flex-1 bg-[var(--oc-line-strong,oklch(87%_0_none))]" />
+            <span>{text.or}</span>
+            <span aria-hidden="true" className="h-px min-w-0 flex-1 bg-[var(--oc-line-strong,oklch(87%_0_none))]" />
+          </div>
+          <ul className={LIST}>
+            {emailLink ? (
+              <li data-email-link="" className="m-0 min-w-0 p-0">
+                <Link href={emailLink.href} className={OUTLINE}>
+                  <span className="min-w-0">{emailLink.label}</span>
+                </Link>
+              </li>
+            ) : null}
+            {others.map((provider) => (
+              <li key={provider.id} data-provider={provider.id} className="m-0 min-w-0 p-0">
+                {provider.action !== undefined ? (
+                  <form action={provider.action} method={typeof provider.action === 'string' ? 'post' : undefined} className="m-0 min-w-0">
+                    <input type="hidden" name="provider" value={provider.id} />
+                    {returnTo ? <input type="hidden" name="returnTo" value={returnTo} /> : null}
+                    <button type="submit" className={OUTLINE}>
+                      {provider.icon ? <span aria-hidden="true" className="inline-flex shrink-0 [&>svg]:block">{provider.icon}</span> : null}
+                      <span className="min-w-0">{providerText(text, provider)}</span>
+                    </button>
+                  </form>
+                ) : (
+                  <Link href={provider.href ?? ''} className={OUTLINE}>
+                    {provider.icon ? <span aria-hidden="true" className="inline-flex shrink-0 [&>svg]:block">{provider.icon}</span> : null}
+                    <span className="min-w-0">{providerText(text, provider)}</span>
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {signUp ? (
+        <p data-sign-up="" className={`m-0 text-center text-sm ${INK}`}>
+          <Link href={signUp.href} className={TEXT_LINK}>
+            {signUp.label}
+          </Link>
+        </p>
+      ) : null}
+    </>
+  );
 
-export function LoginForm({ onSubmit, onOAuthClick, defaultEmail = "" }: LoginFormProps) {
-  const [showPassword, setShowPassword] = React.useState(false);
-  const [formError, setFormError] = React.useState<string | null>(null);
+  const fields = (
+    <LoginFields
+      action={action}
+      initial={state}
+      labels={text}
+      headingLevel={headingLevel}
+      showTitle={drawn !== 'minimal'}
+      returnTo={returnTo}
+      forgot={forgotLink}
+    >
+      {below}
+    </LoginFields>
+  );
 
-  const form = useForm<LoginFormData>({
-    resolver: zodResolver(loginSchema),
-    defaultValues: {
-      email: defaultEmail,
-      password: "",
-      rememberMe: false,
-    },
-  });
-
-  const isSubmitting = form.formState.isSubmitting;
-
-  async function handleSubmit(data: LoginFormData) {
-    setFormError(null);
-    try {
-      await onSubmit(data);
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "An unexpected error occurred. Please try again.";
-      setFormError(message);
-    }
+  let body: ReactNode = fields;
+  if (drawn === 'split' && aside) {
+    const { image, quote } = aside;
+    body = (
+      <>
+        <div className={FORM_PANE}>
+          <div className={FORM_PANE_INNER}>{fields}</div>
+        </div>
+        <div data-aside="" className={ASIDE_PANE}>
+          {image ? (
+            <div className={ASIDE_PICTURE}>
+              <Image src={image.src} alt={image.alt} width={image.width} height={image.height} className={ASIDE_IMAGE} />
+            </div>
+          ) : null}
+          {quote ? (
+            <figure className={ASIDE_QUOTE}>
+              <blockquote className="m-0 p-0">
+                <p className={QUOTE_TEXT}>{quote.quote}</p>
+              </blockquote>
+              <figcaption className="m-0 min-w-0">
+                <span className={QUOTE_NAME}>{quote.name}</span>
+                {quote.role ? <span className={QUOTE_ROLE}>{quote.role}</span> : null}
+              </figcaption>
+            </figure>
+          ) : null}
+        </div>
+      </>
+    );
   }
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-      <Card className="w-full max-w-md">
-        {/* ---- Header ---- */}
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold tracking-tight">
-            Welcome back
-          </CardTitle>
-          <CardDescription>
-            Sign in to your account to continue
-          </CardDescription>
-        </CardHeader>
-
-        {/* ---- Body ---- */}
-        <CardContent>
-          {/* Form-level error */}
-          {formError && (
-            <div
-              role="alert"
-              className="mb-4 rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive"
-            >
-              {formError}
-            </div>
-          )}
-
-          <Form {...form}>
-          <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
-            {/* Email */}
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="email"
-                      placeholder="you@example.com"
-                      autoComplete="email"
-                      disabled={isSubmitting}
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {/* Password */}
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <div className="flex items-center justify-between">
-                    <FormLabel>Password</FormLabel>
-                    <a
-                      href="#"
-                      className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
-                      tabIndex={0}
-                    >
-                      Forgot password?
-                    </a>
-                  </div>
-                  <FormControl>
-                    <div className="relative">
-                      <Input
-                        type={showPassword ? "text" : "password"}
-                        placeholder="Enter your password"
-                        autoComplete="current-password"
-                        disabled={isSubmitting}
-                        className="pr-10"
-                        {...field}
-                      />
-                      <button
-                        type="button"
-                        className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:text-foreground"
-                        onClick={() => setShowPassword((prev) => !prev)}
-                        aria-label={showPassword ? "Hide password" : "Show password"}
-                        tabIndex={-1}
-                      >
-                        {showPassword ? (
-                          <EyeOff className="size-4" aria-hidden="true" />
-                        ) : (
-                          <Eye className="size-4" aria-hidden="true" />
-                        )}
-                      </button>
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {/* Remember me */}
-            <FormField
-              control={form.control}
-              name="rememberMe"
-              render={({ field }) => (
-                <FormItem>
-                  <div className="flex items-center gap-2">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                        disabled={isSubmitting}
-                        id="remember-me"
-                      />
-                    </FormControl>
-                    <Label
-                      htmlFor="remember-me"
-                      className="text-sm font-normal leading-none cursor-pointer select-none"
-                    >
-                      Remember me
-                    </Label>
-                  </div>
-                </FormItem>
-              )}
-            />
-
-            {/* Submit */}
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={isSubmitting}
-              aria-disabled={isSubmitting}
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                  Signing in...
-                </>
-              ) : (
-                "Sign in"
-              )}
-            </Button>
-          </form>
-          </Form>
-
-          {/* ---- Divider ---- */}
-          <div className="relative my-6">
-            <div className="absolute inset-0 flex items-center" aria-hidden="true">
-              <span className="w-full border-t" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-card px-2 text-muted-foreground">
-                Or continue with
-              </span>
-            </div>
-          </div>
-
-          {/* ---- OAuth buttons ---- */}
-          <div className="grid grid-cols-3 gap-3">
-            {OAUTH_PROVIDERS.map(({ id, label, Icon }) => (
-              <Button
-                key={id}
-                type="button"
-                variant="outline"
-                className="w-full"
-                disabled={!onOAuthClick}
-                onClick={() => onOAuthClick?.(id)}
-                aria-label={`Sign in with ${label}`}
-              >
-                <Icon />
-                <span className="sr-only sm:not-sr-only sm:ml-1 sm:inline">
-                  {label}
-                </span>
-              </Button>
-            ))}
-          </div>
-        </CardContent>
-
-        {/* ---- Footer ---- */}
-        <CardFooter className="justify-center">
-          <p className="text-sm text-muted-foreground">
-            Don&apos;t have an account?{" "}
-            <a
-              href="#"
-              className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
-            >
-              Sign up
-            </a>
-          </p>
-        </CardFooter>
-      </Card>
+    <div id={id} data-layout={drawn} className={[ROOT[drawn], className].filter(Boolean).join(' ')}>
+      {body}
     </div>
   );
 }
-
-export { loginSchema } from "./login-form.types";
-export type { LoginFormData, LoginFormProps, OAuthProvider } from "./login-form.types";

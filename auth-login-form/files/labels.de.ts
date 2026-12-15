@@ -1,0 +1,26 @@
+import type { LoginLabels } from './labels';
+
+export const LOGIN_LABELS_DE: LoginLabels = {
+  title: 'Anmelden',
+  email: 'E-Mail',
+  passwordLabel: 'Passwort',
+  showPassword: 'Passwort anzeigen',
+  signIn: 'Anmelden',
+  signingIn: 'Anmeldung läuft',
+  wrong: 'Die E-Mail-Adresse oder das Passwort stimmt nicht.',
+  throttled: 'Zu viele Versuche. Versuchen Sie es in {minutes} Minuten noch einmal.',
+  throttledOne: 'Zu viele Versuche. Versuchen Sie es in einer Minute noch einmal.',
+  throttledSoon: 'Zu viele Versuche. Warten Sie einige Minuten und versuchen Sie es dann noch einmal.',
+  busy: 'Im Moment melden sich zu viele Personen an. Versuchen Sie es in einigen Sekunden noch einmal. Dieser Versuch zählt nicht.',
+  unavailable: 'Die Anmeldung ist gerade nicht verfügbar. Ihr Passwort wurde nicht geprüft. Versuchen Sie es in einigen Minuten noch einmal.',
+  ended: 'Ihre Sitzung ist abgelaufen. Melden Sie sich wieder an, um fortzufahren.',
+  signedOut: 'Sie sind abgemeldet.',
+  or: 'oder',
+  continueWith: 'Mit {name} fortfahren',
+  codeTitle: 'Code eingeben',
+  codeLabel: 'Code',
+  codeText: 'Noch ein Schritt für {email}.',
+  codeContinue: 'Weiter',
+  codeChecking: 'Wird geprüft',
+  codeWrong: 'Der Code stimmt nicht oder ist abgelaufen.',
+};

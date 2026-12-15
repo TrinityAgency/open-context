@@ -1,17 +1,32 @@
 {
   "name": "auth-login-form",
-  "version": "1.0.0",
-  "description": "Centered card login form with email, password, show/hide toggle, remember me, and OAuth buttons",
+  "version": "2.0.0",
+  "title": "Login form",
+  "description": "A sign-in screen that looks like your site: email and password on a server action that works without JavaScript, every answer drawn (wrong, too many attempts, busy, unavailable, session ended, signed out, a code step), slots for other providers and an email link, in your design system",
+  "type": "component",
+  "category": "AUTH",
+  "tags": ["auth", "login", "sign-in", "password", "server-action", "layouts", "design-tokens"],
+  "stack": ["react", "tailwind"],
+  "family": "site",
+  "vocabVersion": 1,
+  "tokens": 1,
+  "layouts": [
+    { "id": "card", "title": "Card", "description": "The title and the form in one framed card, centred and about 26 rem wide; the default.", "usage": "<LoginForm layout=\"card\" action={signIn} />" },
+    { "id": "split", "title": "Split", "description": "The form beside a picture or a quote from md, the form first on a phone; without an aside it draws the card.", "usage": "<LoginForm layout=\"split\" aside={{ image }} action={signIn} />" },
+    { "id": "minimal", "title": "Minimal", "description": "The form alone, no heading and no frame, for a page or a dialog that already says what it is.", "usage": "<LoginForm layout=\"minimal\" action={signIn} />" }
+  ],
   "outputDir": "components/auth-login-form",
-  "files": ["login-form.tsx", "login-form.types.ts"],
-  "peerDependencies": {
-    "react": ">=18",
-    "next": ">=14",
-    "tailwindcss": ">=3",
-    "zod": ">=3",
-    "react-hook-form": ">=7",
-    "@hookform/resolvers": ">=3",
-    "lucide-react": ">=0.263"
-  },
-  "postMessage": "Login form installed!\n\nUsage:\nimport { LoginForm } from '@/components/auth-login-form/login-form'\n\n<LoginForm onSubmit={async (data) => { /* your auth logic */ }} />\n\nRequires shadcn/ui: npx shadcn@latest add button input card label checkbox form"
+  "files": [
+    "login-form.tsx",
+    "login-fields.tsx",
+    "login.ts",
+    "return-path.ts",
+    "labels.ts",
+    "labels.de.ts",
+    "site-types.ts",
+    "README.md"
+  ],
+  "proof": "installs alone on Next 16; layouts card, split, minimal; every answer drawn; 3 sample brands, light and dark, 390/768/1280 px, two hosts; axe clean; no leak; no-JS submit; focus; mutants caught",
+  "peerDependencies": { "react": ">=19", "tailwindcss": ">=4" },
+  "postMessage": "See components/auth-login-form/README.md for your server action (the same answer for an unknown email and a wrong password, the attempt counted first), the layouts, the design tokens it reads, the German label set and the Next link wiring."
 }
