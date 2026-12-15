@@ -89,7 +89,7 @@
         "react"
       ],
       "fileCount": 8,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "family": "admin",
       "vocabVersion": 1,
       "proof": "39 unit tests (no double booking, deadlines, simultaneous bookings, no address in the trail); its SQL source proven on booking-schema in a real Postgres; week, day and phone in the browser, axe clean"
@@ -7457,7 +7457,7 @@
         "tailwind"
       ],
       "fileCount": 221,
-      "version": "2.0.0",
+      "version": "2.0.1",
       "family": "admin",
       "parts": [
         {
@@ -7487,7 +7487,7 @@
         },
         {
           "slug": "admin-calendar",
-          "version": "1.0.0",
+          "version": "1.0.1",
           "into": "src/components/admin/modules/calendar"
         },
         {
