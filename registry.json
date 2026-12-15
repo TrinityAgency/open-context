@@ -875,23 +875,49 @@
       "version": "1.0.0"
     },
     "auth-login-form": {
-      "name": "Login Form",
-      "description": "Centered card login form with email, password, show/hide toggle, remember me, and OAuth buttons",
+      "name": "Login form",
+      "description": "A sign-in screen that looks like your site: email and password on a server action that works without JavaScript, every answer drawn (wrong, too many attempts, busy, unavailable, session ended, signed out, a code step), slots for other providers and an email link, in your design system",
       "type": "component",
       "category": "AUTH",
       "tags": [
         "auth",
         "login",
-        "form",
-        "oauth"
+        "sign-in",
+        "password",
+        "server-action",
+        "layouts",
+        "design-tokens"
       ],
       "stack": [
         "react",
-        "next",
         "tailwind"
       ],
-      "fileCount": 2,
-      "version": "1.0.0"
+      "fileCount": 8,
+      "version": "2.0.0",
+      "family": "site",
+      "vocabVersion": 1,
+      "proof": "installs alone on Next 16; layouts card, split, minimal; every answer drawn; 3 sample brands, light and dark, 390/768/1280 px, two hosts; axe clean; no leak; no-JS submit; focus; mutants caught",
+      "tokens": 1,
+      "layouts": [
+        {
+          "id": "card",
+          "title": "Card",
+          "description": "The title and the form in one framed card, centred and about 26 rem wide; the default.",
+          "usage": "<LoginForm layout=\"card\" action={signIn} />"
+        },
+        {
+          "id": "split",
+          "title": "Split",
+          "description": "The form beside a picture or a quote from md, the form first on a phone; without an aside it draws the card.",
+          "usage": "<LoginForm layout=\"split\" aside={{ image }} action={signIn} />"
+        },
+        {
+          "id": "minimal",
+          "title": "Minimal",
+          "description": "The form alone, no heading and no frame, for a page or a dialog that already says what it is.",
+          "usage": "<LoginForm layout=\"minimal\" action={signIn} />"
+        }
+      ]
     },
     "auth-magic-link": {
       "name": "Magic Link Auth",
