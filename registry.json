@@ -7479,8 +7479,8 @@
         "next",
         "tailwind"
       ],
-      "fileCount": 221,
-      "version": "2.0.1",
+      "fileCount": 228,
+      "version": "2.1.0",
       "family": "admin",
       "parts": [
         {
@@ -7497,6 +7497,11 @@
           "slug": "admin-sign-in",
           "version": "1.0.0",
           "into": "src/components/admin/sign-in"
+        },
+        {
+          "slug": "admin-auth",
+          "version": "1.0.0",
+          "into": "src/auth"
         },
         {
           "slug": "admin-orders",
