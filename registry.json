@@ -72,6 +72,29 @@
       "vocabVersion": 1,
       "proof": "7 unit tests (the sample trail, the latest-changes panel); typechecks strict and lints clean in a Next 16 app; every page loads with its sample under the conductor"
     },
+    "admin-auth": {
+      "name": "Admin Auth",
+      "description": "The sign-in logic of an admin, with its tests: scrypt password hashes, a signed session cookie tied to the hash and the role, attempt limits that hold under parallel guesses, a safe return path, and an admin that stays closed until it is set up",
+      "type": "utility",
+      "category": "AUTH",
+      "tags": [
+        "admin",
+        "auth",
+        "sign-in",
+        "session",
+        "password",
+        "scrypt",
+        "throttle"
+      ],
+      "stack": [
+        "next",
+        "node"
+      ],
+      "fileCount": 25,
+      "version": "1.0.0",
+      "family": "admin",
+      "proof": "Installed with admin-kit and admin-sign-in into an empty Next 16 app, wired as the README says; its tests run there; a browser signs in, is refused after five wrong tries and signs out; mutants caught"
+    },
     "admin-calendar": {
       "name": "Admin Calendar",
       "description": "Calendar module for the admin kit: appointments with customers in a week and a day with hours, a column per person, the time blocked around each visit, requests to accept before their deadline, and actions to book, move and cancel; nobody is booked twice",
