@@ -1,5 +1,5 @@
+import { readConfig, type AuthConfig } from '@/auth/config';
 import { roles } from '@/components/admin/roles';
-import { readConfig, type AuthConfig } from './config';
 
 let last: { key: string; config: AuthConfig } | null = null;
 

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { AuthConfig } from './config';
 import { attemptSignIn } from './attempt';
@@ -46,7 +47,7 @@ describe('the sign-in sequence under parallel guesses', () => {
     expect(answers.filter((a) => a.status === 'throttled')).toHaveLength(46);
   });
 
-  it('holds the same limits with the real password check', async () => {
+  it('holds the same limits with the real password check', { timeout: 30_000 }, async () => {
     const w = await world();
     let started = 0;
     const real = async (password: string, hash: string | undefined) => (started += 1, verifyPassword(password, hash));

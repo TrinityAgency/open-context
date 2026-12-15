@@ -1,6 +1,6 @@
 import type { Row, Source } from '@/components/admin/kit/admin-types';
 import { pickRows } from '@/components/admin/kit/sample-source';
-import type { AuthConfig } from './config';
+import type { AuthConfig } from '@/auth/config';
 
 /** "mara.lind@example.com" is shown as "Mara Lind". */
 export function nameOf(email: string): string {

@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "hash-password": "node scripts/hash-password.mjs",
+    "hash-password": "node src/auth/hash-password.mjs",
     "admin": "node src/components/admin/kit/conduct.mjs",
     "design:sync": "node src/design-system/design-tokens/design-sync.mjs --config design-sync.config.json",
     "design:check": "node src/design-system/design-tokens/design-sync.mjs --config design-sync.config.json --check",

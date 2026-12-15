@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AuthConfig } from './config';
+import type { AuthConfig } from '@/auth/config';
 import { nameOf, peopleSource } from './people';
 
 const config: AuthConfig = {

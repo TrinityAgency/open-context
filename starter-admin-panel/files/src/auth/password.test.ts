@@ -1,11 +1,13 @@
+// @vitest-environment node
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { createLimiter, hashPassword, MAX_PASSWORD_LENGTH, parseHash, verifyPassword } from './password';
 
-const script = fileURLToPath(new URL('../../scripts/hash-password.mjs', import.meta.url));
+const script = fileURLToPath(new URL('./hash-password.mjs', import.meta.url));
 
-describe('passwords', () => {
+// Each real check is scrypt at full cost: on a busy machine a test of several takes longer than the usual five seconds.
+describe('passwords', { timeout: 30_000 }, () => {
   it('accepts the right password and nothing else', async () => {
     const hash = await hashPassword('a long and sensible phrase');
     expect(parseHash(hash)).not.toBeNull();

@@ -1,5 +1,5 @@
 // Passwords as scrypt hashes (OWASP's floor: N 2^17, r 8, p 1; a 16-byte salt and a 32-byte key). A password is
-// compared in Unicode NFC, so the same word typed on two systems is the same password. scripts/hash-password.mjs makes
+// compared in Unicode NFC, so the same word typed on two systems is the same password. hash-password.mjs beside it makes
 // the same hashes from the command line.
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 

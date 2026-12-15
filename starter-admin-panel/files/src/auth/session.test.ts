@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { Person } from './config';
 import { COOKIE, COOKIE_EXTRA_SECONDS, cookieOptions, readSession, SESSION_SECONDS, sessionCookie } from './session';

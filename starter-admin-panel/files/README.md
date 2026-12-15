@@ -48,6 +48,9 @@ page says which setting is missing and the command that makes it; in production 
   could lock the colleague out only with thirty guesses from many addresses. The counts live in the server's memory, bounded
   against made-up emails.
 - After signing in you return to the page you asked for, when it is a path of this admin and nothing else.
+- The logic is the part `admin-auth` (`src/auth/`, never edited here: it is a part, with its own tests and README): passwords,
+  the session cookie, the throttle, the return path, and the sign-in's two server functions (`src/auth/next/`). This starter
+  gives it its settings in `src/access/env.ts`, which reads the roles from `roles.ts`.
 - The page is the `admin-sign-in` component (`src/components/admin/sign-in/`, never edited here: it is a part). It says why you are
   here: a page you asked for, a session that ended, or that you signed out (the address carries `reason=ended` or
   `reason=signed-out` after `next`, and nothing else is read). **The first thing to change is the support line** in
@@ -69,7 +72,8 @@ too, and that person's session ends.
 Team module a source over that table (`list`, `get`, and `create`, `update` and `remove` for the actions you want offered), and in
 `getUser()` (`src/app/admin/user.ts`) look the person up by the id the cookie names and take the role and the state from the same
 row. Return `null` for anyone who is not active, and a deactivation then ends access on the next request. Store password hashes in
-that table, and have the sign-in read them from it (`src/app/sign-in/actions.ts`, `src/auth/attempt.ts`).
+that table, and have the sign-in read them from it: `attemptSignIn` in `src/auth/attempt.ts` takes the people as a configuration,
+so give it one made from your table (`src/access/env.ts` makes today's from `ADMIN_USERS`).
 
 ## The roles
 

@@ -34,16 +34,17 @@ Keep the two `// conduct:` marks in `modules.ts`. If you edit the file by hand, 
 | your own module | `src/components/admin/modules/<id>/module.ts` (`new` writes it), its sample rows in `sample.ts` |
 | the real source behind a module | pass it in `modules.ts`: `orders({ source: mySource })`; five functions, `list`, `get`, `create`, `update`, `remove` |
 | who may do what | `roles` in `roles.ts` |
-| who can sign in, and the Team page | `ADMIN_USERS`; the Team module reads it through `src/auth/people.ts` (read only: change `ADMIN_USERS` and restart to add or remove a person) |
+| who can sign in, and the Team page | `ADMIN_USERS`; the Team module reads it through `src/access/people.ts` (read only: change `ADMIN_USERS` and restart to add or remove a person) |
 | who is asking | `getUser()` in `src/app/admin/user.ts`, and only there |
-| the sign-in page: its name, support line and layout | `src/app/sign-in/page.tsx` (the support line is the first thing an owner changes); the logic stays in `src/app/sign-in/actions.ts` and `src/auth/` |
-| sign-in settings | `ADMIN_USERS` and `ADMIN_SESSION_SECRET` (`.env.example`); `src/auth/config.ts` reads them |
+| the sign-in page: its name, support line and layout | `src/app/sign-in/page.tsx` (the support line is the first thing an owner changes); the logic is the part `admin-auth` in `src/auth/`, called from `src/app/sign-in/actions.ts` |
+| sign-in settings | `ADMIN_USERS` and `ADMIN_SESSION_SECRET` (`.env.example`); `src/access/env.ts` hands them, with the roles, to `src/auth/config.ts` |
 | the look | design tokens (`--oc-*`); `src/design-system/`, `pnpm design:sync` |
 
 ## Do not
 
 - **Do not edit** `src/components/admin/kit/**`, `src/components/admin/modules/<installed>/**` for modules installed from Open
-  Context, or `src/design-system/design-tokens/**`. Installing a newer version writes them again. Wrap or replace a module
+  Context, `src/auth/**` (the sign-in's logic, `admin-auth`) or `src/design-system/design-tokens/**`. Installing a newer
+  version writes them again. Wrap or replace a module
   instead: copy its folder under a new id, or pass your own `source`.
 - **Do not give a role `*`** but the owner. Grant `orders.*` or single permissions.
 - **Do not import `modules.ts` in a client component.** It holds your sources; it belongs to the server.
@@ -61,6 +62,6 @@ Keep the two `// conduct:` marks in `modules.ts`. If you edit the file by hand, 
 
 ## Tests
 
-`src/auth/*.test.ts` hold the sign-in's rules: passwords, the session cookie, the throttle, the redirect check and the
-configuration. `src/components/admin/modules.test.ts` holds the roles: every action of every module must be held by a role other
+`src/auth/**/*.test.ts` hold the sign-in's rules: passwords, the session cookie, the throttle, the redirect check, the
+configuration and the two server functions. `src/access/people.test.ts` holds the Team page's: the people of `ADMIN_USERS`, never a hash. `src/components/admin/modules.test.ts` holds the roles: every action of every module must be held by a role other
 than the owner, or be listed there as owner-only on purpose. A module made by `pnpm admin new` fails it until you decide.

@@ -1,5 +1,5 @@
-import { getConfig } from '@/auth/env';
-import { peopleSource } from '@/auth/people';
+import { getConfig } from '@/access/env';
+import { peopleSource } from '@/access/people';
 import { conduct } from './kit/conductor/conduct';
 import { orders } from './modules/orders/module';
 import { sampleOrders } from './modules/orders/sample';

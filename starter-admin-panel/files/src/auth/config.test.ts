@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { normalizeEmail, readConfig, secureCookies } from './config';
 import { setupHelp } from './setup';

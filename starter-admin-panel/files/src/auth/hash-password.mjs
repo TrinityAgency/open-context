@@ -7,7 +7,7 @@
 //   printf '%s' "$PASSWORD" | pnpm hash-password you@example.com owner      from a pipe (one trailing line break dropped)
 //
 // Put the line in .env.local as ADMIN_USERS=<line>. Several people: lines separated by commas. The hash is the one
-// src/auth/password.ts checks: scrypt:131072:8:1:<salt>:<key>.
+// password.ts beside it checks: scrypt:131072:8:1:<salt>:<key>.
 import { randomBytes, scryptSync } from 'node:crypto';
 
 const COST = { N: 131072, r: 8, p: 1 };
