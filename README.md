@@ -114,7 +114,7 @@ npx @trinity369/use <template>
 | `auth-invite-flow` | module | Team member invitation flow — bulk email invite with role selection, pending invites list, and resend/revoke actions |
 | `auth-ip-allowlist` | component | IP allowlist management with CIDR validation, per-entry toggles, and enforcement control |
 | `auth-lockout-screen` | page | Account locked page after too many failed login attempts with countdown timer, animated lock icon, and alternative unlock methods |
-| `auth-login-form` | component | Centered card login form with email, password, show/hide toggle, remember me, and OAuth buttons |
+| `auth-login-form` | component | A sign-in screen that looks like your site: email and password on a server action that works without JavaScript, every answer drawn (wrong, too many attempts, busy, unavailable, session ended, signed out, a code step), slots for other providers and an email link, in your design system |
 | `auth-magic-link` | module | Passwordless magic link sign-in flow with email entry, check-email confirmation, resend countdown, and expired link handling |
 | `auth-mfa-recovery` | component | MFA recovery codes display with copy, download, print, and regenerate actions |
 | `auth-oauth-buttons` | component | Branded Google, Apple, GitHub, and Microsoft OAuth sign-in buttons with loading states and multiple variants |
