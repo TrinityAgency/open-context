@@ -1,0 +1,56 @@
+{
+  "name": "admin-auth",
+  "version": "1.0.0",
+  "title": "Admin Auth",
+  "description": "The sign-in logic of an admin, with its tests: scrypt password hashes, a signed session cookie tied to the hash and the role, attempt limits that hold under parallel guesses, a safe return path, and an admin that stays closed until it is set up",
+  "type": "utility",
+  "category": "AUTH",
+  "tags": [
+    "admin",
+    "auth",
+    "sign-in",
+    "session",
+    "password",
+    "scrypt",
+    "throttle"
+  ],
+  "stack": [
+    "next",
+    "node"
+  ],
+  "family": "admin",
+  "outputDir": "lib/admin-auth",
+  "files": [
+    "README.md",
+    "attempt.test.ts",
+    "attempt.ts",
+    "config.test.ts",
+    "config.ts",
+    "hash-password.mjs",
+    "next/admin.test.ts",
+    "next/admin.ts",
+    "next/request.test.ts",
+    "next/request.ts",
+    "next/sign-in.test.ts",
+    "next/sign-in.ts",
+    "password.test.ts",
+    "password.ts",
+    "paths.ts",
+    "redirect.test.ts",
+    "redirect.ts",
+    "session.test.ts",
+    "session.ts",
+    "setup.ts",
+    "start.test.ts",
+    "start.ts",
+    "state.ts",
+    "throttle.test.ts",
+    "throttle.ts"
+  ],
+  "peerDependencies": {
+    "next": ">=16",
+    "vitest": ">=5"
+  },
+  "postMessage": "Wire it as lib/admin-auth/README.md shows: the settings, the sign-in page and its two server functions, getUser, the admin page. Add \"hash-password\": \"node lib/admin-auth/hash-password.mjs\" to your scripts. The admin stays closed until ADMIN_USERS and ADMIN_SESSION_SECRET are set.",
+  "proof": "Installed with admin-kit and admin-sign-in into an empty Next 16 app, wired as the README says; its tests run there; a browser signs in, is refused after five wrong tries and signs out; mutants caught"
+}
